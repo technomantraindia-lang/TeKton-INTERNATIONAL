@@ -1,0 +1,440 @@
+/* ==========================================================================
+   ARCHITECTURAL DESIGN TOKENS & BASE STYLES
+   ========================================================================== */
+:root {
+  --bg-alabaster: #FAF8F5;
+  --bg-travertine: #F2EFE9;
+  --surface-white: #FFFFFF;
+  --ink-charcoal: #1A1918;
+  --ink-muted: #5E5A54;
+  --accent-bronze: #A88958;
+  --hairline: rgba(26, 25, 24, 0.10);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  background-color: var(--bg-alabaster);
+  color: var(--ink-charcoal);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  overflow-x: clip;
+}
+
+/* Subtle architectural hairline borders */
+.hairline-b { border-bottom: 1px solid var(--hairline); }
+.hairline-t { border-top: 1px solid var(--hairline); }
+.hairline-all { border: 1px solid var(--hairline); }
+
+/* Top Scroll Progress Bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: linear-gradient(90deg, #A88958 0%, #D4B47B 60%, #1F6F6D 100%);
+  z-index: 70;
+  transition: width 0.08s linear;
+}
+
+/* Glassmorphic Header */
+.glass-header {
+  background-color: rgba(250, 248, 245, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(26, 25, 24, 0.06);
+}
+
+.glass-header.scrolled {
+  background-color: rgba(250, 248, 245, 0.95);
+  box-shadow: 0 10px 30px -15px rgba(26, 25, 24, 0.08);
+  border-bottom-color: rgba(26, 25, 24, 0.10);
+}
+
+/* Kinetic Hero Text Reveal */
+.kinetic-line {
+  display: block;
+  overflow: hidden;
+}
+.kinetic-line > span {
+  display: inline-block;
+  transform: translateY(105%);
+  opacity: 0;
+  animation: kineticUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.kinetic-delay-1 > span { animation-delay: 0.1s; }
+.kinetic-delay-2 > span { animation-delay: 0.25s; }
+
+@keyframes kineticUp {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Scroll Indicator Line Animation */
+.scroll-line-anim {
+  animation: scrollPulse 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes scrollPulse {
+  0% { transform: translateY(-100%); }
+  50% { transform: translateY(100%); }
+  100% { transform: translateY(200%); }
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-scale.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Continuous Stone Marquee Strip */
+.marquee-wrap {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 38s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Four Pillars Expandable Accordion */
+.pillars-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.pillar-panel {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 220px;
+  cursor: pointer;
+  transition: flex-grow 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              min-height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pillar-panel.is-active {
+  min-height: 360px;
+}
+.pillar-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pillar-panel:hover .pillar-bg,
+.pillar-panel.is-active .pillar-bg {
+  transform: scale(1.04);
+}
+.pillar-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(26,25,24,0.28) 0%, rgba(26,25,24,0.82) 100%);
+  transition: background 0.45s ease;
+}
+.pillar-panel.is-active .pillar-overlay {
+  background: linear-gradient(180deg, rgba(26,25,24,0.18) 0%, rgba(26,25,24,0.86) 100%);
+}
+.pillar-details {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+.pillar-panel.is-active .pillar-details {
+  max-height: 260px;
+  opacity: 1;
+}
+
+@media (min-width: 1024px) {
+  .pillars-accordion {
+    flex-direction: row;
+    height: 520px;
+  }
+  .pillar-panel {
+    flex: 1 1 0%;
+    min-height: 100%;
+  }
+  .pillar-panel.is-active {
+    flex: 3.4 1 0%;
+    min-height: 100%;
+  }
+  .pillar-vertical-title {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
+  }
+  .pillar-panel.is-active .pillar-vertical-title {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .pillar-panel:not(.is-active) .pillar-active-header {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .pillar-active-header {
+    transition: opacity 0.35s ease;
+  }
+}
+
+/* Interactive Stone Swatch & Surface Finishes */
+.stone-swatch-surface {
+  position: relative;
+  overflow: hidden;
+}
+.stone-swatch-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, background 0.4s ease;
+}
+.finish-polished::after {
+  background: linear-gradient(125deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.06) 36%, transparent 52%, rgba(255,255,255,0.14) 100%);
+}
+.finish-honed::after {
+  background: rgba(242, 239, 233, 0.16);
+  backdrop-filter: saturate(0.86) contrast(0.95);
+}
+.finish-leather::after {
+  background:
+    repeating-radial-gradient(circle at 30% 40%, rgba(255,255,255,0.07) 0px, rgba(0,0,0,0.07) 2px, transparent 4px),
+    linear-gradient(145deg, rgba(255,255,255,0.10), rgba(0,0,0,0.12));
+}
+.finish-flamed::after {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0px, rgba(0,0,0,0.10) 1.5px, transparent 3px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,0.07) 0px, rgba(0,0,0,0.08) 2px, transparent 4px);
+  backdrop-filter: contrast(1.06) saturate(0.82);
+}
+
+/* ==========================================================================
+   PERFECTED PROCESS SECTION — STICKY SHOWCASE, TIMELINE RAIL & ELEVATED CARDS
+   ========================================================================== */
+.process-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .process-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+  }
+}
+
+.process-sticky-col {
+  position: sticky;
+  top: 108px;
+}
+
+.process-showcase {
+  position: relative;
+  height: min(560px, 74vh);
+  min-height: 440px;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #EFECE6;
+  border: 1px solid rgba(26, 25, 24, 0.10);
+  box-shadow: 0 28px 60px -24px rgba(26, 25, 24, 0.18);
+}
+
+.process-visual-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.process-visual-layer.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Built-in luxury mineral texture fallbacks for each process step */
+.process-fallback-0 {
+  background:
+    repeating-linear-gradient(125deg, rgba(168,137,88,0.16) 0px, rgba(168,137,88,0.16) 2px, transparent 2px, transparent 28px),
+    radial-gradient(ellipse at 30% 25%, #D8CFC2 0%, #B8ACA0 52%, #7D746B 100%);
+}
+.process-fallback-1 {
+  background:
+    repeating-linear-gradient(118deg, transparent 0px, transparent 22px, rgba(168,137,88,0.34) 24px, transparent 29px),
+    radial-gradient(ellipse at 70% 30%, #FAF8F5 0%, #EAE5DC 55%, #CFC6B8 100%);
+}
+.process-fallback-2 {
+  background:
+    radial-gradient(circle at 24% 28%, rgba(255,255,255,0.45) 0%, transparent 55%),
+    repeating-linear-gradient(140deg, rgba(26,25,24,0.06) 0px, rgba(26,25,24,0.06) 1px, transparent 1px, transparent 18px),
+    linear-gradient(135deg, #F4F0E8 0%, #DFD8CC 55%, #C4BBB0 100%);
+}
+.process-fallback-3 {
+  background:
+    repeating-linear-gradient(90deg, rgba(168,137,88,0.14) 0px, rgba(168,137,88,0.14) 1px, transparent 1px, transparent 36px),
+    linear-gradient(145deg, #E5DDD0 0%, #C7B9A5 55%, #8E7F6D 100%);
+}
+
+/* Vertical Timeline Rail */
+.process-steps-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-left: 24px;
+}
+
+.process-rail-track {
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background-color: #E6E0D6;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.process-rail-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 25%;
+  background: linear-gradient(180deg, #CBB082 0%, #A88958 65%, #8B6E42 100%);
+  border-radius: 99px;
+  transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* High-Contrast Light-Theme Step Cards */
+.process-card {
+  position: relative;
+  text-align: left;
+  width: 100%;
+  border-radius: 18px;
+  padding: 24px 26px;
+  background-color: #F6F3EE;
+  border: 1px solid #E6E0D6;
+  border-left: 3px solid transparent;
+  opacity: 0.78;
+  cursor: pointer;
+  transition: background-color 0.4s ease,
+              border-color 0.4s ease,
+              box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.35s ease,
+              transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.process-card:hover {
+  opacity: 0.96;
+  border-color: rgba(168, 137, 88, 0.42);
+}
+
+.process-card.is-active {
+  opacity: 1;
+  background-color: #FFFFFF;
+  border-color: rgba(26, 25, 24, 0.08);
+  border-left: 3px solid #A88958;
+  box-shadow: 0 24px 48px -18px rgba(26, 25, 24, 0.09);
+  transform: translateX(4px);
+}
+
+.process-card-title {
+  color: #2B2926;
+  transition: color 0.3s ease;
+}
+
+.process-card.is-active .process-card-title {
+  color: #1A1918;
+}
+
+.process-card-desc {
+  color: #4A4640;
+  transition: color 0.3s ease;
+}
+
+.process-card.is-active .process-card-desc {
+  color: #3D3934;
+}
+
+.process-tag {
+  background-color: #ECE7DE;
+  color: #4A4640;
+  border: 1px solid rgba(26, 25, 24, 0.06);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.process-card.is-active .process-tag {
+  background-color: rgba(168, 137, 88, 0.11);
+  color: #7A5E35;
+  border-color: rgba(168, 137, 88, 0.28);
+}
+
+/* ==========================================================================
+   ENGRAVED GRANITE PLAQUE HOMAGE ("THANK YOU — APPRECIATE YOUR PATRONAGE")
+   ========================================================================== */
+.granite-plaque {
+  background:
+    radial-gradient(circle at 18% 28%, rgba(202, 148, 86, 0.45) 0.5px, transparent 2px),
+    radial-gradient(circle at 72% 18%, rgba(215, 168, 106, 0.38) 0.8px, transparent 2.5px),
+    radial-gradient(circle at 84% 72%, rgba(190, 142, 82, 0.42) 0.7px, transparent 2px),
+    radial-gradient(circle at 36% 80%, rgba(255, 255, 255, 0.25) 0.6px, transparent 2px),
+    radial-gradient(circle at 55% 45%, rgba(168, 137, 88, 0.30) 0.8px, transparent 2.2px),
+    linear-gradient(135deg, #1E1D1C 0%, #111110 48%, #1C1A18 100%);
+  background-size: 64px 64px, 82px 82px, 54px 54px, 70px 70px, 90px 90px, 100% 100%;
+  box-shadow: 0 22px 44px -18px rgba(26, 25, 24, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.gold-engraved {
+  background: linear-gradient(180deg, #F0D69A 0%, #CFA659 52%, #A67E39 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #FAF8F5; }
+::-webkit-scrollbar-thumb { background: #D2C9BC; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #A88958; }

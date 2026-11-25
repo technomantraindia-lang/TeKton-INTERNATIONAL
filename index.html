@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tekton International — Crafted by Nature | Luxury Granite, Marble &amp; Natural Stone</title>
+  <meta name="description" content="Tekton International — Quarry-direct Indian Granite, Marble Slabs &amp; Blocks, Memorial Monuments, Sandstones &amp; Pavers, and Artisanal Handicrafts." />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Display) & Plus Jakarta Sans (Crisp UI/Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF8F5',
+            travertine: '#F2EFE9',
+            charcoal: '#1A1918',
+            stonegrey: '#5E5A54',
+            bronze: '#A88958',
+            bronzeDark: '#8B6E42',
+            tektonTeal: '#1F6F6D'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Architectural Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="bg-alabaster text-charcoal selection:bg-bronze/20 selection:text-charcoal">
+
+  <!-- Top Reading Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       1. GLASSMORPHIC STICKY HEADER + MOBILE DRAWER
+       ======================================================================== -->
+  <header id="site-header" class="glass-header fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Brand Logo Mark (Geometric SVG Emblem + Wordmark) -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-white hairline-all flex items-center justify-center shadow-sm group-hover:border-bronze/50 transition-colors">
+            <svg viewBox="0 0 44 44" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Architectural globe-network emblem inspired by Tekton International -->
+              <circle cx="22" cy="22" r="15" stroke="#1F6F6D" stroke-width="1.35" stroke-opacity="0.85" />
+              <ellipse cx="22" cy="22" rx="15" ry="6.5" transform="rotate(-24 22 22)" stroke="#1F6F6D" stroke-width="1.2" />
+              <ellipse cx="22" cy="22" rx="15" ry="6.5" transform="rotate(34 22 22)" stroke="#A88958" stroke-width="1.15" />
+              <circle cx="11" cy="17" r="2.2" fill="#1F6F6D" />
+              <circle cx="29" cy="11" r="2.4" fill="#1F6F6D" />
+              <circle cx="33" cy="25" r="2.1" fill="#A88958" />
+              <circle cx="16" cy="31" r="1.9" fill="#1A1918" />
+              <path d="M17 16H27M22 16V29" stroke="#1A1918" stroke-width="2.1" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="leading-none">
+            <span class="block font-serif text-2xl font-semibold tracking-wide text-charcoal">TEKTON</span>
+            <span class="block text-[10px] tracking-[0.32em] uppercase text-stonegrey mt-0.5">International</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-8 text-[13px] font-medium tracking-wide text-stonegrey" aria-label="Main Navigation">
+          <a href="#divisions" class="hover:text-charcoal transition-colors py-2">Divisions</a>
+          <a href="#catalog" class="hover:text-charcoal transition-colors py-2">Collection</a>
+          <a href="#craftsmanship" class="hover:text-charcoal transition-colors py-2">Process</a>
+          <a href="#applications" class="hover:text-charcoal transition-colors py-2">Applications</a>
+          <a href="#contact" class="hover:text-charcoal transition-colors py-2">Contact</a>
+        </nav>
+
+        <!-- Desktop Actions -->
+        <div class="hidden lg:flex items-center gap-4">
+          <a href="tel:+917573950702" class="text-xs font-medium text-stonegrey hover:text-charcoal transition-colors flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-bronze" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+            +91 7573950702
+          </a>
+          <a href="#contact" class="px-5 py-2.5 rounded-full bg-charcoal text-alabaster text-xs font-medium tracking-wider uppercase hover:bg-bronze transition-colors duration-300 shadow-sm">
+            Request Sample
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl hairline-all bg-white text-charcoal focus:outline-none" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5m-16.5 4.5h16.5" />
+          </svg>
+          <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="lg:hidden hidden bg-alabaster/98 backdrop-blur-xl hairline-b">
+      <div class="px-6 py-6 flex flex-col gap-4">
+        <a href="#divisions" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">Divisions</a>
+        <a href="#catalog" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">48-Stone Collection</a>
+        <a href="#craftsmanship" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">Our Process</a>
+        <a href="#applications" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">Applications</a>
+        <a href="#contact" class="mobile-nav-link text-base font-medium text-charcoal py-2">Contact &amp; Samples</a>
+        <div class="pt-3 flex flex-col sm:flex-row gap-3">
+          <a href="tel:+917573950702" class="flex-1 text-center py-3 rounded-xl hairline-all bg-white text-sm font-medium text-charcoal">Call +91 7573950702</a>
+          <a href="https://wa.me/917573950702?text=Hello%20Tekton%20International%2C%20I%20would%20like%20to%20inquire%20about%20your%20natural%20stone%20catalog." target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-3 rounded-xl bg-charcoal text-alabaster text-sm font-medium">WhatsApp Inquiry</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ======================================================================
+         2. EDITORIAL ARCHITECTURAL HERO SECTION
+         ====================================================================== -->
+    <section class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-x-clip">
+      <!-- Subtle warm architectural backdrop accent -->
+      <div class="pointer-events-none absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-travertine/70 to-transparent -z-10"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-6 space-y-7">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white hairline-all shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-bronze"></span>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-stonegrey">Tekton International • Architectural Stone</span>
+            </div>
+
+            <h1 class="font-serif text-5xl sm:text-6xl lg:text-[66px] font-medium leading-[1.03] tracking-tight text-charcoal">
+              <span class="kinetic-line kinetic-delay-1"><span>Crafted by Nature.</span></span>
+              <span class="kinetic-line kinetic-delay-2"><span class="italic font-normal text-bronze">Engineered for Architecture.</span></span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-stonegrey leading-relaxed max-w-xl font-light reveal is-visible">
+              From quarry-direct Indian granite and bookmatched marble slabs to bespoke memorial monuments, natural sandstone pavers, and hand-carved architectural handicrafts — curated for timeless spaces worldwide.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#catalog" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-charcoal text-alabaster text-xs font-semibold uppercase tracking-[0.16em] hover:bg-bronze transition-all duration-300 shadow-md shadow-charcoal/10">
+                Explore 48 Stones
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+              </a>
+              <a href="#divisions" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hairline-all text-charcoal text-xs font-semibold uppercase tracking-[0.16em] hover:border-bronze hover:text-bronze transition-all duration-300">
+                View 4 Divisions
+              </a>
+            </div>
+
+            <!-- Editorial Micro-Specs -->
+            <div class="pt-6 hairline-t grid grid-cols-3 gap-4 max-w-lg">
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">48+</p>
+                <p class="text-[11px] uppercase tracking-wider text-stonegrey mt-0.5">Curated Stones</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">4</p>
+                <p class="text-[11px] uppercase tracking-wider text-stonegrey mt-0.5">Stone Divisions</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">100%</p>
+                <p class="text-[11px] uppercase tracking-wider text-stonegrey mt-0.5">Export Quality</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Parallax Layered Architectural Showcase -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative mx-auto max-w-xl lg:max-w-none h-[460px] sm:h-[540px] lg:h-[600px]">
+
+              <!-- Main Card: Warm Honey-Veined Marble Interior Flooring -->
+              <div data-parallax="0.06" class="parallax-el absolute top-4 left-4 sm:left-8 right-6 sm:right-12 bottom-12 rounded-2xl overflow-hidden bg-travertine hairline-all shadow-2xl shadow-charcoal/10">
+                <img id="hero-img-main" src="" alt="Warm honey-veined polished marble interior flooring" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
+                <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-charcoal/75 via-charcoal/25 to-transparent text-alabaster">
+                  <span class="text-[10px] uppercase tracking-[0.24em] text-alabaster/80">Signature Interiors</span>
+                  <p class="font-serif text-xl mt-0.5">Polished Architectural Slabs</p>
+                </div>
+              </div>
+
+              <!-- Floating Card 1 (Top Right): White & Gold Bookmatched Marble Slab -->
+              <div data-parallax="-0.09" class="parallax-el absolute -top-2 right-0 w-40 sm:w-48 h-44 sm:h-52 rounded-2xl overflow-hidden bg-white p-1.5 shadow-xl shadow-charcoal/15 hairline-all z-10">
+                <div class="w-full h-full rounded-xl overflow-hidden relative">
+                  <img id="hero-img-slab" src="" alt="Bookmatched white and gold veined luxury marble slab" class="w-full h-full object-cover" />
+                  <div class="absolute bottom-2 left-2 right-2 px-2.5 py-1 rounded-lg bg-alabaster/90 backdrop-blur-sm text-[10px] font-medium text-charcoal tracking-wide">
+                    Gold-Vein Bookmatch
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Card 2 (Bottom Left): Natural Sandstone Garden Pavers -->
+              <div data-parallax="-0.05" class="parallax-el absolute bottom-0 left-0 w-48 sm:w-56 h-36 sm:h-40 rounded-2xl overflow-hidden bg-white p-1.5 shadow-xl shadow-charcoal/15 hairline-all z-10">
+                <div class="w-full h-full rounded-xl overflow-hidden relative">
+                  <img id="hero-img-pavers" src="" alt="Natural sandstone garden patio pavers" class="w-full h-full object-cover" />
+                  <div class="absolute bottom-2 left-2 right-2 px-2.5 py-1 rounded-lg bg-alabaster/90 backdrop-blur-sm text-[10px] font-medium text-charcoal tracking-wide">
+                    Sandstone &amp; Pavers
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Animated Scroll Indicator -->
+        <div class="mt-10 lg:mt-14 flex items-center justify-center lg:justify-start gap-3">
+          <div class="w-[1px] h-10 bg-charcoal/15 relative overflow-hidden">
+            <div class="w-full h-1/2 bg-bronze scroll-line-anim"></div>
+          </div>
+          <span class="text-[11px] uppercase tracking-[0.26em] text-stonegrey">Scroll to Explore Quarry</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. CONTINUOUS SIGNATURE STONE MARQUEE TICKER
+         ====================================================================== -->
+    <section aria-label="Signature Stone Varieties" class="py-5 bg-travertine/80 hairline-t hairline-b">
+      <div class="marquee-wrap">
+        <div class="marquee-track items-center gap-10 text-xs font-semibold uppercase tracking-[0.26em] text-stonegrey">
+          <span>Black Galaxy</span><span class="text-bronze">&bull;</span>
+          <span>Viscont White</span><span class="text-bronze">&bull;</span>
+          <span>Absolute Black</span><span class="text-bronze">&bull;</span>
+          <span>Imperial Gold</span><span class="text-bronze">&bull;</span>
+          <span>Blue Dunes</span><span class="text-bronze">&bull;</span>
+          <span>New Imperial Red</span><span class="text-bronze">&bull;</span>
+          <span>Hassan Green</span><span class="text-bronze">&bull;</span>
+          <span>Alaska White</span><span class="text-bronze">&bull;</span>
+          <span>Black Forest</span><span class="text-bronze">&bull;</span>
+          <span>Paradiso Classic</span><span class="text-bronze">&bull;</span>
+          <span>Moon White</span><span class="text-bronze">&bull;</span>
+          <span>Tan Brown</span><span class="text-bronze">&bull;</span>
+          <!-- Duplicate set for seamless loop -->
+          <span>Black Galaxy</span><span class="text-bronze">&bull;</span>
+          <span>Viscont White</span><span class="text-bronze">&bull;</span>
+          <span>Absolute Black</span><span class="text-bronze">&bull;</span>
+          <span>Imperial Gold</span><span class="text-bronze">&bull;</span>
+          <span>Blue Dunes</span><span class="text-bronze">&bull;</span>
+          <span>New Imperial Red</span><span class="text-bronze">&bull;</span>
+          <span>Hassan Green</span><span class="text-bronze">&bull;</span>
+          <span>Alaska White</span><span class="text-bronze">&bull;</span>
+          <span>Black Forest</span><span class="text-bronze">&bull;</span>
+          <span>Paradiso Classic</span><span class="text-bronze">&bull;</span>
+          <span>Moon White</span><span class="text-bronze">&bull;</span>
+          <span>Tan Brown</span><span class="text-bronze">&bull;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. FOUR ARCHITECTURAL PILLARS (INTERACTIVE ACCORDION)
+         ====================================================================== -->
+    <section id="divisions" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div class="max-w-2xl">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.26em] text-bronze">Our Divisions</span>
+            <h2 class="font-serif text-4xl sm:text-5xl font-medium text-charcoal mt-2 leading-tight">
+              Four Pillars of <span class="italic">Natural Stone</span>
+            </h2>
+          </div>
+          <p class="text-sm text-stonegrey max-w-md leading-relaxed">
+            Hover or select any architectural division to explore our specialized export capabilities across slabs, memorials, landscape pavers, and hand-carved art.
+          </p>
+        </div>
+
+        <div id="pillars-accordion" class="pillars-accordion reveal-scale">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. INTERACTIVE 48-STONE QUARRY EXPLORER
+         ====================================================================== -->
+    <section id="catalog" class="py-20 lg:py-28 bg-travertine/60 hairline-t hairline-b">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+          <div class="max-w-2xl">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.26em] text-bronze">Quarry Collection</span>
+            <h2 class="font-serif text-4xl sm:text-5xl font-medium text-charcoal mt-2 leading-tight">
+              Complete <span class="italic">48-Stone</span> Library
+            </h2>
+            <p class="text-sm text-stonegrey mt-2.5 leading-relaxed">
+              Click any stone slab to open the interactive Slab Inspector and preview Polished, Honed, Leather, and Flamed finishes.
+            </p>
+          </div>
+
+          <!-- Live Search Input -->
+          <div class="w-full lg:w-80 relative">
+            <svg class="w-4 h-4 text-stonegrey absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg>
+            <input
+              id="stone-search"
+              type="search"
+              placeholder="Search 48 stones (e.g. Black Galaxy)..."
+              aria-label="Search stone varieties"
+              class="w-full pl-11 pr-4 py-3 rounded-full bg-white hairline-all text-xs sm:text-sm text-charcoal placeholder:text-stonegrey/70 focus:outline-none focus:border-bronze shadow-sm transition-colors"
+            />
+          </div>
+        </div>
+
+        <!-- Color Family Filters & Live Result Count -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 reveal">
+          <div id="stone-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Stone color family filters">
+            <!-- Populated by JS -->
+          </div>
+          <p id="stone-count-label" class="text-xs font-medium text-stonegrey">Showing 48 of 48 varieties</p>
+        </div>
+
+        <!-- 48-Stone Grid -->
+        <div id="stone-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 sm:gap-5">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="stone-empty-state" class="hidden py-16 text-center bg-white rounded-2xl hairline-all mt-4">
+          <p class="font-serif text-2xl text-charcoal">No matching stone varieties found</p>
+          <p class="text-xs text-stonegrey mt-1.5">Try clearing your search or selecting another color family.</p>
+          <button id="reset-stone-filters" type="button" class="mt-4 px-5 py-2.5 rounded-full bg-charcoal text-alabaster text-xs font-semibold uppercase tracking-wider hover:bg-bronze transition-colors">
+            Reset Filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. PERFECTED "OUR PROCESS — FROM QUARRY TO ARCHITECTURE" SECTION
+         ====================================================================== -->
+    <section id="craftsmanship" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div class="max-w-2xl">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.26em] text-bronze">Our Process</span>
+            <h2 class="font-serif text-4xl sm:text-5xl font-medium text-charcoal mt-2 leading-tight">
+              From Quarry to <span class="italic">Architecture</span>
+            </h2>
+          </div>
+          <p class="text-sm text-stonegrey max-w-md leading-relaxed">
+            Every block follows a disciplined four-stage journey — from geological quarry verification to ISPM-15 export crating. Scroll or select any stage to inspect.
+          </p>
+        </div>
+
+        <!-- Balanced 2-Column Architectural Grid -->
+        <div class="process-grid">
+
+          <!-- Left Sticky Visual Showcase (Desktop Only — Mobile embeds visuals inside each card) -->
+          <div class="hidden lg:block process-sticky-col">
+            <div class="process-showcase">
+              <!-- 4 Cross-Fading Visual Layers populated by JS -->
+              <div id="process-visuals" class="absolute inset-0"></div>
+
+              <!-- Subtle Dark Bottom Scrim ONLY at bottom for crisp legibility -->
+              <div class="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-charcoal/88 via-charcoal/42 to-transparent pointer-events-none z-10"></div>
+
+              <!-- Bottom Overlay Controls & Spec Caption -->
+              <div class="absolute inset-x-0 bottom-0 p-7 text-alabaster z-20">
+                <div class="flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-2.5">
+                    <span id="process-step-pill" class="px-3.5 py-1.5 rounded-full bg-alabaster/92 backdrop-blur-md text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal shadow-sm">
+                      STEP 01 / 04
+                    </span>
+                    <span id="process-spec-badge" class="px-3 py-1.5 rounded-full bg-charcoal/55 backdrop-blur-md border border-white/15 text-[11px] font-medium tracking-wide text-alabaster/95">
+                      Geologist Verified Blocks
+                    </span>
+                  </div>
+
+                  <!-- Clickable Progress Indicator Bars -->
+                  <div id="process-dots" class="flex items-center gap-2" role="tablist" aria-label="Process stage indicators">
+                    <!-- Populated by JS -->
+                  </div>
+                </div>
+
+                <h3 id="process-visual-title" class="font-serif text-3xl font-medium mt-3.5 tracking-tight text-alabaster">
+                  Ethical Quarry Sourcing
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Vertical Timeline Rail + 4 High-Contrast Step Cards -->
+          <div class="process-steps-wrap">
+            <!-- Continuous Vertical Timeline Rail -->
+            <div class="process-rail-track" aria-hidden="true">
+              <div id="process-rail-fill" class="process-rail-fill"></div>
+            </div>
+
+            <!-- 4 Interactive Process Step Cards (Populated by JS) -->
+            <div id="process-cards-list" class="flex flex-col gap-6"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. SPATIAL APPLICATIONS MASONRY / BENTO GALLERY
+         ====================================================================== -->
+    <section id="applications" class="py-20 lg:py-28 bg-travertine/65 hairline-t hairline-b">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Header + Interactive Category Switcher -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.26em] text-bronze">Spatial Applications</span>
+            <h2 class="font-serif text-4xl sm:text-5xl font-medium text-charcoal mt-2">
+              Stone in <span class="italic">Living Architecture</span>
+            </h2>
+          </div>
+
+          <!-- Category Tabs -->
+          <div id="gallery-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Spatial application categories">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Bento Grid -->
+        <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-12 gap-5 reveal-scale">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. ANIMATED METRICS & GLOBAL TRUST BAND
+         ====================================================================== -->
+    <section id="metrics" class="py-16 lg:py-20 bg-alabaster hairline-b">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+
+          <div class="p-6 rounded-2xl bg-white hairline-all text-center reveal">
+            <div class="font-serif text-4xl sm:text-5xl font-semibold text-charcoal">
+              <span class="count-up" data-target="48">0</span><span class="text-bronze">+</span>
+            </div>
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-stonegrey mt-2">Natural Stone Varieties</p>
+            <p class="text-xs text-stonegrey/80 mt-1">Granite, Marble &amp; Exotics</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white hairline-all text-center reveal">
+            <div class="font-serif text-4xl sm:text-5xl font-semibold text-charcoal">
+              <span class="count-up" data-target="4">0</span>
+            </div>
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-stonegrey mt-2">Specialized Divisions</p>
+            <p class="text-xs text-stonegrey/80 mt-1">Slabs, Memorials, Pavers &amp; Art</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white hairline-all text-center reveal">
+            <div class="font-serif text-4xl sm:text-5xl font-semibold text-charcoal">
+              <span class="count-up" data-target="25">0</span><span class="text-bronze">+</span>
+            </div>
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-stonegrey mt-2">Export Destinations</p>
+            <p class="text-xs text-stonegrey/80 mt-1">Global Port-to-Project Reach</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white hairline-all text-center reveal">
+            <div class="font-serif text-4xl sm:text-5xl font-semibold text-charcoal">
+              <span class="count-up" data-target="100">0</span><span class="text-bronze">%</span>
+            </div>
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-stonegrey mt-2">Direct Quarry Sourcing</p>
+            <p class="text-xs text-stonegrey/80 mt-1">Consistent Block-to-Slab Quality</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         9. BESPOKE SAMPLE & QUOTE REQUEST SECTION + GRANITE PLAQUE HOMAGE
+         ====================================================================== -->
+    <section id="contact" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <!-- Left Column: Direct Concierge + Engraved Granite Plaque -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.26em] text-bronze">Bespoke Inquiries</span>
+              <h2 class="font-serif text-4xl sm:text-5xl font-medium text-charcoal mt-2 leading-tight">
+                Request a Sample or <span class="italic">Project Quote</span>
+              </h2>
+              <p class="text-sm text-stonegrey leading-relaxed mt-3">
+                Whether you are specifying container loads of architectural granite slabs, custom memorial monuments, or exterior sandstone pavers, our export desk responds promptly with live block photographs and pricing.
+              </p>
+            </div>
+
+            <!-- Direct Contact Card -->
+            <div class="bg-white rounded-2xl p-6 hairline-all shadow-sm space-y-4">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.2em] text-stonegrey">Direct Export Desk</span>
+                  <a href="tel:+917573950702" class="block font-serif text-3xl font-semibold text-charcoal hover:text-bronze transition-colors mt-0.5">
+                    +91 7573950702
+                  </a>
+                </div>
+                <button id="copy-phone-btn" type="button" class="px-3.5 py-2 rounded-xl bg-travertine text-xs font-medium text-charcoal hover:bg-bronze hover:text-alabaster transition-colors">
+                  Copy No.
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <a href="tel:+917573950702" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-charcoal text-alabaster text-xs font-semibold uppercase tracking-wider hover:bg-bronze transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+                  Click to Call
+                </a>
+                <a href="https://wa.me/917573950702?text=Hello%20Tekton%20International%2C%20I%20would%20like%20to%20request%20a%20quote%20and%20stone%20samples." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-tektonTeal text-white text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition-opacity">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.461 3.477 1.336 4.992L2 22l5.172-1.359a9.93 9.93 0 0 0 4.859 1.266c5.516 0 9.969-4.453 9.969-9.969C22 6.453 17.547 2 12.031 2zm5.82 14.125c-.242.688-1.422 1.313-1.969 1.391-.5.078-1.148.109-1.852-.117-.43-.141-.984-.328-1.695-.633-2.984-1.289-4.93-4.305-5.078-4.5-.148-.195-1.211-1.609-1.211-3.07 0-1.461.766-2.18 1.039-2.477.273-.297.594-.375.797-.375.195 0 .398.008.57.016.18.008.43-.07.672.516.242.594.828 2.023.906 2.172.078.148.125.32.023.516-.094.195-.148.32-.297.492-.148.172-.313.383-.445.516-.148.148-.305.313-.133.609.172.297.766 1.266 1.648 2.047 1.133 1.008 2.086 1.32 2.383 1.469.297.148.469.125.641-.078.172-.195.742-.867.938-1.164.195-.297.398-.25.664-.148.273.094 1.719.813 2.016.961.297.148.492.219.563.344.07.125.07.719-.172 1.406z"/></svg>
+                  WhatsApp Inquiry
+                </a>
+              </div>
+            </div>
+
+            <!-- Catalog Closing Signature: Engraved Black Galaxy Granite Plaque Homage -->
+            <div class="granite-plaque rounded-2xl p-7 text-center relative overflow-hidden">
+              <div class="absolute inset-0 border border-white/10 rounded-2xl pointer-events-none"></div>
+              <p class="font-serif italic text-3xl sm:text-4xl font-semibold tracking-wider gold-engraved">
+                THANK YOU
+              </p>
+              <p class="font-serif text-xs sm:text-sm tracking-[0.28em] uppercase gold-engraved mt-2 opacity-95">
+                Appreciate Your Patronage
+              </p>
+              <div class="w-14 h-[1px] bg-bronze/50 mx-auto mt-4"></div>
+              <p class="text-[10px] uppercase tracking-[0.26em] text-alabaster/60 mt-3">Tekton International • Crafted by Nature</p>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Sample & Quote Form -->
+          <div class="lg:col-span-7 reveal">
+            <form id="inquiry-form" class="bg-white rounded-2xl p-6 sm:p-8 lg:p-10 hairline-all shadow-sm space-y-5" novalidate>
+              <div class="flex items-center justify-between pb-4 hairline-b">
+                <div>
+                  <h3 class="font-serif text-2xl sm:text-3xl font-medium text-charcoal">Sample &amp; Quotation Form</h3>
+                  <p class="text-xs text-stonegrey mt-1">All inquiries are handled directly by our stone specialists.</p>
+                </div>
+                <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-travertine text-[11px] font-medium text-bronze">24h Response</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="form-name" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">Full Name *</label>
+                  <input id="form-name" name="name" type="text" required placeholder="e.g. Aarav Mehta" class="w-full px-4 py-3 rounded-xl bg-alabaster hairline-all text-sm text-charcoal focus:outline-none focus:border-bronze transition-colors" />
+                </div>
+                <div>
+                  <label for="form-contact" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">Email or Phone *</label>
+                  <input id="form-contact" name="contact" type="text" required placeholder="email@studio.com or +91..." class="w-full px-4 py-3 rounded-xl bg-alabaster hairline-all text-sm text-charcoal focus:outline-none focus:border-bronze transition-colors" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="form-division" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">Product Division</label>
+                  <select id="form-division" name="division" class="w-full px-4 py-3 rounded-xl bg-alabaster hairline-all text-sm text-charcoal focus:outline-none focus:border-bronze transition-colors">
+                    <option value="Granite & Marble Slabs & Blocks">Granite &amp; Marble Slabs &amp; Blocks</option>
+                    <option value="Marble & Granite Memorial Monuments">Marble &amp; Granite Memorial Monuments</option>
+                    <option value="Sandstones & Pavers">Sandstones &amp; Pavers</option>
+                    <option value="Marble Monuments & Handicrafts">Marble Monuments &amp; Handicrafts</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="form-stone" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">Selected Stone Variety</label>
+                  <input id="form-stone" name="stone" list="stone-datalist" placeholder="e.g. Black Galaxy, Viscont White" class="w-full px-4 py-3 rounded-xl bg-alabaster hairline-all text-sm text-charcoal focus:outline-none focus:border-bronze transition-colors" />
+                  <datalist id="stone-datalist"></datalist>
+                </div>
+              </div>
+
+              <div>
+                <label for="form-finish" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">Preferred Surface Finish</label>
+                <select id="form-finish" name="finish" class="w-full px-4 py-3 rounded-xl bg-alabaster hairline-all text-sm text-charcoal focus:outline-none focus:border-bronze transition-colors">
+                  <option value="Polished (95+ Gloss)">Polished (95+ Mirror Gloss)</option>
+                  <option value="Honed (Satin Matte)">Honed (Architectural Satin Matte)</option>
+                  <option value="Leather (Tactile Brushed)">Leather (Tactile Brushed)</option>
+                  <option value="Flamed (Anti-Slip Exterior)">Flamed (Anti-Slip Exterior)</option>
+                  <option value="Custom / Mixed Finishes">Custom / Mixed Finishes</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="form-message" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">Project Specifications / Message *</label>
+                <textarea id="form-message" name="message" rows="4" required placeholder="Share approximate square footage, preferred finish (Polished, Honed, Leather, Flamed), thickness, or monument dimensions..." class="w-full px-4 py-3 rounded-xl bg-alabaster hairline-all text-sm text-charcoal focus:outline-none focus:border-bronze transition-colors resize-none"></textarea>
+              </div>
+
+              <!-- Inline Validation Message -->
+              <p id="form-error" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5"></p>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                <p class="text-[11px] text-stonegrey">Need immediate assistance? Call <a href="tel:+917573950702" class="text-charcoal font-semibold underline decoration-bronze/60">+91 7573950702</a></p>
+                <button type="submit" class="px-8 py-3.5 rounded-full bg-charcoal text-alabaster text-xs font-semibold uppercase tracking-[0.16em] hover:bg-bronze transition-colors duration-300 shadow-md shadow-charcoal/10">
+                  Submit Inquiry
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       MINIMALIST ARCHITECTURAL FOOTER
+       ======================================================================== -->
+  <footer class="bg-travertine hairline-t py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 hairline-b">
+        <div>
+          <span class="font-serif text-2xl font-semibold tracking-wide text-charcoal">TEKTON INTERNATIONAL</span>
+          <p class="text-xs uppercase tracking-[0.26em] text-bronze mt-1">Crafted by Nature</p>
+        </div>
+        <div class="flex flex-wrap gap-6 text-xs font-medium text-stonegrey">
+          <a href="#divisions" class="hover:text-charcoal transition-colors">Divisions</a>
+          <a href="#catalog" class="hover:text-charcoal transition-colors">48-Stone Catalog</a>
+          <a href="#craftsmanship" class="hover:text-charcoal transition-colors">Craftsmanship</a>
+          <a href="#applications" class="hover:text-charcoal transition-colors">Applications</a>
+          <a href="#contact" class="hover:text-charcoal transition-colors">Contact</a>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stonegrey">
+        <p>&copy; <span id="footer-year">2026</span> Tekton International. All rights reserved.</p>
+        <p>Export Desk: <a href="tel:+917573950702" class="text-charcoal font-medium hover:text-bronze">+91 7573950702</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       LIGHT-THEME SLAB INSPECTION MODAL
+       ======================================================================== -->
+  <div id="stone-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-stone-name">
+    <!-- Backdrop -->
+    <div id="stone-modal-backdrop" class="absolute inset-0 bg-charcoal/45 backdrop-blur-sm transition-opacity"></div>
+
+    <!-- Modal Card -->
+    <div class="relative z-10 w-full max-w-4xl bg-alabaster rounded-3xl overflow-hidden shadow-2xl hairline-all grid grid-cols-1 md:grid-cols-12 max-h-[90vh] overflow-y-auto">
+      <!-- Close Button -->
+      <button id="close-stone-modal" type="button" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm hairline-all flex items-center justify-center text-charcoal hover:bg-charcoal hover:text-alabaster transition-colors" aria-label="Close Slab Inspector">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+      </button>
+
+      <!-- Left: Interactive Slab Texture Preview -->
+      <div class="md:col-span-6 p-5 sm:p-6 bg-travertine/70 flex flex-col justify-between min-h-[280px] sm:min-h-[380px]">
+        <div id="modal-slab-preview" class="stone-swatch-surface finish-polished w-full flex-1 rounded-2xl shadow-lg hairline-all min-h-[240px] relative transition-all duration-500">
+          <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-alabaster/90 backdrop-blur-sm text-[11px] font-semibold uppercase tracking-wider text-charcoal">
+            Finish: <span id="modal-finish-badge">Polished</span>
+          </div>
+        </div>
+
+        <!-- Interactive Finish Switcher -->
+        <div class="mt-4">
+          <span class="block text-[10px] font-semibold uppercase tracking-[0.22em] text-stonegrey mb-2">Interactive Surface Finish</span>
+          <div id="modal-finish-buttons" class="grid grid-cols-4 gap-2">
+            <button type="button" data-finish="polished" class="finish-btn py-2 rounded-xl text-xs font-medium bg-charcoal text-alabaster transition-colors">Polished</button>
+            <button type="button" data-finish="honed" class="finish-btn py-2 rounded-xl text-xs font-medium bg-white text-charcoal hairline-all hover:border-bronze transition-colors">Honed</button>
+            <button type="button" data-finish="leather" class="finish-btn py-2 rounded-xl text-xs font-medium bg-white text-charcoal hairline-all hover:border-bronze transition-colors">Leather</button>
+            <button type="button" data-finish="flamed" class="finish-btn py-2 rounded-xl text-xs font-medium bg-white text-charcoal hairline-all hover:border-bronze transition-colors">Flamed</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Architectural Specification Details -->
+      <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between bg-white">
+        <div class="space-y-5">
+          <div>
+            <span id="modal-stone-family" class="text-[11px] font-semibold uppercase tracking-[0.24em] text-bronze">Color Family</span>
+            <h3 id="modal-stone-name" class="font-serif text-3xl sm:text-4xl font-medium text-charcoal mt-1">Stone Name</h3>
+          </div>
+
+          <p id="modal-stone-desc" class="text-sm text-stonegrey leading-relaxed"></p>
+
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <div class="p-3.5 rounded-xl bg-alabaster hairline-all">
+              <span class="block text-[10px] uppercase tracking-wider text-stonegrey">Material Class</span>
+              <span id="modal-stone-origin" class="block text-xs font-semibold text-charcoal mt-1">Indian Natural Granite</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-alabaster hairline-all">
+              <span class="block text-[10px] uppercase tracking-wider text-stonegrey">Thickness &amp; Slabs</span>
+              <span class="block text-xs font-semibold text-charcoal mt-1">18 / 20 / 30mm • 280×160cm+</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-stonegrey mb-2">Recommended Applications</span>
+            <div id="modal-stone-uses" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <div class="pt-6 mt-6 hairline-t flex flex-col sm:flex-row gap-3">
+          <button id="modal-request-quote" type="button" class="flex-1 py-3.5 px-5 rounded-full bg-charcoal text-alabaster text-xs font-semibold uppercase tracking-[0.15em] hover:bg-bronze transition-colors">
+            Request Quote for This Stone
+          </button>
+          <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="py-3.5 px-5 rounded-full bg-travertine text-charcoal text-xs font-semibold uppercase tracking-[0.12em] text-center hover:bg-tektonTeal hover:text-white transition-colors">
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION (REPLACES NATIVE ALERT)
+       ======================================================================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[90] max-w-sm translate-y-24 opacity-0 pointer-events-none transition-all duration-400">
+    <div class="bg-charcoal text-alabaster px-5 py-4 rounded-2xl shadow-2xl flex items-start gap-3 border border-white/10">
+      <span class="w-2 h-2 rounded-full bg-bronze mt-1.5 shrink-0"></span>
+      <div>
+        <p id="toast-title" class="text-xs font-semibold uppercase tracking-wider text-bronze">Notification</p>
+        <p id="toast-message" class="text-xs text-alabaster/90 mt-0.5 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script src="js/app.js"></script>
+</body>
+</html>
