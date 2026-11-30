@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products Catalog — Tekton International | Crafted by Nature</title>
+  <meta name="description" content="Explore the complete Tekton International product catalog — 48 Indian granite &amp; marble varieties, custom memorial monuments, sandstone pavers, and hand-carved marble handicrafts with interactive filters." />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Display) & Plus Jakarta Sans (Crisp UI/Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF8F5',
+            travertine: '#F2EFE9',
+            charcoal: '#1A1918',
+            stonegrey: '#5E5A54',
+            bronze: '#A88958',
+            bronzeDark: '#8B6E42',
+            tektonTeal: '#1F6F6D'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Products Page Architectural Stylesheet -->
+  <link rel="stylesheet" href="css/products.css" />
+</head>
+
+<body class="bg-alabaster text-charcoal selection:bg-bronze/20 selection:text-charcoal">
+
+  <!-- Top Reading Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       1. GLASSMORPHIC STICKY HEADER + MOBILE DRAWER
+       ======================================================================== -->
+  <header id="site-header" class="glass-header fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Brand Logo Mark -->
+        <a href="index.html" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-white hairline-all flex items-center justify-center shadow-sm group-hover:border-bronze/50 transition-colors">
+            <svg viewBox="0 0 44 44" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="22" cy="22" r="15" stroke="#1F6F6D" stroke-width="1.35" stroke-opacity="0.85" />
+              <ellipse cx="22" cy="22" rx="15" ry="6.5" transform="rotate(-24 22 22)" stroke="#1F6F6D" stroke-width="1.2" />
+              <ellipse cx="22" cy="22" rx="15" ry="6.5" transform="rotate(34 22 22)" stroke="#A88958" stroke-width="1.15" />
+              <circle cx="11" cy="17" r="2.2" fill="#1F6F6D" />
+              <circle cx="29" cy="11" r="2.4" fill="#1F6F6D" />
+              <circle cx="33" cy="25" r="2.1" fill="#A88958" />
+              <circle cx="16" cy="31" r="1.9" fill="#1A1918" />
+              <path d="M17 16H27M22 16V29" stroke="#1A1918" stroke-width="2.1" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="leading-none">
+            <span class="block font-serif text-2xl font-semibold tracking-wide text-charcoal">TEKTON</span>
+            <span class="block text-[10px] tracking-[0.32em] uppercase text-stonegrey mt-0.5">International</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-8 text-[13px] font-medium tracking-wide text-stonegrey" aria-label="Main Navigation">
+          <a href="index.html" class="hover:text-charcoal transition-colors py-2">Home</a>
+          <a href="about.html" class="hover:text-charcoal transition-colors py-2">About Us</a>
+          <a href="products.html" class="text-charcoal font-semibold transition-colors py-2" aria-current="page">Products</a>
+          <a href="export.html" class="hover:text-charcoal transition-colors py-2">Export</a>
+          <a href="contact.html" class="hover:text-charcoal transition-colors py-2">Contact</a>
+        </nav>
+
+        <!-- Desktop Actions -->
+        <div class="hidden lg:flex items-center gap-3.5">
+          <button id="header-tray-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white hairline-all text-xs font-semibold text-charcoal hover:border-bronze transition-colors">
+            <svg class="w-4 h-4 text-bronze" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/></svg>
+            Sample Box
+            <span id="header-tray-count" class="px-2 py-0.5 rounded-full bg-charcoal text-alabaster text-[10px] font-bold">0</span>
+          </button>
+          <a href="tel:+917573950702" class="px-5 py-2.5 rounded-full bg-charcoal text-alabaster text-xs font-medium tracking-wider uppercase hover:bg-bronze transition-colors duration-300 shadow-sm">
+            +91 7573950702
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl hairline-all bg-white text-charcoal focus:outline-none" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5m-16.5 4.5h16.5" />
+          </svg>
+          <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="lg:hidden hidden bg-alabaster/98 backdrop-blur-xl hairline-b">
+      <div class="px-6 py-6 flex flex-col gap-4">
+        <a href="index.html" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">Home</a>
+        <a href="about.html" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">About Us</a>
+        <a href="products.html" class="mobile-nav-link text-base font-semibold text-charcoal py-2 hairline-b" aria-current="page">Products</a>
+        <a href="export.html" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">Export</a>
+        <a href="contact.html" class="mobile-nav-link text-base font-medium text-charcoal py-2">Contact</a>
+        <div class="pt-3 flex flex-col sm:flex-row gap-3">
+          <a href="tel:+917573950702" class="flex-1 text-center py-3 rounded-xl hairline-all bg-white text-sm font-medium text-charcoal">Call +91 7573950702</a>
+          <a href="https://wa.me/917573950702?text=Hello%20Tekton%20International%2C%20I%20would%20like%20to%20inquire%20about%20your%20product%20catalog." target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-3 rounded-xl bg-charcoal text-alabaster text-sm font-medium">WhatsApp Desk</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ======================================================================
+         2. COMPACT EDITORIAL CATALOG HEADER BANNER
+         ====================================================================== -->
+    <section class="pt-28 pb-10 lg:pt-32 lg:pb-12 architectural-grid-bg hairline-b">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-3xl">
+            <nav aria-label="Breadcrumb" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white hairline-all text-[11px] font-semibold uppercase tracking-[0.2em] text-stonegrey mb-4 shadow-sm">
+              <a href="index.html" class="hover:text-charcoal transition-colors">Home</a>
+              <span class="text-bronze">/</span>
+              <span class="text-charcoal">Products Catalog</span>
+            </nav>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[58px] font-medium leading-[1.04] tracking-tight text-charcoal">
+              <span class="kinetic-line kinetic-delay-1"><span>Complete Natural Stone</span></span>
+              <span class="kinetic-line kinetic-delay-2"><span class="italic font-normal text-bronze">&amp; Architectural Catalog.</span></span>
+            </h1>
+            <p class="text-sm sm:text-base text-stonegrey leading-relaxed max-w-2xl mt-3 font-light">
+              Browse all <strong class="font-medium text-charcoal">61 Tekton International products</strong> in one place — including all 48 Indian granite &amp; marble slab varieties, custom memorial monuments, sandstone &amp; granite pavers, and hand-carved marble handicrafts.
+            </p>
+          </div>
+
+          <!-- Quick Division Jump Pills -->
+          <div id="quick-division-pills" class="flex flex-wrap gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. MAIN PRODUCTS CATALOG WORKSPACE (LEFT FILTERS + RIGHT ALL PRODUCTS)
+         ====================================================================== -->
+    <section id="catalog-workspace" class="py-10 lg:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Mobile / Tablet Sticky Filter Trigger Bar (< 1024px) -->
+        <div class="lg:hidden sticky top-20 z-30 -mx-4 px-4 py-3 mb-6 bg-alabaster/95 backdrop-blur-md hairline-b flex items-center justify-between gap-3">
+          <button id="open-mobile-filters" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-charcoal text-alabaster text-xs font-semibold uppercase tracking-wider shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75"/></svg>
+            Filters
+            <span id="mobile-active-filter-badge" class="hidden px-1.5 py-0.5 rounded-full bg-bronze text-white text-[10px]">0</span>
+          </button>
+
+          <span id="mobile-product-count" class="text-xs font-medium text-stonegrey">61 Products</span>
+
+          <select id="mobile-sort-select" aria-label="Sort products" class="px-3 py-2 rounded-full bg-white hairline-all text-xs font-medium text-charcoal focus:outline-none">
+            <option value="featured">Catalog Order</option>
+            <option value="az">Name: A to Z</option>
+            <option value="za">Name: Z to A</option>
+            <option value="division">By Division</option>
+          </select>
+        </div>
+
+        <!-- 12-Column Split Layout: Left Sidebar (3 Cols) + Right Product Catalog (9 Cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- ================================================================
+               LEFT COLUMN: ALL FILTERS SIDEBAR (STICKY ON DESKTOP)
+               ================================================================ -->
+          <aside aria-label="Product Filters" class="hidden lg:block lg:col-span-3 filter-sidebar-sticky">
+            <div id="desktop-filter-container" class="bg-white rounded-3xl p-6 hairline-all shadow-sm space-y-6">
+              <!-- Populated dynamically by JS so desktop & mobile drawers stay 100% synced -->
+            </div>
+          </aside>
+
+          <!-- ================================================================
+               RIGHT COLUMN: ALL PRODUCTS GRID & TOOLBAR
+               ================================================================ -->
+          <div class="lg:col-span-9 space-y-6">
+
+            <!-- Desktop Toolbar: Live Count, Active Filter Chips, Sort & View Switcher -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 hairline-all shadow-sm space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <p id="desktop-product-count" class="text-xs sm:text-sm font-semibold text-charcoal">
+                    Showing all 61 products
+                  </p>
+                  <button id="toolbar-clear-btn" type="button" class="hidden text-xs font-medium text-bronze hover:text-charcoal underline underline-offset-2 transition-colors">
+                    Reset all
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <!-- Sort Dropdown -->
+                  <div class="hidden sm:flex items-center gap-2">
+                    <label for="desktop-sort-select" class="text-[11px] uppercase tracking-wider text-stonegrey font-semibold">Sort:</label>
+                    <select id="desktop-sort-select" class="px-3.5 py-2 rounded-xl bg-alabaster hairline-all text-xs font-medium text-charcoal focus:outline-none focus:border-bronze">
+                      <option value="featured">Catalog Sequence (PDF)</option>
+                      <option value="az">Alphabetical (A – Z)</option>
+                      <option value="za">Alphabetical (Z – A)</option>
+                      <option value="division">Group by Division</option>
+                    </select>
+                  </div>
+
+                  <!-- Grid Density Toggle (3-Col vs 4-Col) -->
+                  <div class="hidden md:flex items-center p-1 rounded-xl bg-alabaster hairline-all" role="group" aria-label="Grid columns toggle">
+                    <button type="button" data-cols="3" class="grid-col-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-charcoal text-alabaster transition-colors" title="3-Column Spacious View">
+                      3 Col
+                    </button>
+                    <button type="button" data-cols="4" class="grid-col-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-stonegrey hover:text-charcoal transition-colors" title="4-Column Compact View">
+                      4 Col
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Active Filter Chips Strip -->
+              <div id="active-filter-chips" class="hidden flex-wrap items-center gap-2 pt-3 hairline-t">
+                <!-- Populated dynamically by JS -->
+              </div>
+            </div>
+
+            <!-- ALL PRODUCTS GRID -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+              <!-- Populated dynamically by JS — all 61 products visible by default -->
+            </div>
+
+            <!-- Empty Filter Result State -->
+            <div id="products-empty-state" class="hidden bg-white rounded-3xl p-12 text-center hairline-all shadow-sm">
+              <div class="w-14 h-14 rounded-2xl bg-travertine mx-auto flex items-center justify-center text-bronze mb-4">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg>
+              </div>
+              <h3 class="font-serif text-3xl font-medium text-charcoal">No Products Match Your Filter Combination</h3>
+              <p class="text-sm text-stonegrey max-w-md mx-auto mt-2">
+                Try unchecking a finish or color swatch on the left panel, or reset all filters to view all 61 Tekton International products.
+              </p>
+              <button id="empty-reset-btn" type="button" class="mt-6 px-6 py-3 rounded-full bg-charcoal text-alabaster text-xs font-semibold uppercase tracking-[0.16em] hover:bg-bronze transition-colors">
+                Show All 61 Products
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. MULTI-PRODUCT SAMPLE BOX & QUOTATION FORM SECTION
+         ====================================================================== -->
+    <section id="inquiry-section" class="py-16 lg:py-24 bg-travertine/65 hairline-t">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+          <!-- Left 5 Cols: Selected Sample Box + Granite Plaque Homage -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.26em] text-bronze">Curated Sample Box</span>
+              <h2 class="font-serif text-4xl sm:text-5xl font-medium text-charcoal mt-2 leading-tight">
+                Request Samples <span class="italic">&amp; Export Pricing</span>
+              </h2>
+              <p class="text-sm text-stonegrey leading-relaxed mt-3">
+                Click <strong class="font-medium text-charcoal">“+ Sample”</strong> on any product card above to build a custom architectural sample box, or submit a direct inquiry below.
+              </p>
+            </div>
+
+            <!-- Selected Sample Items List -->
+            <div class="bg-white rounded-2xl p-5 hairline-all shadow-sm space-y-3">
+              <div class="flex items-center justify-between pb-2.5 hairline-b">
+                <span class="text-xs font-semibold uppercase tracking-wider text-charcoal">Your Sample Box (<span id="tray-inline-count">0</span>)</span>
+                <button id="clear-tray-btn" type="button" class="text-[11px] font-medium text-stonegrey hover:text-bronze transition-colors">Clear All</button>
+              </div>
+              <div id="tray-items-list" class="flex flex-wrap gap-2 min-h-[42px] items-center">
+                <span class="text-xs text-stonegrey italic">No stones added yet — click “+ Sample” on any product card.</span>
+              </div>
+            </div>
+
+            <!-- Engraved Black Galaxy Granite Plaque Homage -->
+            <div class="granite-plaque rounded-2xl p-7 text-center relative overflow-hidden">
+              <div class="absolute inset-0 border border-white/10 rounded-2xl pointer-events-none"></div>
+              <p class="font-serif italic text-3xl sm:text-4xl font-semibold tracking-wider gold-engraved">
+                THANK YOU
+              </p>
+              <p class="font-serif text-xs sm:text-sm tracking-[0.28em] uppercase gold-engraved mt-2 opacity-95">
+                Appreciate Your Patronage
+              </p>
+              <div class="w-14 h-[1px] bg-bronze/50 mx-auto mt-4"></div>
+              <p class="text-[10px] uppercase tracking-[0.26em] text-alabaster/60 mt-3">Tekton International &bull; +91 7573950702</p>
+            </div>
+          </div>
+
+          <!-- Right 7 Cols: Quotation & Sample Form -->
+          <div class="lg:col-span-7 reveal">
+            <form id="catalog-inquiry-form" class="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 hairline-all shadow-sm space-y-5" novalidate>
+              <div class="flex items-center justify-between pb-4 hairline-b">
+                <div>
+                  <h3 class="font-serif text-2xl sm:text-3xl font-medium text-charcoal">Catalog Inquiry &amp; Sample Order</h3>
+                  <p class="text-xs text-stonegrey mt-1">Direct factory &amp; quarry pricing with live slab photographs.</p>
+                </div>
+                <button id="copy-phone-btn" type="button" class="px-3.5 py-2 rounded-xl bg-travertine text-xs font-medium text-charcoal hover:bg-bronze hover:text-alabaster transition-colors">
+                  Copy +91 7573950702
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="cat-name" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">Full Name / Firm *</label>
+                  <input id="cat-name" type="text" required placeholder="e.g. Rohan Kapoor / Studio Ark" class="w-full px-4 py-3 rounded-xl bg-alabaster hairline-all text-sm text-charcoal focus:outline-none focus:border-bronze transition-colors" />
+                </div>
+                <div>
+                  <label for="cat-contact" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">Email or WhatsApp No. *</label>
+                  <input id="cat-contact" type="text" required placeholder="name@company.com or +91..." class="w-full px-4 py-3 rounded-xl bg-alabaster hairline-all text-sm text-charcoal focus:outline-none focus:border-bronze transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label for="cat-selected-products" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">Selected Products / Stones *</label>
+                <input id="cat-selected-products" type="text" required placeholder="e.g. Black Galaxy, Viscont White, Radial Granite Cobblestones..." class="w-full px-4 py-3 rounded-xl bg-alabaster hairline-all text-sm text-charcoal focus:outline-none focus:border-bronze transition-colors" />
+              </div>
+
+              <div>
+                <label for="cat-notes" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">Finish, Thickness &amp; Destination Details</label>
+                <textarea id="cat-notes" rows="3" placeholder="Share desired finish (Polished, Honed, Leather, Flamed), thickness (18/20/30mm), quantity, or destination port..." class="w-full px-4 py-3 rounded-xl bg-alabaster hairline-all text-sm text-charcoal focus:outline-none focus:border-bronze transition-colors resize-none"></textarea>
+              </div>
+
+              <p id="cat-form-error" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5"></p>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                <a href="https://wa.me/917573950702?text=Hello%20Tekton%20International%2C%20I%20would%20like%20to%20request%20samples%20and%20pricing%20from%20your%20product%20catalog." target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-tektonTeal hover:underline">
+                  Or send directly via WhatsApp &rarr;
+                </a>
+                <button type="submit" class="px-8 py-3.5 rounded-full bg-charcoal text-alabaster text-xs font-semibold uppercase tracking-[0.16em] hover:bg-bronze transition-colors duration-300 shadow-md shadow-charcoal/10">
+                  Submit Sample &amp; Quote Request
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MINIMALIST ARCHITECTURAL FOOTER
+       ======================================================================== -->
+  <footer class="bg-alabaster hairline-t py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 hairline-b">
+        <div>
+          <span class="font-serif text-2xl font-semibold tracking-wide text-charcoal">TEKTON INTERNATIONAL</span>
+          <p class="text-xs uppercase tracking-[0.26em] text-bronze mt-1">Crafted by Nature &bull; 61-Product Architectural Catalog</p>
+        </div>
+        <div class="flex flex-wrap gap-6 text-xs font-medium text-stonegrey">
+          <a href="index.html" class="hover:text-charcoal transition-colors">Home</a>
+          <a href="about.html" class="hover:text-charcoal transition-colors">About Us</a>
+          <a href="products.html" class="hover:text-charcoal transition-colors">Products</a>
+          <a href="export.html" class="hover:text-charcoal transition-colors">Export</a>
+          <a href="#inquiry-section" class="hover:text-charcoal transition-colors">Contact</a>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stonegrey">
+        <p>&copy; <span id="footer-year">2026</span> Tekton International. All rights reserved.</p>
+        <p>Export Desk: <a href="tel:+917573950702" class="text-charcoal font-medium hover:text-bronze">+91 7573950702</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MOBILE SLIDE-OVER LEFT FILTER DRAWER (< 1024px)
+       ======================================================================== -->
+  <div id="mobile-filter-modal" class="fixed inset-0 z-[80] hidden lg:hidden" role="dialog" aria-modal="true" aria-label="Product Filters">
+    <div id="mobile-filter-backdrop" class="absolute inset-0 bg-charcoal/45 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-sm h-full bg-white shadow-2xl flex flex-col">
+      <div class="px-5 py-4 hairline-b flex items-center justify-between">
+        <span class="font-serif text-2xl font-medium text-charcoal">Filter Catalog</span>
+        <button id="close-mobile-filters" type="button" class="w-9 h-9 rounded-full bg-alabaster hairline-all flex items-center justify-center text-charcoal" aria-label="Close Filters">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="mobile-filter-container" class="flex-1 overflow-y-auto p-5 space-y-6">
+        <!-- Populated dynamically by JS -->
+      </div>
+      <div class="p-4 hairline-t bg-alabaster flex items-center gap-3">
+        <button id="mobile-drawer-clear" type="button" class="flex-1 py-3 rounded-full bg-white hairline-all text-xs font-semibold uppercase tracking-wider text-charcoal">
+          Reset
+        </button>
+        <button id="mobile-drawer-apply" type="button" class="flex-1 py-3 rounded-full bg-charcoal text-alabaster text-xs font-semibold uppercase tracking-wider">
+          Show Results
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PRODUCT & SLAB INSPECTION MODAL
+       ======================================================================== -->
+  <div id="product-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+    <div id="product-modal-backdrop" class="absolute inset-0 bg-charcoal/45 backdrop-blur-sm"></div>
+
+    <div class="relative z-10 w-full max-w-4xl bg-alabaster rounded-3xl overflow-hidden shadow-2xl hairline-all grid grid-cols-1 md:grid-cols-12 max-h-[90vh] overflow-y-auto">
+      <button id="close-product-modal" type="button" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm hairline-all flex items-center justify-center text-charcoal hover:bg-charcoal hover:text-alabaster transition-colors" aria-label="Close Product Inspector">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+      </button>
+
+      <!-- Left: Visual / Mineral Finish Preview -->
+      <div class="md:col-span-6 p-5 sm:p-6 bg-travertine/75 flex flex-col justify-between min-h-[280px] sm:min-h-[380px]">
+        <div id="modal-visual-box" class="stone-swatch-surface finish-polished w-full flex-1 rounded-2xl shadow-lg hairline-all min-h-[240px] relative overflow-hidden">
+          <img id="modal-photo-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute bottom-3 left-3 z-10 px-3 py-1 rounded-full bg-alabaster/92 backdrop-blur-sm text-[11px] font-semibold uppercase tracking-wider text-charcoal">
+            Finish: <span id="modal-finish-label">Polished</span>
+          </div>
+        </div>
+
+        <!-- Interactive Finish Switcher (for Stone Slabs) -->
+        <div id="modal-finish-controls" class="mt-4">
+          <span class="block text-[10px] font-semibold uppercase tracking-[0.22em] text-stonegrey mb-2">Interactive Surface Finish</span>
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" data-finish="polished" class="modal-fin-btn py-2 rounded-xl text-xs font-medium bg-charcoal text-alabaster transition-colors">Polished</button>
+            <button type="button" data-finish="honed" class="modal-fin-btn py-2 rounded-xl text-xs font-medium bg-white text-charcoal hairline-all hover:border-bronze transition-colors">Honed</button>
+            <button type="button" data-finish="leather" class="modal-fin-btn py-2 rounded-xl text-xs font-medium bg-white text-charcoal hairline-all hover:border-bronze transition-colors">Leather</button>
+            <button type="button" data-finish="flamed" class="modal-fin-btn py-2 rounded-xl text-xs font-medium bg-white text-charcoal hairline-all hover:border-bronze transition-colors">Flamed</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Product Specifications -->
+      <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between bg-white">
+        <div class="space-y-5">
+          <div>
+            <span id="modal-division-badge" class="text-[11px] font-semibold uppercase tracking-[0.24em] text-bronze">Division</span>
+            <h3 id="modal-product-title" class="font-serif text-3xl sm:text-4xl font-medium text-charcoal mt-1">Product Name</h3>
+          </div>
+
+          <p id="modal-product-desc" class="text-sm text-stonegrey leading-relaxed"></p>
+
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="p-3.5 rounded-xl bg-alabaster hairline-all">
+              <span class="block text-[10px] uppercase tracking-wider text-stonegrey">Color / Palette</span>
+              <span id="modal-color-label" class="block text-xs font-semibold text-charcoal mt-1">Whites &amp; Ivories</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-alabaster hairline-all">
+              <span class="block text-[10px] uppercase tracking-wider text-stonegrey">Dimensions &amp; Export</span>
+              <span id="modal-dims-label" class="block text-xs font-semibold text-charcoal mt-1">18 / 20 / 30mm &bull; ISPM-15</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-stonegrey mb-2">Recommended Applications</span>
+            <div id="modal-uses-list" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <div class="pt-6 mt-6 hairline-t flex flex-col sm:flex-row gap-3">
+          <button id="modal-add-sample-btn" type="button" class="flex-1 py-3.5 px-5 rounded-full bg-charcoal text-alabaster text-xs font-semibold uppercase tracking-[0.14em] hover:bg-bronze transition-colors">
+            Add to Sample Box
+          </button>
+          <a id="modal-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="py-3.5 px-5 rounded-full bg-travertine text-charcoal text-xs font-semibold uppercase tracking-[0.12em] text-center hover:bg-tektonTeal hover:text-white transition-colors">
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION
+       ======================================================================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[95] max-w-sm translate-y-24 opacity-0 pointer-events-none transition-all duration-400">
+    <div class="bg-charcoal text-alabaster px-5 py-4 rounded-2xl shadow-2xl flex items-start gap-3 border border-white/10">
+      <span class="w-2 h-2 rounded-full bg-bronze mt-1.5 shrink-0"></span>
+      <div>
+        <p id="toast-title" class="text-xs font-semibold uppercase tracking-wider text-bronze">Notification</p>
+        <p id="toast-message" class="text-xs text-alabaster/90 mt-0.5 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products Catalog Logic -->
+  <script src="js/products.js"></script>
+</body>
+</html>

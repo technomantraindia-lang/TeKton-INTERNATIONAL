@@ -1,0 +1,197 @@
+/* ==========================================================================
+   ARCHITECTURAL DESIGN TOKENS & BASE STYLES
+   ========================================================================== */
+:root {
+  --bg-alabaster: #FAF8F5;
+  --bg-travertine: #F2EFE9;
+  --surface-white: #FFFFFF;
+  --ink-charcoal: #1A1918;
+  --ink-muted: #5E5A54;
+  --accent-bronze: #A88958;
+  --accent-teal: #1F6F6D;
+  --hairline: rgba(26, 25, 24, 0.10);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  background-color: var(--bg-alabaster);
+  color: var(--ink-charcoal);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  overflow-x: clip;
+}
+
+.hairline-b { border-bottom: 1px solid var(--hairline); }
+.hairline-t { border-top: 1px solid var(--hairline); }
+.hairline-r { border-right: 1px solid var(--hairline); }
+.hairline-all { border: 1px solid var(--hairline); }
+
+/* Top Reading Progress Bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: linear-gradient(90deg, #A88958 0%, #D4B47B 60%, #1F6F6D 100%);
+  z-index: 70;
+  transition: width 0.08s linear;
+}
+
+/* Glassmorphic Sticky Header */
+.glass-header {
+  background-color: rgba(250, 248, 245, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(26, 25, 24, 0.06);
+}
+.glass-header.scrolled {
+  background-color: rgba(250, 248, 245, 0.96);
+  box-shadow: 0 10px 30px -15px rgba(26, 25, 24, 0.08);
+  border-bottom-color: rgba(26, 25, 24, 0.10);
+}
+
+/* Architectural Blueprint Grid Backdrop */
+.architectural-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(26, 25, 24, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 25, 24, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Kinetic Hero Reveal */
+.kinetic-line { display: block; overflow: hidden; }
+.kinetic-line > span {
+  display: inline-block;
+  transform: translateY(105%);
+  opacity: 0;
+  animation: kineticUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.kinetic-delay-1 > span { animation-delay: 0.06s; }
+.kinetic-delay-2 > span { animation-delay: 0.18s; }
+
+@keyframes kineticUp {
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sticky Left Filter Sidebar */
+.filter-sidebar-sticky {
+  position: sticky;
+  top: 96px;
+  max-height: calc(100vh - 116px);
+  overflow-y: auto;
+}
+.filter-sidebar-sticky::-webkit-scrollbar { width: 5px; }
+.filter-sidebar-sticky::-webkit-scrollbar-track { background: transparent; }
+.filter-sidebar-sticky::-webkit-scrollbar-thumb { background: #DCD4C8; border-radius: 99px; }
+
+/* Custom Architectural Checkbox */
+.arch-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+  border: 1.5px solid rgba(26, 25, 24, 0.28);
+  background-color: #FAF8F5;
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+.arch-checkbox:checked {
+  background-color: #1A1918;
+  border-color: #1A1918;
+}
+.arch-checkbox:checked::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background-color: #FAF8F5;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+/* Interactive Stone Swatch & Surface Finishes */
+.stone-swatch-surface {
+  position: relative;
+  overflow: hidden;
+}
+.stone-swatch-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, background 0.4s ease;
+}
+.finish-polished::after {
+  background: linear-gradient(125deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.06) 36%, transparent 52%, rgba(255,255,255,0.14) 100%);
+}
+.finish-honed::after {
+  background: rgba(242, 239, 233, 0.16);
+  backdrop-filter: saturate(0.86) contrast(0.95);
+}
+.finish-leather::after {
+  background:
+    repeating-radial-gradient(circle at 30% 40%, rgba(255,255,255,0.07) 0px, rgba(0,0,0,0.07) 2px, transparent 4px),
+    linear-gradient(145deg, rgba(255,255,255,0.10), rgba(0,0,0,0.12));
+}
+.finish-flamed::after {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0px, rgba(0,0,0,0.10) 1.5px, transparent 3px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,0.07) 0px, rgba(0,0,0,0.08) 2px, transparent 4px);
+  backdrop-filter: contrast(1.06) saturate(0.82);
+}
+
+/* Product Card Entrance Animation */
+.product-card-item {
+  animation: cardFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Engraved Granite Plaque Homage */
+.granite-plaque {
+  background:
+    radial-gradient(circle at 18% 28%, rgba(202, 148, 86, 0.45) 0.5px, transparent 2px),
+    radial-gradient(circle at 72% 18%, rgba(215, 168, 106, 0.38) 0.8px, transparent 2.5px),
+    radial-gradient(circle at 84% 72%, rgba(190, 142, 82, 0.42) 0.7px, transparent 2px),
+    radial-gradient(circle at 36% 80%, rgba(255, 255, 255, 0.25) 0.6px, transparent 2px),
+    linear-gradient(135deg, #1E1D1C 0%, #111110 48%, #1C1A18 100%);
+  background-size: 64px 64px, 82px 82px, 54px 54px, 70px 70px, 100% 100%;
+  box-shadow: 0 22px 44px -18px rgba(26, 25, 24, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.gold-engraved {
+  background: linear-gradient(180deg, #F0D69A 0%, #CFA659 52%, #A67E39 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #FAF8F5; }
+::-webkit-scrollbar-thumb { background: #D2C9BC; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #A88958; }

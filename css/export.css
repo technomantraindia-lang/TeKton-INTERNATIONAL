@@ -1,0 +1,269 @@
+/* ==========================================================================
+   ARCHITECTURAL DESIGN TOKENS & BASE STYLES
+   ========================================================================== */
+:root {
+  --bg-alabaster: #FAF8F5;
+  --bg-travertine: #F2EFE9;
+  --surface-white: #FFFFFF;
+  --ink-charcoal: #1A1918;
+  --ink-muted: #5E5A54;
+  --accent-bronze: #A88958;
+  --accent-teal: #1F6F6D;
+  --hairline: rgba(26, 25, 24, 0.10);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  background-color: var(--bg-alabaster);
+  color: var(--ink-charcoal);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main { overflow-x: clip; }
+
+.hairline-b { border-bottom: 1px solid var(--hairline); }
+.hairline-t { border-top: 1px solid var(--hairline); }
+.hairline-all { border: 1px solid var(--hairline); }
+
+/* Top Scroll Progress Bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: linear-gradient(90deg, #A88958 0%, #1F6F6D 60%, #D4B47B 100%);
+  z-index: 70;
+  transition: width 0.08s linear;
+}
+
+/* Glassmorphic Sticky Header */
+.glass-header {
+  background-color: rgba(250, 248, 245, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(26, 25, 24, 0.06);
+}
+.glass-header.scrolled {
+  background-color: rgba(250, 248, 245, 0.96);
+  box-shadow: 0 10px 30px -15px rgba(26, 25, 24, 0.08);
+  border-bottom-color: rgba(26, 25, 24, 0.10);
+}
+
+/* Scroll-Driven Tekton Globe Rings */
+.globe-ring-outer,
+.globe-ring-inner {
+  transform-box: view-box;
+  transform-origin: 22px 22px;
+  will-change: transform;
+}
+
+/* Kinetic Hero Reveal */
+.kinetic-line { display: block; overflow: hidden; }
+.kinetic-line > span {
+  display: inline-block;
+  transform: translateY(105%);
+  opacity: 0;
+  animation: kineticUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.kinetic-delay-1 > span { animation-delay: 0.08s; }
+.kinetic-delay-2 > span { animation-delay: 0.22s; }
+
+@keyframes kineticUp {
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-left.is-visible { opacity: 1; transform: translateX(0); }
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-right.is-visible { opacity: 1; transform: translateX(0); }
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.97) translateY(14px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-scale.is-visible { opacity: 1; transform: scale(1) translateY(0); }
+
+/* Continuous Export Capabilities Marquee */
+.marquee-wrap {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 36s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Architectural Blueprint Grid Background */
+.architectural-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(26, 25, 24, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 25, 24, 0.032) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* ==========================================================================
+   ASIA MARITIME TRADE MAP — D3 CARTOGRAPHIC STYLES
+   ========================================================================== */
+.map-country {
+  fill: #EAE2D2;
+  stroke: #9C8F7C;
+  stroke-width: 0.72;
+  stroke-linejoin: round;
+  transition: fill 0.25s ease, stroke 0.25s ease;
+}
+.map-country:hover {
+  fill: #E1D5BF;
+}
+.map-country-india {
+  fill: url(#indiaSandstoneGrad);
+  stroke: #8E6D3B;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+.map-country-india:hover {
+  fill: url(#indiaSandstoneGrad);
+}
+.sea-watermark {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 9px;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  fill: rgba(45, 52, 50, 0.52);
+  pointer-events: none;
+  user-select: none;
+}
+.country-watermark {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  fill: rgba(26, 25, 24, 0.78);
+  pointer-events: none;
+  user-select: none;
+}
+.shipping-lane {
+  fill: none;
+  stroke: rgba(31, 111, 109, 0.42);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-dasharray: 4 4;
+  transition: stroke 0.3s ease, stroke-width 0.3s ease, opacity 0.3s ease;
+}
+.shipping-lane.is-active {
+  stroke: #1F6F6D;
+  stroke-width: 2.35;
+  stroke-dasharray: 7 4;
+  animation: shipLaneFlow 1.5s linear infinite;
+}
+.shipping-lane.is-dimmed {
+  opacity: 0.16;
+}
+@keyframes shipLaneFlow {
+  to { stroke-dashoffset: -22; }
+}
+.port-pin-group {
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+.port-pin-group.is-dimmed {
+  opacity: 0.22;
+  pointer-events: none;
+}
+.port-pin-badge {
+  transition: fill 0.25s ease, stroke 0.25s ease;
+}
+.port-pin-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pinHaloPulse 2.1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes pinHaloPulse {
+  0% { transform: scale(0.9); opacity: 0.85; }
+  75%, 100% { transform: scale(1.95); opacity: 0; }
+}
+
+/* ==========================================================================
+   HOW WE EXPORT — INTERACTIVE 6-STAGE PIPELINE CARDS
+   ========================================================================== */
+.export-step-card {
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease,
+              background-color 0.3s ease;
+}
+.export-step-card.is-active {
+  background-color: #FFFFFF;
+  border-color: #A88958;
+  box-shadow: 0 22px 44px -18px rgba(26, 25, 24, 0.12);
+  transform: translateY(-3px);
+}
+
+.stage-fade-in {
+  animation: stageFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes stageFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   ENGRAVED GRANITE PLAQUE HOMAGE
+   ========================================================================== */
+.granite-plaque {
+  background:
+    radial-gradient(circle at 18% 28%, rgba(202, 148, 86, 0.45) 0.5px, transparent 2px),
+    radial-gradient(circle at 72% 18%, rgba(215, 168, 106, 0.38) 0.8px, transparent 2.5px),
+    radial-gradient(circle at 84% 72%, rgba(190, 142, 82, 0.42) 0.7px, transparent 2px),
+    radial-gradient(circle at 36% 80%, rgba(255, 255, 255, 0.25) 0.6px, transparent 2px),
+    linear-gradient(135deg, #1E1D1C 0%, #111110 48%, #1C1A18 100%);
+  background-size: 64px 64px, 82px 82px, 54px 54px, 70px 70px, 100% 100%;
+  box-shadow: 0 24px 48px -18px rgba(26, 25, 24, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.gold-engraved {
+  background: linear-gradient(180deg, #F0D69A 0%, #CFA659 52%, #A67E39 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #FAF8F5; }
+::-webkit-scrollbar-thumb { background: #D2C9BC; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #A88958; }
