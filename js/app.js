@@ -5,96 +5,98 @@
  * (e.g. 'assets/interiors/honey-marble-floor.jpg', 'assets/pavers/garden.jpg')
  * =========================================================================
  */
+function tgImg(idx, fallback) {
+  if (typeof TEKTON_GRANITE_IMAGES !== 'undefined' && TEKTON_GRANITE_IMAGES.length > 0) {
+    const file = TEKTON_GRANITE_IMAGES[idx % TEKTON_GRANITE_IMAGES.length];
+    return `Tekton%20Granite_/${encodeURIComponent(file)}`;
+  }
+  return fallback;
+}
+
 const ASSET_MAP = {
   hero: {
-    // Warm honey-veined marble living room interior (from your uploaded reference)
-    mainInterior: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85',
-    // White & gold bookmatched luxury marble slab (from your uploaded reference)
-    goldVeinSlab: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=85',
-    // Natural sandstone garden patio pavers (from your uploaded reference)
-    gardenPavers: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=85'
+    mainInterior: tgImg(49, 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85'),
+    goldVeinSlab: tgImg(55, 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=85'),
+    gardenPavers: tgImg(62, 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=85')
   },
   divisions: {
-    slabs: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
-    memorials: 'https://images.unsplash.com/photo-1548625149-fc4a29cf7092?auto=format&fit=crop&w=1200&q=85',
-    pavers: 'https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1200&q=85',
-    handicrafts: 'https://images.unsplash.com/photo-1577083552431-6e5fd01988ec?auto=format&fit=crop&w=1200&q=85'
+    slabs: tgImg(0, 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85'),
+    memorials: tgImg(6, 'https://images.unsplash.com/photo-1548625149-fc4a29cf7092?auto=format&fit=crop&w=1200&q=85'),
+    pavers: tgImg(17, 'https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1200&q=85'),
+    handicrafts: tgImg(28, 'https://images.unsplash.com/photo-1577083552431-6e5fd01988ec?auto=format&fit=crop&w=1200&q=85'),
+    homeSolutions: tgImg(49, 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85')
   },
   process: [
-    // 01 — Ethical Quarry Sourcing (Raw monumental stone quarry / geological strata)
-    'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85',
-    // 02 — Precision Cutting & Mirror Polishing (Polished architectural marble/granite slab veining)
-    'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85',
-    // 03 — Master Artisan Carving & Custom Finishing (Hand-carved marble relief & sculptural artistry)
-    'https://images.unsplash.com/photo-1577083552431-6e5fd01988ec?auto=format&fit=crop&w=1200&q=85',
-    // 04 — Export-Grade Crating & Global Delivery (International container & export crating logistics)
-    'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=85'
+    tgImg(1, 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85'),
+    tgImg(50, 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85'),
+    tgImg(70, 'https://images.unsplash.com/photo-1577083552431-6e5fd01988ec?auto=format&fit=crop&w=1200&q=85'),
+    tgImg(90, 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=85')
   ],
   applications: {
     interiors: [
       {
-        src: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1100&q=85',
+        src: tgImg(75, 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1100&q=85'),
         title: 'Bookmatched Marble Flooring & Staircases',
         tag: 'Luxury Residences'
       },
       {
-        src: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85',
+        src: tgImg(80, 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85'),
         title: 'Waterfall Granite Kitchen Islands',
         tag: 'Culinary Surfaces'
       },
       {
-        src: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85',
+        src: tgImg(85, 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85'),
         title: 'Gold-Vein Feature Wall Cladding',
         tag: 'Bespoke Interiors'
       }
     ],
     pavers: [
       {
-        src: 'https://images.unsplash.com/photo-1558036117-15d82a90b9b1?auto=format&fit=crop&w=1100&q=85',
+        src: tgImg(95, 'https://images.unsplash.com/photo-1558036117-15d82a90b9b1?auto=format&fit=crop&w=1100&q=85'),
         title: 'Natural Sandstone Garden Patios',
         tag: 'Landscape Architecture'
       },
       {
-        src: 'https://images.unsplash.com/photo-1519999482648-25049ddd37b1?auto=format&fit=crop&w=900&q=85',
+        src: tgImg(100, 'https://images.unsplash.com/photo-1519999482648-25049ddd37b1?auto=format&fit=crop&w=900&q=85'),
         title: 'Radial Granite Cobblestone & Walkways',
         tag: 'Urban Streetscapes'
       },
       {
-        src: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=85',
+        src: tgImg(105, 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=85'),
         title: 'Curved Retaining Walls & Stone Curbing',
         tag: 'Civic & Estates'
       }
     ],
     memorials: [
       {
-        src: 'https://images.unsplash.com/photo-1548625149-fc4a29cf7092?auto=format&fit=crop&w=1100&q=85',
+        src: tgImg(110, 'https://images.unsplash.com/photo-1548625149-fc4a29cf7092?auto=format&fit=crop&w=1100&q=85'),
         title: 'Custom-Carved Granite Headstones & Tiered Memorials',
         tag: 'Absolute Black & Grey'
       },
       {
-        src: 'https://images.unsplash.com/photo-1565060169194-19fabf63012c?auto=format&fit=crop&w=900&q=85',
+        src: tgImg(115, 'https://images.unsplash.com/photo-1565060169194-19fabf63012c?auto=format&fit=crop&w=900&q=85'),
         title: 'Floral, Dove & Gold-Leaf Engravings',
         tag: 'Tailored Designs'
       },
       {
-        src: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=85',
+        src: tgImg(120, 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=85'),
         title: 'Turned Granite Memorial Vases & Bases',
         tag: 'Enduring Craft'
       }
     ],
     handicrafts: [
       {
-        src: 'https://images.unsplash.com/photo-1577083552431-6e5fd01988ec?auto=format&fit=crop&w=1100&q=85',
+        src: tgImg(125, 'https://images.unsplash.com/photo-1577083552431-6e5fd01988ec?auto=format&fit=crop&w=1100&q=85'),
         title: 'Hand-Carved Marble Sculptures & Plinths',
         tag: 'Artisanal Heritage'
       },
       {
-        src: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=85',
+        src: tgImg(130, 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=85'),
         title: 'Traditional Carved Marble Jharokha Niches',
         tag: 'Architectural Ornament'
       },
       {
-        src: 'https://images.unsplash.com/photo-1599619351208-3e6c839d6828?auto=format&fit=crop&w=900&q=85',
+        src: tgImg(135, 'https://images.unsplash.com/photo-1599619351208-3e6c839d6828?auto=format&fit=crop&w=900&q=85'),
         title: 'Classical Pedestals & Heritage Urns',
         tag: 'Cultural Artistry'
       }
@@ -147,6 +149,16 @@ const DIVISIONS = [
     image: ASSET_MAP.divisions.handicrafts,
     summary: 'Celebrate the artistry of skilled Indian stone artisans with hand-carved marble sculptures, traditional jharokha wall niches, classical pedestals, and cultural heritage treasures.',
     highlights: ['Carved Marble Sculptures', 'Traditional Jharokha Niches', 'Architectural Heritage']
+  },
+  {
+    id: 'home-solutions',
+    index: '05',
+    title: 'Home Solution',
+    shortTitle: 'Home Solution',
+    galleryTab: 'interiors',
+    image: ASSET_MAP.divisions.homeSolutions,
+    summary: 'Turnkey natural stone solutions for modern residences — custom kitchen countertops, bathroom vanities, staircases, flooring, and bespoke interior wall cladding.',
+    highlights: ['Kitchen Countertops', 'Bathroom Vanities', 'Flooring & Staircases']
   }
 ];
 
@@ -579,16 +591,24 @@ function initStoneCatalog() {
       return matchesFamily && matchesSearch;
     });
 
-    countLabel.textContent = `Showing ${filtered.length} of ${STONES_DATA.length} varieties`;
+    const visible = (activeFamily === 'all' && !query) ? filtered.slice(0, 10) : filtered;
+    countLabel.textContent = `Showing ${visible.length} of ${STONES_DATA.length} varieties`;
 
-    if (filtered.length === 0) {
+    if (visible.length === 0) {
       grid.innerHTML = '';
       emptyState.classList.remove('hidden');
       return;
     }
 
     emptyState.classList.add('hidden');
-    grid.innerHTML = filtered.map(stone => {
+    grid.innerHTML = visible.map(stone => {
+      const idx = STONES_DATA.indexOf(stone);
+      const mappedIdx = (typeof TEKTON_STONE_IMAGE_BY_NAME !== 'undefined' && stone.name in TEKTON_STONE_IMAGE_BY_NAME)
+        ? TEKTON_STONE_IMAGE_BY_NAME[stone.name]
+        : (typeof TEKTON_SLAB_IMAGE_INDEX !== 'undefined' && idx >= 0
+          ? (TEKTON_SLAB_IMAGE_INDEX[idx] ?? idx)
+          : (idx >= 0 ? idx : 0));
+      const stoneImg = tgImg(mappedIdx, '');
       const bgCSS = buildStoneTextureCSS(stone).replace(/\s+/g, ' ').trim();
       const bgSize = getBackgroundSizeCSS(stone.style);
       return `
@@ -598,10 +618,11 @@ function initStoneCatalog() {
           class="stone-card group text-left bg-white rounded-2xl p-2.5 hairline-all shadow-sm hover:shadow-xl hover:shadow-charcoal/10 hover:-translate-y-1 hover:border-bronze/50 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-bronze/40"
         >
           <div
-            class="stone-swatch-surface finish-polished w-full aspect-[4/3] rounded-xl mb-3 shadow-inner"
+            class="stone-swatch-surface finish-polished w-full aspect-[4/3] rounded-xl mb-3 shadow-inner relative overflow-hidden"
             style="background: ${bgCSS}; background-size: ${bgSize};"
           >
-            <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-alabaster/90 backdrop-blur-sm text-[9px] font-semibold uppercase tracking-wider text-charcoal opacity-0 group-hover:opacity-100 transition-opacity">
+            ${stoneImg ? `<img src="${stoneImg}" alt="${stone.name}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.style.display='none'" />` : ''}
+            <span class="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full bg-alabaster/90 backdrop-blur-sm text-[9px] font-semibold uppercase tracking-wider text-charcoal opacity-0 group-hover:opacity-100 transition-opacity">
               Inspect
             </span>
           </div>

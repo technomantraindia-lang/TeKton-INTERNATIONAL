@@ -294,7 +294,9 @@ const ALL_PRODUCTS = [
     finishes: s.finishes,
     apps: s.apps,
     dims: '18 / 20 / 30mm • 280×160cm+ Slabs',
-    image: null,
+    image: typeof TEKTON_GRANITE_IMAGES !== 'undefined' && typeof TEKTON_SLAB_IMAGE_INDEX !== 'undefined'
+      ? `Tekton%20Granite_/${encodeURIComponent(TEKTON_GRANITE_IMAGES[TEKTON_SLAB_IMAGE_INDEX[i] ?? i])}`
+      : null,
     base: s.base,
     accent1: s.accent1,
     accent2: s.accent2,
@@ -312,7 +314,9 @@ const ALL_PRODUCTS = [
     finishes: p.finishes,
     apps: p.apps,
     dims: p.dims,
-    image: p.image,
+    image: typeof TEKTON_GRANITE_IMAGES !== 'undefined' && typeof TEKTON_ARCH_IMAGE_INDEX !== 'undefined'
+      ? `Tekton%20Granite_/${encodeURIComponent(TEKTON_GRANITE_IMAGES[TEKTON_ARCH_IMAGE_INDEX[i] ?? (SLAB_STONES.length + i)])}`
+      : p.image,
     base: p.base,
     accent1: p.accent1,
     accent2: p.accent2,
@@ -396,6 +400,33 @@ function showToast(title, message) {
  * 6. APPLICATION STATE & CATALOG ENGINE
  * =========================================================================
  */
+function loadSampleTrayFromStorage() {
+  try {
+    const raw = localStorage.getItem('tekton_sample_box');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        return new Set(parsed.map(item => (typeof item === 'string' ? item : item.name)).filter(Boolean));
+      }
+    }
+  } catch (e) {}
+  return new Set(['Black Galaxy', 'Viscont White']);
+}
+
+function saveSampleTrayToStorage(traySet) {
+  try {
+    const raw = localStorage.getItem('tekton_sample_box');
+    const prev = raw ? JSON.parse(raw) : [];
+    const prevMap = new Map(
+      (Array.isArray(prev) ? prev : []).map(item =>
+        typeof item === 'string' ? [item, { name: item, finish: 'Polished', size: '100×100mm Swatch' }] : [item.name, item]
+      )
+    );
+    const next = Array.from(traySet).map(name => prevMap.get(name) || { name, finish: 'Polished', size: '100×100mm Swatch' });
+    localStorage.setItem('tekton_sample_box', JSON.stringify(next));
+  } catch (e) {}
+}
+
 const state = {
   search: '',
   divisions: new Set(),
@@ -405,13 +436,14 @@ const state = {
   apps: new Set(),
   sort: 'featured',
   gridCols: 3,
-  sampleTray: new Set(['Black Galaxy', 'Viscont White'])
+  sampleTray: loadSampleTrayFromStorage()
 };
 
 document.addEventListener('DOMContentLoaded', () => {
   try {
     initNavigation();
     initScrollProgress();
+    initScrollReveal();
     renderQuickDivisionPills();
     renderFilterSidebars();
     bindToolbarEvents();
@@ -453,7 +485,7 @@ function initNavigation() {
   });
 
   document.getElementById('header-tray-btn').addEventListener('click', () => {
-    document.getElementById('inquiry-section').scrollIntoView({ behavior: 'smooth' });
+    window.location.href = 'sample-box.html';
   });
 }
 
@@ -464,6 +496,31 @@ function initScrollProgress() {
     const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
     progressBar.style.width = `${pct}%`;
   }, { passive: true });
+}
+
+function initScrollReveal() {
+  const els = document.querySelectorAll('.reveal');
+  if (!els.length) return;
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+  const obs = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.05 });
+  els.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight) {
+      el.classList.add('is-visible');
+    } else {
+      obs.observe(el);
+    }
+  });
 }
 
 /* --- Quick Top Division Pills --- */
@@ -963,6 +1020,7 @@ function toggleSampleItem(name) {
     state.sampleTray.add(name);
     showToast('Added to Sample Box', `${name} added to your sample & quote tray.`);
   }
+  saveSampleTrayToStorage(state.sampleTray);
   renderSampleTray();
   updateCatalogView();
 }
@@ -1083,6 +1141,7 @@ document.addEventListener('keydown', e => {
 function initInquiryForm() {
   document.getElementById('clear-tray-btn').addEventListener('click', () => {
     state.sampleTray.clear();
+    saveSampleTrayToStorage(state.sampleTray);
     renderSampleTray();
     updateCatalogView();
   });

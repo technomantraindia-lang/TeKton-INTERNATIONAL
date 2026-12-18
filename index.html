@@ -77,6 +77,8 @@
           <a href="index.html" class="text-charcoal font-semibold transition-colors py-2" aria-current="page">Home</a>
           <a href="about.html" class="hover:text-charcoal transition-colors py-2">About Us</a>
           <a href="products.html" class="hover:text-charcoal transition-colors py-2">Products</a>
+          <a href="gallery.html" class="hover:text-charcoal transition-colors py-2">Gallery</a>
+          <a href="sample-box.html" class="hover:text-charcoal transition-colors py-2">Sample Box</a>
           <a href="export.html" class="hover:text-charcoal transition-colors py-2">Export</a>
           <a href="contact.html" class="hover:text-charcoal transition-colors py-2">Contact</a>
         </nav>
@@ -110,6 +112,8 @@
         <a href="index.html" class="mobile-nav-link text-base font-semibold text-charcoal py-2 hairline-b" aria-current="page">Home</a>
         <a href="about.html" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">About Us</a>
         <a href="products.html" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">Products</a>
+        <a href="gallery.html" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">Gallery</a>
+        <a href="sample-box.html" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">Sample Box</a>
         <a href="export.html" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">Export</a>
         <a href="contact.html" class="mobile-nav-link text-base font-medium text-charcoal py-2">Contact</a>
         <div class="pt-3 flex flex-col sm:flex-row gap-3">
@@ -125,11 +129,15 @@
     <!-- ======================================================================
          2. EDITORIAL ARCHITECTURAL HERO SECTION
          ====================================================================== -->
-    <section class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-x-clip">
-      <!-- Subtle warm architectural backdrop accent -->
-      <div class="pointer-events-none absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-travertine/70 to-transparent -z-10"></div>
+    <section class="relative isolate pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+      <!-- Background Video -->
+      <video autoplay muted loop playsinline preload="auto" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full object-cover z-0">
+        <source src="gemini_generated_video%20(1).mp4" type="video/mp4" />
+      </video>
+      <!-- Subtle alabaster readability scrim -->
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-alabaster/88 via-alabaster/65 to-alabaster/25 z-10"></div>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
 
           <!-- Left Editorial Column -->
@@ -155,7 +163,7 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
               </a>
               <a href="#divisions" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hairline-all text-charcoal text-xs font-semibold uppercase tracking-[0.16em] hover:border-bronze hover:text-bronze transition-all duration-300">
-                View 4 Divisions
+                View 5 Divisions
               </a>
             </div>
 
@@ -166,7 +174,7 @@
                 <p class="text-[11px] uppercase tracking-wider text-stonegrey mt-0.5">Curated Stones</p>
               </div>
               <div>
-                <p class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">4</p>
+                <p class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">5</p>
                 <p class="text-[11px] uppercase tracking-wider text-stonegrey mt-0.5">Stone Divisions</p>
               </div>
               <div>
@@ -268,11 +276,11 @@
           <div class="max-w-2xl">
             <span class="text-[11px] font-semibold uppercase tracking-[0.26em] text-bronze">Our Divisions</span>
             <h2 class="font-serif text-4xl sm:text-5xl font-medium text-charcoal mt-2 leading-tight">
-              Four Pillars of <span class="italic">Natural Stone</span>
+              Five Pillars of <span class="italic">Natural Stone</span>
             </h2>
           </div>
           <p class="text-sm text-stonegrey max-w-md leading-relaxed">
-            Hover or select any architectural division to explore our specialized export capabilities across slabs, memorials, landscape pavers, and hand-carved art.
+            Hover or select any architectural division to explore our specialized export capabilities across slabs, memorials, landscape pavers, hand-carved art, and complete home solutions.
           </p>
         </div>
 
@@ -331,6 +339,14 @@
           <button id="reset-stone-filters" type="button" class="mt-4 px-5 py-2.5 rounded-full bg-charcoal text-alabaster text-xs font-semibold uppercase tracking-wider hover:bg-bronze transition-colors">
             Reset Filters
           </button>
+        </div>
+
+        <!-- View Full Collection CTA -->
+        <div class="mt-10 text-center">
+          <a href="products.html" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-charcoal text-alabaster text-xs font-semibold uppercase tracking-[0.18em] hover:bg-bronze transition-colors shadow-md shadow-charcoal/10">
+            <span>View the Collection</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+          </a>
         </div>
       </div>
     </section>
@@ -725,6 +741,7 @@
   </div>
 
   <!-- Application Logic -->
+  <script src="js/granite-gallery.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

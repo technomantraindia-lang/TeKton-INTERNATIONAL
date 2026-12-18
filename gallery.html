@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — Tekton International | Stock &amp; Slab Archive</title>
+  <meta name="description" content="Explore all 154 unedited yard and factory granite slab photographs from Tekton International's live stock archive." />
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF8F5',
+            travertine: '#F2EFE9',
+            charcoal: '#1A1918',
+            stonegrey: '#5E5A54',
+            bronze: '#A88958',
+            bronzeDark: '#8B6E42',
+            tektonTeal: '#1F6F6D'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/products.css" />
+</head>
+
+<body class="bg-alabaster text-charcoal selection:bg-bronze/20 selection:text-charcoal">
+
+  <!-- Top Reading Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       1. GLASSMORPHIC STICKY HEADER + MOBILE DRAWER
+       ======================================================================== -->
+  <header id="site-header" class="glass-header fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Brand Logo Mark -->
+        <a href="index.html" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-white hairline-all flex items-center justify-center shadow-sm group-hover:border-bronze/50 transition-colors">
+            <svg viewBox="0 0 44 44" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="22" cy="22" r="15" stroke="#1F6F6D" stroke-width="1.35" stroke-opacity="0.85" />
+              <ellipse cx="22" cy="22" rx="15" ry="6.5" transform="rotate(-24 22 22)" stroke="#1F6F6D" stroke-width="1.2" />
+              <ellipse cx="22" cy="22" rx="15" ry="6.5" transform="rotate(34 22 22)" stroke="#A88958" stroke-width="1.15" />
+              <circle cx="11" cy="17" r="2.2" fill="#1F6F6D" />
+              <circle cx="29" cy="11" r="2.4" fill="#1F6F6D" />
+              <circle cx="33" cy="25" r="2.1" fill="#A88958" />
+              <circle cx="16" cy="31" r="1.9" fill="#1A1918" />
+              <path d="M17 16H27M22 16V29" stroke="#1A1918" stroke-width="2.1" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="leading-none">
+            <span class="block font-serif text-2xl font-semibold tracking-wide text-charcoal">TEKTON</span>
+            <span class="block text-[10px] tracking-[0.32em] uppercase text-stonegrey mt-0.5">International</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium tracking-wide text-stonegrey" aria-label="Main Navigation">
+          <a href="index.html" class="hover:text-charcoal transition-colors py-2">Home</a>
+          <a href="about.html" class="hover:text-charcoal transition-colors py-2">About Us</a>
+          <a href="products.html" class="hover:text-charcoal transition-colors py-2">Products</a>
+          <a href="gallery.html" class="text-charcoal font-semibold transition-colors py-2" aria-current="page">Gallery</a>
+          <a href="sample-box.html" class="hover:text-charcoal transition-colors py-2">Sample Box</a>
+          <a href="export.html" class="hover:text-charcoal transition-colors py-2">Export</a>
+          <a href="contact.html" class="hover:text-charcoal transition-colors py-2">Contact</a>
+        </nav>
+
+        <!-- Desktop Actions -->
+        <div class="hidden lg:flex items-center gap-3.5">
+          <a href="sample-box.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white hairline-all text-xs font-semibold text-charcoal hover:border-bronze transition-colors">
+            <svg class="w-4 h-4 text-bronze" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/></svg>
+            Sample Box
+          </a>
+          <a href="tel:+917573950702" class="px-5 py-2.5 rounded-full bg-charcoal text-alabaster text-xs font-medium tracking-wider uppercase hover:bg-bronze transition-colors duration-300 shadow-sm">
+            +91 7573950702
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl hairline-all bg-white text-charcoal focus:outline-none" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5m-16.5 4.5h16.5" />
+          </svg>
+          <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="lg:hidden hidden bg-alabaster/98 backdrop-blur-xl hairline-b">
+      <div class="px-6 py-6 flex flex-col gap-4">
+        <a href="index.html" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">Home</a>
+        <a href="about.html" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">About Us</a>
+        <a href="products.html" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">Products</a>
+        <a href="gallery.html" class="mobile-nav-link text-base font-semibold text-charcoal py-2 hairline-b" aria-current="page">Gallery</a>
+        <a href="sample-box.html" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">Sample Box</a>
+        <a href="export.html" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">Export</a>
+        <a href="contact.html" class="mobile-nav-link text-base font-medium text-charcoal py-2">Contact</a>
+        <div class="pt-3 flex flex-col sm:flex-row gap-3">
+          <a href="tel:+917573950702" class="flex-1 text-center py-3 rounded-xl hairline-all bg-white text-sm font-medium text-charcoal">Call +91 7573950702</a>
+          <a href="https://wa.me/917573950702?text=Hello%20Tekton%20International%2C%20I%20would%20like%20to%20inquire%20about%20your%20granite%20stock%20gallery." target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-3 rounded-xl bg-charcoal text-alabaster text-sm font-medium">WhatsApp Desk</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ======================================================================
+         2. COMPACT EDITORIAL GALLERY BANNER
+         ====================================================================== -->
+    <section class="pt-28 pb-10 lg:pt-32 lg:pb-12 architectural-grid-bg hairline-b">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-3xl">
+            <nav aria-label="Breadcrumb" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white hairline-all text-[11px] font-semibold uppercase tracking-[0.2em] text-stonegrey mb-4 shadow-sm">
+              <a href="index.html" class="hover:text-charcoal transition-colors">Home</a>
+              <span class="text-bronze">/</span>
+              <span class="text-charcoal">Gallery</span>
+            </nav>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[58px] font-medium leading-[1.04] tracking-tight text-charcoal">
+              <span class="kinetic-line kinetic-delay-1"><span>Tekton Granite</span></span>
+              <span class="kinetic-line kinetic-delay-2"><span class="italic font-normal text-bronze">Stock &amp; Slab Gallery.</span></span>
+            </h1>
+            <p class="text-sm sm:text-base text-stonegrey leading-relaxed max-w-2xl mt-3 font-light">
+              Browse all <strong class="font-medium text-charcoal">154 unedited yard &amp; factory photographs</strong> from our granite inventory. Click any slab photo to inspect full-size, or click <strong class="font-medium text-charcoal">+ Quote</strong> to add its reference to your Sample Box.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <a href="products.html" class="px-5 py-3 rounded-full bg-white hairline-all text-xs font-semibold uppercase tracking-wider text-charcoal hover:border-bronze transition-colors">
+              View 61-Product Catalog
+            </a>
+            <a href="sample-box.html" class="px-5 py-3 rounded-full bg-charcoal text-alabaster text-xs font-semibold uppercase tracking-wider hover:bg-bronze transition-colors">
+              Open Sample Box
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. TEKTON GRANITE LIVE YARD & SLAB GALLERY (ALL 154 PHOTOS)
+         ====================================================================== -->
+    <section id="granite-gallery-section" class="py-14 lg:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.26em] text-bronze">Live Factory &amp; Yard Archive</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-medium text-charcoal mt-1.5 leading-tight">
+              Filter by <span class="italic font-normal text-bronze">Inspection Batch</span>
+            </h2>
+          </div>
+
+          <p id="granite-gallery-count" class="text-xs sm:text-sm font-semibold text-charcoal shrink-0">
+            Showing all 154 yard &amp; slab photographs
+          </p>
+        </div>
+
+        <!-- Batch Filter Pills -->
+        <div id="granite-gallery-filters" class="flex flex-wrap items-center gap-2">
+          <!-- Populated by js/granite-gallery.js -->
+        </div>
+
+        <!-- Responsive 154-Image Grid -->
+        <div id="granite-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          <!-- Populated by js/granite-gallery.js -->
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MINIMALIST ARCHITECTURAL FOOTER
+       ======================================================================== -->
+  <footer class="bg-alabaster hairline-t py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 hairline-b">
+        <div>
+          <span class="font-serif text-2xl font-semibold tracking-wide text-charcoal">TEKTON INTERNATIONAL</span>
+          <p class="text-xs uppercase tracking-[0.26em] text-bronze mt-1">Crafted by Nature &bull; Live Yard &amp; Slab Gallery</p>
+        </div>
+        <div class="flex flex-wrap gap-6 text-xs font-medium text-stonegrey">
+          <a href="index.html" class="hover:text-charcoal transition-colors">Home</a>
+          <a href="about.html" class="hover:text-charcoal transition-colors">About Us</a>
+          <a href="products.html" class="hover:text-charcoal transition-colors">Products</a>
+          <a href="gallery.html" class="text-charcoal font-semibold transition-colors">Gallery</a>
+          <a href="sample-box.html" class="hover:text-charcoal transition-colors">Sample Box</a>
+          <a href="export.html" class="hover:text-charcoal transition-colors">Export</a>
+          <a href="contact.html" class="hover:text-charcoal transition-colors">Contact</a>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stonegrey">
+        <p>&copy; <span id="footer-year">2026</span> Tekton International. All rights reserved.</p>
+        <p>Export Desk: <a href="tel:+917573950702" class="text-charcoal font-medium hover:text-bronze">+91 7573950702</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       GALLERY LIGHTBOX MODAL (154 YARD PHOTOS)
+       ======================================================================== -->
+  <div id="gallery-lightbox-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="gallery-lb-ref">
+    <div id="gallery-lb-backdrop" class="absolute inset-0 bg-charcoal/75 backdrop-blur-sm"></div>
+
+    <div class="relative z-10 w-full max-w-5xl bg-alabaster rounded-3xl overflow-hidden shadow-2xl hairline-all flex flex-col max-h-[92vh]">
+      <!-- Top Bar -->
+      <div class="px-5 py-3.5 bg-white hairline-b flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="gallery-lb-ref" class="px-3 py-1 rounded-full bg-charcoal text-alabaster text-xs font-semibold tracking-wider shrink-0">TG-001</span>
+          <span id="gallery-lb-filename" class="text-xs font-medium text-charcoal truncate">filename.jpg</span>
+          <span id="gallery-lb-date" class="hidden sm:inline text-xs text-stonegrey shrink-0">14 Dec 2026</span>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <span id="gallery-lb-counter" class="text-xs font-semibold text-stonegrey">1 / 154</span>
+          <button id="gallery-lb-close" type="button" class="w-9 h-9 rounded-full bg-alabaster hairline-all flex items-center justify-center text-charcoal hover:bg-charcoal hover:text-alabaster transition-colors" aria-label="Close Lightbox">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Image Stage -->
+      <div class="relative flex-1 bg-charcoal/95 flex items-center justify-center min-h-[280px] sm:min-h-[420px] overflow-hidden">
+        <img id="gallery-lb-img" src="" alt="" class="max-h-[70vh] w-auto max-w-full object-contain" />
+
+        <button id="gallery-lb-prev" type="button" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-charcoal hover:bg-bronze hover:text-white flex items-center justify-center shadow-lg transition-colors" aria-label="Previous Photo">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/></svg>
+        </button>
+        <button id="gallery-lb-next" type="button" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-charcoal hover:bg-bronze hover:text-white flex items-center justify-center shadow-lg transition-colors" aria-label="Next Photo">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg>
+        </button>
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="px-5 py-4 bg-white hairline-t flex flex-wrap items-center justify-between gap-3">
+        <p class="text-xs text-stonegrey">Reference this photo ID when requesting slab measurements or container pricing.</p>
+        <div class="flex items-center gap-3">
+          <a id="gallery-lb-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full bg-travertine text-charcoal text-xs font-semibold uppercase tracking-wider hover:bg-tektonTeal hover:text-white transition-colors">
+            WhatsApp Inquiry
+          </a>
+          <button id="gallery-lb-quote" type="button" class="px-5 py-2.5 rounded-full bg-charcoal text-alabaster text-xs font-semibold uppercase tracking-wider hover:bg-bronze transition-colors">
+            + Add to Sample Box
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[95] max-w-sm translate-y-24 opacity-0 pointer-events-none transition-all duration-400">
+    <div class="bg-charcoal text-alabaster px-5 py-4 rounded-2xl shadow-2xl flex items-start gap-3 border border-white/10">
+      <span class="w-2 h-2 rounded-full bg-bronze mt-1.5 shrink-0"></span>
+      <div>
+        <p id="toast-title" class="text-xs font-semibold uppercase tracking-wider text-bronze">Notification</p>
+        <p id="toast-message" class="text-xs text-alabaster/90 mt-0.5 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Logic -->
+  <script src="js/granite-gallery.js"></script>
+</body>
+</html>
