@@ -25,6 +25,9 @@
   const SIZE_OPTIONS = ['100×100mm Swatch', '150×150mm Tile', '300×300mm Display'];
 
   function getStoneImage(name) {
+    if (typeof getTektonSwatchSrc === 'function') {
+      return getTektonSwatchSrc(name);
+    }
     if (typeof TEKTON_GRANITE_IMAGES === 'undefined' || typeof TEKTON_SLAB_IMAGE_INDEX === 'undefined') {
       return '';
     }
@@ -168,7 +171,7 @@
       return `
         <div class="rounded-2xl bg-alabaster p-2.5 hairline-all flex flex-col justify-between gap-2">
           <div>
-            <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-travertine mb-2">
+            <div class="w-full aspect-square rounded-xl overflow-hidden bg-travertine mb-2">
               ${imgSrc ? `<img src="${imgSrc}" alt="${name}" loading="lazy" class="w-full h-full object-cover" />` : ''}
             </div>
             <p class="font-serif text-base font-semibold text-charcoal truncate px-0.5">${name}</p>

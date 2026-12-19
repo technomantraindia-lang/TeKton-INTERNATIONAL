@@ -294,8 +294,8 @@ const ALL_PRODUCTS = [
     finishes: s.finishes,
     apps: s.apps,
     dims: '18 / 20 / 30mm • 280×160cm+ Slabs',
-    image: typeof TEKTON_GRANITE_IMAGES !== 'undefined' && typeof TEKTON_SLAB_IMAGE_INDEX !== 'undefined'
-      ? `Tekton%20Granite_/${encodeURIComponent(TEKTON_GRANITE_IMAGES[TEKTON_SLAB_IMAGE_INDEX[i] ?? i])}`
+    image: typeof getTektonSwatchSrc === 'function'
+      ? getTektonSwatchSrc(s.name)
       : null,
     base: s.base,
     accent1: s.accent1,
@@ -314,8 +314,8 @@ const ALL_PRODUCTS = [
     finishes: p.finishes,
     apps: p.apps,
     dims: p.dims,
-    image: typeof TEKTON_GRANITE_IMAGES !== 'undefined' && typeof TEKTON_ARCH_IMAGE_INDEX !== 'undefined'
-      ? `Tekton%20Granite_/${encodeURIComponent(TEKTON_GRANITE_IMAGES[TEKTON_ARCH_IMAGE_INDEX[i] ?? (SLAB_STONES.length + i)])}`
+    image: typeof TEKTON_ARCH_SWATCHES !== 'undefined' && TEKTON_ARCH_SWATCHES[i]
+      ? TEKTON_ARCH_SWATCHES[i]
       : p.image,
     base: p.base,
     accent1: p.accent1,
@@ -884,7 +884,7 @@ function updateCatalogView() {
             role="button"
             tabindex="0"
             aria-label="Inspect ${item.name}"
-            class="inspect-trigger stone-swatch-surface finish-polished w-full aspect-[4/3] rounded-xl mb-3.5 shadow-inner cursor-pointer relative overflow-hidden"
+            class="inspect-trigger stone-swatch-surface finish-polished w-full aspect-square rounded-xl mb-3.5 shadow-inner cursor-pointer relative overflow-hidden"
             style="background: ${bgCSS}; background-size: ${bgSize};"
           >
             ${photoHTML}

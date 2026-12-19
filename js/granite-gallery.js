@@ -65,6 +65,21 @@ const TEKTON_STONE_IMAGE_BY_NAME = {
   'Absolute Black (W)': 25, 'Absolute Black (Med)': 46, 'Black Galaxy': 7, 'Absolute Black': 6
 };
 
+function getTektonSwatchSrc(name) {
+  if (!name) return '';
+  const slug = String(name)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return `Tekton%20Granite_/swatches/${slug}.jpg`;
+}
+
+const TEKTON_ARCH_SWATCHES = [
+  'absolute-black', 'bengal-black', 'aristo-white', 'volcanic-red', 'viscont-white', 'hassan-green',
+  'crystal-yellow', 'ash-black', 'black-impala', 'colonial-gold',
+  'aspen-white', 'p-white', 'moon-white'
+].map(slug => `Tekton%20Granite_/swatches/${slug}.jpg`);
+
 (function initGraniteGallery() {
   const grid = document.getElementById('granite-gallery-grid');
   const filterWrap = document.getElementById('granite-gallery-filters');

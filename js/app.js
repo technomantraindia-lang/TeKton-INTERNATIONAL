@@ -602,13 +602,9 @@ function initStoneCatalog() {
 
     emptyState.classList.add('hidden');
     grid.innerHTML = visible.map(stone => {
-      const idx = STONES_DATA.indexOf(stone);
-      const mappedIdx = (typeof TEKTON_STONE_IMAGE_BY_NAME !== 'undefined' && stone.name in TEKTON_STONE_IMAGE_BY_NAME)
-        ? TEKTON_STONE_IMAGE_BY_NAME[stone.name]
-        : (typeof TEKTON_SLAB_IMAGE_INDEX !== 'undefined' && idx >= 0
-          ? (TEKTON_SLAB_IMAGE_INDEX[idx] ?? idx)
-          : (idx >= 0 ? idx : 0));
-      const stoneImg = tgImg(mappedIdx, '');
+      const stoneImg = typeof getTektonSwatchSrc === 'function'
+        ? getTektonSwatchSrc(stone.name)
+        : '';
       const bgCSS = buildStoneTextureCSS(stone).replace(/\s+/g, ' ').trim();
       const bgSize = getBackgroundSizeCSS(stone.style);
       return `
@@ -618,7 +614,7 @@ function initStoneCatalog() {
           class="stone-card group text-left bg-white rounded-2xl p-2.5 hairline-all shadow-sm hover:shadow-xl hover:shadow-charcoal/10 hover:-translate-y-1 hover:border-bronze/50 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-bronze/40"
         >
           <div
-            class="stone-swatch-surface finish-polished w-full aspect-[4/3] rounded-xl mb-3 shadow-inner relative overflow-hidden"
+            class="stone-swatch-surface finish-polished w-full aspect-square rounded-xl mb-3 shadow-inner relative overflow-hidden"
             style="background: ${bgCSS}; background-size: ${bgSize};"
           >
             ${stoneImg ? `<img src="${stoneImg}" alt="${stone.name}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.style.display='none'" />` : ''}
