@@ -2,13 +2,13 @@
    ARCHITECTURAL DESIGN TOKENS & BASE STYLES
    ========================================================================== */
 :root {
-  --bg-alabaster: #FAF8F5;
-  --bg-travertine: #F2EFE9;
+  --bg-alabaster: #F8FAFC;
+  --bg-travertine: #EEF4FA;
   --surface-white: #FFFFFF;
-  --ink-charcoal: #1A1918;
-  --ink-muted: #5E5A54;
-  --accent-bronze: #A88958;
-  --hairline: rgba(26, 25, 24, 0.10);
+  --ink-charcoal: #0B1F3A;
+  --ink-muted: #4B5E73;
+  --accent-bronze: #00A0E0;
+  --hairline: rgba(11, 31, 58, 0.10);
 }
 
 * {
@@ -40,23 +40,23 @@ main {
   left: 0;
   height: 2.5px;
   width: 0%;
-  background: linear-gradient(90deg, #A88958 0%, #D4B47B 60%, #1F6F6D 100%);
+  background: linear-gradient(90deg, #00A0E0 0%, #38BDF8 60%, #0B56A2 100%);
   z-index: 70;
   transition: width 0.08s linear;
 }
 
 /* Glassmorphic Header */
 .glass-header {
-  background-color: rgba(250, 248, 245, 0.82);
+  background-color: rgba(248, 250, 252, 0.82);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(26, 25, 24, 0.06);
+  border-bottom: 1px solid rgba(11, 31, 58, 0.06);
 }
 
 .glass-header.scrolled {
-  background-color: rgba(250, 248, 245, 0.95);
-  box-shadow: 0 10px 30px -15px rgba(26, 25, 24, 0.08);
-  border-bottom-color: rgba(26, 25, 24, 0.10);
+  background-color: rgba(248, 250, 252, 0.95);
+  box-shadow: 0 10px 30px -15px rgba(11, 31, 58, 0.08);
+  border-bottom-color: rgba(11, 31, 58, 0.10);
 }
 
 /* Kinetic Hero Text Reveal */
@@ -163,11 +163,11 @@ main {
 .pillar-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(26,25,24,0.28) 0%, rgba(26,25,24,0.82) 100%);
+  background: linear-gradient(180deg, rgba(11, 31, 58,0.28) 0%, rgba(11, 31, 58,0.82) 100%);
   transition: background 0.45s ease;
 }
 .pillar-panel.is-active .pillar-overlay {
-  background: linear-gradient(180deg, rgba(26,25,24,0.18) 0%, rgba(26,25,24,0.86) 100%);
+  background: linear-gradient(180deg, rgba(11, 31, 58,0.18) 0%, rgba(11, 31, 58,0.86) 100%);
 }
 .pillar-details {
   max-height: 0;
@@ -273,8 +273,8 @@ main {
   border-radius: 20px;
   overflow: hidden;
   background-color: #EFECE6;
-  border: 1px solid rgba(26, 25, 24, 0.10);
-  box-shadow: 0 28px 60px -24px rgba(26, 25, 24, 0.18);
+  border: 1px solid rgba(11, 31, 58, 0.10);
+  box-shadow: 0 28px 60px -24px rgba(11, 31, 58, 0.18);
 }
 
 .process-visual-layer {
@@ -295,23 +295,23 @@ main {
 /* Built-in luxury mineral texture fallbacks for each process step */
 .process-fallback-0 {
   background:
-    repeating-linear-gradient(125deg, rgba(168,137,88,0.16) 0px, rgba(168,137,88,0.16) 2px, transparent 2px, transparent 28px),
+    repeating-linear-gradient(125deg, rgba(0, 160, 224,0.16) 0px, rgba(0, 160, 224,0.16) 2px, transparent 2px, transparent 28px),
     radial-gradient(ellipse at 30% 25%, #D8CFC2 0%, #B8ACA0 52%, #7D746B 100%);
 }
 .process-fallback-1 {
   background:
-    repeating-linear-gradient(118deg, transparent 0px, transparent 22px, rgba(168,137,88,0.34) 24px, transparent 29px),
-    radial-gradient(ellipse at 70% 30%, #FAF8F5 0%, #EAE5DC 55%, #CFC6B8 100%);
+    repeating-linear-gradient(118deg, transparent 0px, transparent 22px, rgba(0, 160, 224,0.34) 24px, transparent 29px),
+    radial-gradient(ellipse at 70% 30%, #F8FAFC 0%, #EAE5DC 55%, #CFC6B8 100%);
 }
 .process-fallback-2 {
   background:
     radial-gradient(circle at 24% 28%, rgba(255,255,255,0.45) 0%, transparent 55%),
-    repeating-linear-gradient(140deg, rgba(26,25,24,0.06) 0px, rgba(26,25,24,0.06) 1px, transparent 1px, transparent 18px),
+    repeating-linear-gradient(140deg, rgba(11, 31, 58,0.06) 0px, rgba(11, 31, 58,0.06) 1px, transparent 1px, transparent 18px),
     linear-gradient(135deg, #F4F0E8 0%, #DFD8CC 55%, #C4BBB0 100%);
 }
 .process-fallback-3 {
   background:
-    repeating-linear-gradient(90deg, rgba(168,137,88,0.14) 0px, rgba(168,137,88,0.14) 1px, transparent 1px, transparent 36px),
+    repeating-linear-gradient(90deg, rgba(0, 160, 224,0.14) 0px, rgba(0, 160, 224,0.14) 1px, transparent 1px, transparent 36px),
     linear-gradient(145deg, #E5DDD0 0%, #C7B9A5 55%, #8E7F6D 100%);
 }
 
@@ -341,7 +341,7 @@ main {
   left: 0;
   width: 100%;
   height: 25%;
-  background: linear-gradient(180deg, #CBB082 0%, #A88958 65%, #8B6E42 100%);
+  background: linear-gradient(180deg, #CBB082 0%, #00A0E0 65%, #0B56A2 100%);
   border-radius: 99px;
   transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -367,15 +367,15 @@ main {
 
 .process-card:hover {
   opacity: 0.96;
-  border-color: rgba(168, 137, 88, 0.42);
+  border-color: rgba(0, 160, 224, 0.42);
 }
 
 .process-card.is-active {
   opacity: 1;
   background-color: #FFFFFF;
-  border-color: rgba(26, 25, 24, 0.08);
-  border-left: 3px solid #A88958;
-  box-shadow: 0 24px 48px -18px rgba(26, 25, 24, 0.09);
+  border-color: rgba(11, 31, 58, 0.08);
+  border-left: 3px solid #00A0E0;
+  box-shadow: 0 24px 48px -18px rgba(11, 31, 58, 0.09);
   transform: translateX(4px);
 }
 
@@ -385,7 +385,7 @@ main {
 }
 
 .process-card.is-active .process-card-title {
-  color: #1A1918;
+  color: #0B1F3A;
 }
 
 .process-card-desc {
@@ -400,14 +400,14 @@ main {
 .process-tag {
   background-color: #ECE7DE;
   color: #4A4640;
-  border: 1px solid rgba(26, 25, 24, 0.06);
+  border: 1px solid rgba(11, 31, 58, 0.06);
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 .process-card.is-active .process-tag {
-  background-color: rgba(168, 137, 88, 0.11);
+  background-color: rgba(0, 160, 224, 0.11);
   color: #7A5E35;
-  border-color: rgba(168, 137, 88, 0.28);
+  border-color: rgba(0, 160, 224, 0.28);
 }
 
 /* ==========================================================================
@@ -415,17 +415,17 @@ main {
    ========================================================================== */
 .granite-plaque {
   background:
-    radial-gradient(circle at 18% 28%, rgba(168, 137, 88, 0.14) 0.8px, transparent 2.5px),
-    radial-gradient(circle at 72% 18%, rgba(31, 111, 109, 0.10) 0.9px, transparent 2.5px),
-    radial-gradient(circle at 84% 72%, rgba(168, 137, 88, 0.12) 0.8px, transparent 2.2px),
-    linear-gradient(135deg, #FFFFFF 0%, #FAF8F5 52%, #F2EFE9 100%);
+    radial-gradient(circle at 18% 28%, rgba(0, 160, 224, 0.14) 0.8px, transparent 2.5px),
+    radial-gradient(circle at 72% 18%, rgba(11, 86, 162, 0.10) 0.9px, transparent 2.5px),
+    radial-gradient(circle at 84% 72%, rgba(0, 160, 224, 0.12) 0.8px, transparent 2.2px),
+    linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 52%, #EEF4FA 100%);
   background-size: 64px 64px, 82px 82px, 54px 54px, 100% 100%;
-  border: 1px solid rgba(168, 137, 88, 0.35);
-  box-shadow: 0 20px 40px -20px rgba(26, 25, 24, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 160, 224, 0.35);
+  box-shadow: 0 20px 40px -20px rgba(11, 31, 58, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .gold-engraved {
-  background: linear-gradient(180deg, #8B6E42 0%, #A88958 55%, #1A1918 100%);
+  background: linear-gradient(180deg, #0B56A2 0%, #00A0E0 55%, #0B1F3A 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -433,6 +433,6 @@ main {
 
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #FAF8F5; }
-::-webkit-scrollbar-thumb { background: #D2C9BC; border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: #A88958; }
+::-webkit-scrollbar-track { background: #F8FAFC; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #00A0E0; }
