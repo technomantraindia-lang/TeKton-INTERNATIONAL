@@ -151,13 +151,13 @@ const DIVISIONS = [
     highlights: ['Carved Marble Sculptures', 'Traditional Jharokha Niches', 'Architectural Heritage']
   },
   {
-    id: 'home-solutions',
+    id: 'building-material',
     index: '05',
-    title: 'Home Solution',
-    shortTitle: 'Home Solution',
+    title: 'Building Material',
+    shortTitle: 'Building Material',
     galleryTab: 'interiors',
     image: ASSET_MAP.divisions.homeSolutions,
-    summary: 'Turnkey natural stone solutions for modern residences — custom kitchen countertops, bathroom vanities, staircases, flooring, and bespoke interior wall cladding.',
+    summary: 'Turnkey natural stone building materials for residential and commercial construction — custom kitchen countertops, bathroom vanities, staircases, flooring, and architectural cladding.',
     highlights: ['Kitchen Countertops', 'Bathroom Vanities', 'Flooring & Staircases']
   }
 ];
