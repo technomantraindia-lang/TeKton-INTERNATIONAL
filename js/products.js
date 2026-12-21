@@ -5,6 +5,7 @@
  */
 const FILTER_DIVISIONS = [
   { id: 'slabs', label: 'Granite & Marble Slabs', short: 'Slabs & Blocks' },
+  { id: 'marbles', label: 'Marbles', short: 'Marbles' },
   { id: 'memorials', label: 'Memorial Monuments', short: 'Memorials' },
   { id: 'pavers', label: 'Sandstones & Pavers', short: 'Sandstones & Pavers' },
   { id: 'handicrafts', label: 'Marble Handicrafts', short: 'Handicrafts' }
@@ -280,7 +281,48 @@ const ARCHITECTURAL_PRODUCTS = [
   }
 ];
 
-// Build unified 61-product array with unique IDs and metadata
+/**
+ * =========================================================================
+ * 3B. TEKTON MARBLES COLLECTION (33 VARIETIES)
+ * =========================================================================
+ */
+const MARBLE_STONES = [
+  { name: 'Morwad White Marble', color: 'whites', pattern: 'cloud-vein', desc: 'Luminous milky-white Indian marble accented with soft smoky-grey mineral clouds.' },
+  { name: 'Silver Wave Marble', color: 'blacks', pattern: 'bold-vein', desc: 'Architectural silver-grey marble characterized by crisp diagonal linear veining.' },
+  { name: 'Golden Spider Web Marble', color: 'golds', pattern: 'bold-vein', desc: 'Distinctive slate-grey marble laced with intricate golden-ochre web striations.' },
+  { name: 'Silver Travertine Marble', color: 'blacks', pattern: 'cloud-vein', desc: 'Layered pewter and ash-grey striated marble ideal for feature walls and foyers.' },
+  { name: 'Rose Mocha Onyx Marble', color: 'golds', pattern: 'bold-vein', desc: 'Warm blush-cream and caramel-veined marble with organic sweeping movement.' },
+  { name: 'Noir & White Vein Marble', color: 'blacks', pattern: 'bold-vein', desc: 'Deep charcoal marble contrasted by bold flowing ribbons of pure ivory-white.' },
+  { name: 'Travertine Cream Linear Marble', color: 'whites', pattern: 'bold-vein', desc: 'Warm ivory-cream marble crossed by fine horizontal taupe and espresso mineral lines.' },
+  { name: 'Black & Gold Portoro Marble', color: 'blacks', pattern: 'bold-vein', desc: 'Opulent midnight-black marble illuminated by dramatic golden-amber veins.' },
+  { name: 'Pearl Grey Silk Marble', color: 'whites', pattern: 'fine-grain', desc: 'Refined pale-grey marble with subtle linear veining for minimalist interiors.' },
+  { name: 'Smoky Slate & Emerald Marble', color: 'exotics', pattern: 'cloud-vein', desc: 'Deep storm-slate marble transitioning into cool sea-green mineral veining.' },
+  { name: 'Rosso Levanto Burgundy Marble', color: 'reds', pattern: 'bold-vein', desc: 'Rich plum-burgundy marble crisscrossed with crisp white calcite veins.' },
+  { name: 'Midnight Wave Marble', color: 'blacks', pattern: 'cloud-vein', desc: 'Dynamic dark-charcoal marble rippled with shimmering silver-white mineral waves.' },
+  { name: 'Rainforest Moss Marble', color: 'exotics', pattern: 'cloud-vein', desc: 'Earthy ivory-and-moss marble displaying organic botanical mineral patterns.' },
+  { name: 'Ice Grey Breccia Marble', color: 'whites', pattern: 'bold-vein', desc: 'Cool alabaster-grey marble dramatized by bold fractured charcoal veining.' },
+  { name: 'Emerald Forest Green Marble', color: 'exotics', pattern: 'bold-vein', desc: 'Deep Indian forest-green marble threaded with fine gold and pale-jade veins.' },
+  { name: 'Imperial Brown Breccia Marble', color: 'golds', pattern: 'bold-vein', desc: 'Warm chestnut and espresso brecciated marble highlighted by ivory mineral veins.' },
+  { name: 'Antique Bronze & Sage Marble', color: 'exotics', pattern: 'cloud-vein', desc: 'Muted sage-grey marble enriched with warm antique-bronze mineral striations.' },
+  { name: 'Olive Sage Cloud Marble', color: 'exotics', pattern: 'cloud-vein', desc: 'Soft celadon and olive-grey marble with gentle cloudy mineral movement.' },
+  { name: 'Champagne Travertine Marble', color: 'golds', pattern: 'cloud-vein', desc: 'Warm beige-champagne marble layered with soft horizontal sand and taupe bands.' },
+  { name: 'Black & Gold Cosmic Marble', color: 'blacks', pattern: 'bold-vein', desc: 'High-contrast obsidian marble with swirling silver and antique-gold veins.' },
+  { name: 'Dove Grey Mist Marble', color: 'blacks', pattern: 'fine-grain', desc: 'Uniform dove-grey marble with delicate misty white highlights for grand flooring.' },
+  { name: 'Nero Marquina Classic Marble', color: 'blacks', pattern: 'bold-vein', desc: 'Iconic jet-black marble accented by sharp, high-contrast white lightning veins.' },
+  { name: 'Crystal White Botanical Marble', color: 'whites', pattern: 'crystalline', desc: 'Translucent snowy-white marble dotted with subtle dark-jade crystal flecks.' },
+  { name: 'Statuario Graphite Vein Marble', color: 'whites', pattern: 'bold-vein', desc: 'Crisp porcelain-white marble traversed by bold smoky-graphite mineral veins.' },
+  { name: 'Misty Jade & Slate Marble', color: 'exotics', pattern: 'cloud-vein', desc: 'Cool seafoam-slate marble with fluid white and charcoal clouding.' },
+  { name: 'Jaisalmer Fossil Gold Marble', color: 'golds', pattern: 'crystalline', desc: 'Warm honey-beige Indian stone speckled with natural fossilized mineral details.' },
+  { name: 'Teakwood Beige Marble', color: 'golds', pattern: 'fine-grain', desc: 'Warm desert-sandstone-toned marble with fine linear wood-grain striations.' },
+  { name: 'Royal Jaisalmer Yellow Marble', color: 'golds', pattern: 'fine-grain', desc: 'Vibrant golden-ochre Indian marble prized for heritage palaces and sunlit floors.' },
+  { name: 'Teakwood Brown Striated Marble', color: 'golds', pattern: 'bold-vein', desc: 'Rich walnut-brown marble featuring natural horizontal teakwood-grain bands.' },
+  { name: 'Panda White Bookmatch Marble', color: 'whites', pattern: 'bold-vein', desc: 'Dramatic pure-white marble swept with bold ink-black architectural veins.' },
+  { name: 'Ambaji White Marble', color: 'whites', pattern: 'bold-vein', desc: 'Classic Gujarat Ambaji white marble with graceful blue-grey symmetrical veining.' },
+  { name: 'Banswara White Marble', color: 'whites', pattern: 'cloud-vein', desc: 'Bright milky-white Banswara marble with delicate smoky-grey clouding.' },
+  { name: 'Makrana Carrara White Marble', color: 'whites', pattern: 'cloud-vein', desc: 'Timeless luminous white marble interlaced with fine feather-grey veining.' }
+];
+
+// Build unified product array with unique IDs and metadata
 const ALL_PRODUCTS = [
   ...SLAB_STONES.map((s, i) => ({
     id: `slab-${i + 1}`,
@@ -302,9 +344,27 @@ const ALL_PRODUCTS = [
     accent2: s.accent2,
     desc: s.desc
   })),
+  ...MARBLE_STONES.map((m, i) => ({
+    id: `marble-${i + 1}`,
+    order: SLAB_STONES.length + i + 1,
+    name: m.name,
+    division: 'marbles',
+    divisionLabel: 'Marbles',
+    color: m.color,
+    colorLabel: FILTER_COLORS.find(c => c.id === m.color)?.label || 'Natural Marble',
+    pattern: m.pattern,
+    finishes: ['Polished', 'Honed', 'Leather'],
+    apps: ['Flooring & Cladding', 'Kitchen & Vanities', 'Art & Heritage Decor'],
+    dims: '18 / 20mm • Bookmatched Slabs & Tiles',
+    image: `Tekton%20Marbles-20261221T090128Z-1-001/Tekton%20Marbles/swatches/marble-${String(i + 1).padStart(2, '0')}.jpg`,
+    base: '#EAE8E4',
+    accent1: '#A88958',
+    accent2: '#5E5A54',
+    desc: m.desc
+  })),
   ...ARCHITECTURAL_PRODUCTS.map((p, i) => ({
     id: `arch-${i + 1}`,
-    order: SLAB_STONES.length + i + 1,
+    order: SLAB_STONES.length + MARBLE_STONES.length + i + 1,
     name: p.name,
     division: p.division,
     divisionLabel: FILTER_DIVISIONS.find(d => d.id === p.division)?.label || 'Architectural Stone',

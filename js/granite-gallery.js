@@ -80,6 +80,18 @@ const TEKTON_ARCH_SWATCHES = [
   'aspen-white', 'p-white', 'moon-white'
 ].map(slug => `Tekton%20Granite_/swatches/${slug}.jpg`);
 
+const TEKTON_MARBLE_IMAGES = [
+  "20260426_084738(1).jpg","20260822_145200(1).jpg","20261001_095215(1).jpg","20261001_101544(1).jpg",
+  "20261001_101813(1).jpg","20261001_101926(1).jpg","20261001_102026(1).jpg","20261001_163407(1).jpg",
+  "20261001_163547(1).jpg","20261001_163917(1).jpg","20261001_164359(1).jpg","20261001_164419(1).jpg",
+  "20261001_164450(1).jpg","20261001_164919(1).jpg","20261001_164946(1).jpg","20261001_165056(1).jpg",
+  "20261001_165127(1).jpg","20261001_165145(1).jpg","20261001_165309(1).jpg","20261001_165523(1).jpg",
+  "20261001_165621(1).jpg","20261001_165703(1).jpg","20261001_165841(1).jpg","20261001_165848(1).jpg",
+  "20261001_170023(1).jpg","20261025_131158.jpg","20261025_133101(1).jpg","20261025_133731(1).jpg",
+  "20261025_180117(1).jpg","89d897c75d9c9af7e4fdedfed03a1baf(1).jpg","Ambaji-White-Marble(1).png",
+  "banswara-white-marbles(1).png","Untitled-design-2(1).png"
+];
+
 (function initGraniteGallery() {
   const grid = document.getElementById('granite-gallery-grid');
   const filterWrap = document.getElementById('granite-gallery-filters');
@@ -90,6 +102,7 @@ const TEKTON_ARCH_SWATCHES = [
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   function formatPhotoDate(filename) {
+    if (!/^\d{8}/.test(filename)) return 'Marble Archive';
     const y = filename.slice(0, 4);
     const m = parseInt(filename.slice(4, 6), 10) - 1;
     const d = filename.slice(6, 8);
@@ -105,7 +118,7 @@ const TEKTON_ARCH_SWATCHES = [
     return '202511';
   }
 
-  const items = TEKTON_GRANITE_IMAGES.map((file, idx) => ({
+  const graniteItems = TEKTON_GRANITE_IMAGES.map((file, idx) => ({
     index: idx,
     ref: `TG-${String(idx + 1).padStart(3, '0')}`,
     file,
@@ -114,8 +127,20 @@ const TEKTON_ARCH_SWATCHES = [
     batch: getBatchKey(file)
   }));
 
+  const marbleItems = TEKTON_MARBLE_IMAGES.map((file, idx) => ({
+    index: graniteItems.length + idx,
+    ref: `TM-${String(idx + 1).padStart(3, '0')}`,
+    file,
+    src: `Tekton%20Marbles-20261221T090128Z-1-001/Tekton%20Marbles/${encodeURIComponent(file)}`,
+    dateLabel: formatPhotoDate(file),
+    batch: 'marbles'
+  }));
+
+  const items = [...graniteItems, ...marbleItems];
+
   const BATCH_FILTERS = [
     { id: 'all', label: 'All Photos' },
+    { id: 'marbles', label: 'Marbles' },
     { id: '202612', label: 'Dec 2026' },
     { id: '202608-10', label: 'Aug – Oct 2026' },
     { id: '202603-06', label: 'Mar – Jun 2026' },
