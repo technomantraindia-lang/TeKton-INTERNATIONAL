@@ -5,23 +5,23 @@
  */
 const ASSET_MAP = {
   hero: {
-    banner: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85',
-    main: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85',
-    secondary: 'https://images.unsplash.com/photo-1577083552431-6e5fd01988ec?auto=format&fit=crop&w=900&q=85'
+    banner: 'assets/photos/quarry-face.webp',
+    main: 'assets/photos/marble-interior.webp',
+    secondary: 'assets/photos/heritage-marble.webp'
   },
   history: [
-    'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1100&q=85',
-    'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1100&q=85',
-    'https://images.unsplash.com/photo-1548625149-fc4a29cf7092?auto=format&fit=crop&w=1100&q=85',
-    'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1100&q=85'
+    'assets/photos/granite-blocks.webp',
+    'assets/photos/marble-wall.webp',
+    'assets/photos/memorial-garden.webp',
+    'assets/photos/paved-street.webp'
   ],
   services: [
-    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=85',
-    'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1100&q=85',
-    'https://images.unsplash.com/photo-1548625149-fc4a29cf7092?auto=format&fit=crop&w=1100&q=85',
-    'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1100&q=85',
-    'https://images.unsplash.com/photo-1577083552431-6e5fd01988ec?auto=format&fit=crop&w=1100&q=85',
-    'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1100&q=85'
+    'assets/photos/marble-floor.webp',
+    'assets/photos/granite-island.webp',
+    'assets/photos/memorial-garden.webp',
+    'assets/photos/sandstone-garden.webp',
+    'assets/photos/jharokha.webp',
+    'assets/photos/tile-formats.webp'
   ],
   team: [
     'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=700&q=80',

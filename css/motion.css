@@ -1,0 +1,129 @@
+/* Tekton International: movement shared by every page. Works together with js/motion.js.
+   html.mo is set only when the visitor has not asked for reduced motion, so nothing is hidden without it. */
+
+/* --- Page change: five slabs close over the page, then lift on the next one --- */
+.mo-cover { position: fixed; inset: 0; z-index: 200; display: grid; grid-template-columns: repeat(5, 1fr); pointer-events: none; }
+.mo-cover i { background: var(--ink) center/cover; animation: mo-close .42s cubic-bezier(.7, 0, .2, 1) both; animation-delay: calc(var(--n) * 45ms); }
+.mo-cover.open i { animation-name: mo-open; animation-duration: .6s; }
+@keyframes mo-close { from { transform: translateY(101%); } }
+@keyframes mo-open { to { transform: translateY(-101%); } }
+
+/* --- Headings rise word by word --- */
+.mw { display: inline-block; overflow: clip; padding-bottom: .18em; margin-bottom: -.18em; }
+.mw > span { display: inline-block; }
+.mo .mo-words .mw > span { transform: translateY(115%) rotate(5deg); transform-origin: 0 100%; }
+.mo .mo-words.go .mw > span { transform: none; transition: transform .85s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--w) * 60ms); }
+
+/* --- Words light up as they are scrolled past --- */
+.mo .mo-lit .lw { opacity: calc(.18 + .82 * var(--l, 0)); }
+
+/* --- Cards: one entrance per page, so each page moves in its own way --- */
+.mo-wait { opacity: 0; }
+.mo-in { animation: mo-rise .7s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--d, 0) * 55ms); }
+.mo-in.saw { animation-name: mo-saw; animation-duration: .85s; }
+.mo-in.stand { animation-name: mo-stand; animation-duration: .8s; transform-origin: 50% 100%; }
+.mo-in.deal { animation-name: mo-deal; animation-duration: .65s; }
+@keyframes mo-rise { from { opacity: 0; transform: translateY(46px); } }
+@keyframes mo-saw { from { opacity: 0; transform: translateY(120px) scale(.94); } }
+.mo-in.saw img { animation: mo-zoom .85s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--d, 0) * 55ms); }
+@keyframes mo-zoom { from { transform: scale(1.35); } }
+:is(#products-grid, #granite-gallery-grid) [class*="backdrop-blur"] { backdrop-filter: none; }
+@keyframes mo-stand { from { opacity: 0; transform: perspective(900px) rotateX(-68deg); } }
+@keyframes mo-deal { from { opacity: 0; transform: translate(-90px, -50px) rotate(-14deg); } }
+
+/* --- Cards tip towards the pointer and catch the light --- */
+.mo-tip { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px) !important; transition: transform .12s linear, box-shadow .3s !important; position: relative; z-index: 2; }
+.mo-glare { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 45%); mix-blend-mode: soft-light; }
+
+/* --- Buttons: colour is drawn across like a polish pass --- */
+.btn, .tk-call, .tk-inner main :is(a, button).bg-charcoal { background-image: linear-gradient(100deg, var(--blue) 0 92%, transparent); background-repeat: no-repeat; background-size: 0 100%; transition: background-size .45s cubic-bezier(.2, .8, .2, 1), color .25s, border-color .25s, translate .25s; }
+.btn:hover, .tk-call:hover, .tk-inner main :is(a, button).bg-charcoal:hover { background-size: 112% 100%; }
+.btn.light, .moving .btn, .use .btn { background-image: linear-gradient(100deg, var(--sky) 0 92%, transparent); }
+.btn:active, .tk-call:active { translate: 0 2px; }
+
+/* --- A sample flies to the header --- */
+.mo-fly { position: fixed; z-index: 150; pointer-events: none; object-fit: cover; box-shadow: 0 18px 40px -14px rgba(23, 32, 58, .6); }
+.mo-bump { animation: mo-bump .5s cubic-bezier(.2, .8, .2, 1); }
+@keyframes mo-bump { 40% { transform: scale(1.7); } }
+
+/* --- Ribbon of stone above the footer, driven by scroll speed --- */
+.mo-ribbon { overflow: hidden; background: var(--ink); }
+.mo-ribbon div { display: flex; width: max-content; will-change: transform; }
+.mo-ribbon i { flex: none; width: 104px; height: 92px; margin-right: 5px; background: center/cover; transform: skewX(var(--lean, 0deg)); }
+
+/* --- Products: slabs glide past and turn to face you --- */
+.mo-belt { position: relative; overflow: hidden; height: clamp(270px, 42vh, 400px); background: linear-gradient(#fff, #fff 12%, #e6e3dc 74%, #f4f2ee); perspective: 1200px; touch-action: pan-y; cursor: grab; user-select: none; }
+.mo-belt:active { cursor: grabbing; }
+.mo-belt a { --w: clamp(170px, 19vw, 270px); position: absolute; left: 50%; top: 11%; width: var(--w); height: 72%; margin-left: calc(var(--w) / -2); color: #fff; text-decoration: none; will-change: transform; -webkit-user-drag: none; }
+.mo-belt a::before { content: ""; position: absolute; left: -4%; right: -4%; bottom: -20px; height: 34px; background: radial-gradient(closest-side, rgba(23, 32, 58, .45), rgba(23, 32, 58, 0)); }
+.mo-belt img { position: relative; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.mo-belt span { position: absolute; left: 0; bottom: 0; background: var(--ink); padding: 7px 13px; font-size: 15px; font-weight: 600; }
+
+/* --- Gallery: walk down the yard aisle --- */
+.mo-walk { position: relative; height: 300vh; background: #10172b; color: #fff; }
+.mo-pin { position: sticky; top: var(--head-h); height: calc(100vh - var(--head-h)); height: calc(100svh - var(--head-h)); overflow: hidden; }
+.mo-walk .mo-pin { perspective: 760px; perspective-origin: 50% 46%; background: linear-gradient(#0d1326 0 46%, #242c44 46.2%, #3c4460); }
+.mo-world { position: absolute; left: 50%; top: 46%; transform-style: preserve-3d; }
+.mo-world img { --w: min(620px, 74vw); position: absolute; width: var(--w); height: calc(var(--w) * .75); max-width: none; left: calc(var(--w) / -2); top: calc(var(--w) * -.375); object-fit: cover; border-bottom: 10px solid #0b1020; will-change: opacity; }
+.mo-walk-text::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 60% at 50% 50%, rgba(13, 19, 38, .9), rgba(13, 19, 38, .45) 60%, rgba(13, 19, 38, 0)); }
+.mo-walk-text { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; padding: 0 20px; pointer-events: none; }
+.mo-walk-text h2 { font: 400 clamp(38px, 6vw, 92px)/1.02 var(--display); margin: 0; color: #fff; }
+.mo-walk-text p { margin: 14px 0 22px; font-size: 18px; color: #d3d9e8; max-width: 40ch; }
+.mo-walk-text a { pointer-events: auto; background: #fff; color: var(--ink); padding: 14px 24px; font-weight: 600; text-decoration: none; }
+.mo-walk-text a:hover { background: var(--sky); }
+
+/* --- Sample box: a hand of stone --- */
+.mo-hand { position: relative; height: clamp(300px, 46vh, 430px); overflow: hidden; background: var(--ink); color: #fff; }
+.mo-hand button { --w: clamp(96px, 11vw, 150px); position: absolute; left: 50%; bottom: -34px; width: var(--w); height: calc(var(--w) * 1.75); margin-left: calc(var(--w) / -2); padding: 0; border: 0; border-radius: 2px; background: center/cover; transform-origin: 50% 190%; box-shadow: -8px 6px 26px -8px rgba(0, 0, 0, .7); transform: rotate(calc(var(--a) * var(--s, 1) * 1deg)) translateY(var(--up, 0)); transition: transform .4s cubic-bezier(.2, .8, .2, 1); cursor: pointer; }
+.mo-hand button:hover, .mo-hand button:focus-visible { --up: -46px; }
+.mo-hand button[aria-pressed=true]::after { content: "In your box"; position: absolute; left: 0; right: 0; top: 0; background: #fff; color: var(--ink); font-size: 13px; font-weight: 600; padding: 4px; }
+.mo-hand p { position: absolute; top: 22px; left: 0; right: 0; text-align: center; font: 400 clamp(20px, 2vw, 28px)/1.2 var(--display); min-height: 1.3em; }
+
+/* --- Export: a ship loaded with stone crosses the page --- */
+.mo-sea { position: relative; height: clamp(380px, 64vh, 600px); overflow: hidden; background: linear-gradient(#dfeaf3, #f6f1e6 62%); }
+.mo-sea h2 { position: absolute; z-index: 1; left: max(5vw, 16px); top: 9%; max-width: 14ch; font: 400 clamp(32px, 4.2vw, 62px)/1.04 var(--display); color: var(--ink); margin: 0; }
+.mo-ship { position: absolute; bottom: 21%; left: 0; width: clamp(330px, 46vw, 700px); will-change: transform; }
+.mo-ship > div { animation: mo-bob 5s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+@keyframes mo-bob { from { transform: rotate(-.9deg) translateY(3px); } to { transform: rotate(.9deg) translateY(-4px); } }
+.mo-ship svg { display: block; width: 100%; overflow: visible; }
+.mo-cargo { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; width: 69%; margin: 0 0 -4.8% 22%; position: relative; z-index: 1; }
+.mo-cargo i { aspect-ratio: 2.1; background: center/cover; box-shadow: inset 0 0 0 1px rgba(23, 32, 58, .25), inset 0 -8px 12px -6px rgba(23, 32, 58, .4); transform: translateY(var(--drop, 0)); opacity: var(--o, 1); }
+.mo-wave { position: absolute; left: -130px; right: -130px; bottom: 0; height: var(--h); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='400' preserveAspectRatio='none'%3E%3Cpath d='M0 14 Q30 0 60 14 T120 14 T180 14 T240 14 V400 H0Z' fill='%2334498a'/%3E%3C/svg%3E") 0 0 / 240px 400px repeat-x; will-change: transform; }
+.mo-wave.b { filter: brightness(1.5) saturate(.8); }
+.mo-wave.c { filter: brightness(.62); }
+
+/* --- Contact: the phone number is cut into black granite --- */
+.mo-cut { position: relative; display: block; overflow: hidden; padding: clamp(54px, 9vw, 120px) 16px; text-align: center; background: #0c0d10 url(../assets/stones/black-galaxy.webp) center/560px; color: #fff; text-decoration: none; }
+.mo-cut::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at var(--gx, 30%) var(--gy, 20%), rgba(255, 255, 255, .3), rgba(255, 255, 255, 0) 34%), linear-gradient(rgba(8, 10, 16, .35), rgba(8, 10, 16, .6)); }
+.mo-cut b { position: relative; display: block; font: 400 clamp(35px, 9.4vw, 158px)/1.1 var(--display); letter-spacing: .01em; color: #c9ccd2; text-shadow: 0 -2px 1px rgba(0, 0, 0, .95), 0 2px 0 rgba(255, 255, 255, .28); white-space: nowrap; }
+.mo-cut b i { font-style: normal; clip-path: inset(-10% calc((1 - var(--c, 1)) * 100%) -10% 0); display: inline-block; min-width: .24em; }
+.mo-cut small { position: relative; display: block; font-size: 17px; margin-top: 12px; color: #d3d9e8; }
+.mo-cut canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* --- About: six lines dropped one on another --- */
+.mo-core { position: relative; height: 420vh; background: var(--ink); color: #fff; }
+.mo-core .mo-pin { display: grid; grid-template-columns: 42% 58%; align-items: center; }
+.mo-core-text { padding-left: max(5vw, 16px); }
+.mo-core h2 { font: 400 clamp(32px, 4vw, 60px)/1.05 var(--display); margin: 0 0 clamp(18px, 4vh, 40px); max-width: 12ch; color: #fff; }
+.mo-core ol { list-style: none; margin: 0; padding: 0; }
+.mo-core li { padding: clamp(5px, 1vh, 9px) 0; font: 400 clamp(20px, 2vw, 30px)/1.2 var(--display); color: #7f8aa9; transition: color .3s, transform .4s; }
+.mo-core li.on { color: #fff; transform: translateX(14px); }
+.mo-core li span { display: block; font: 400 16px/1.45 var(--body); color: #cdd4e4; max-width: 42ch; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .4s, opacity .4s; }
+.mo-core li.on span { max-height: 76px; opacity: 1; }
+.mo-stack { position: relative; height: 100%; perspective: 1500px; }
+.mo-stack > div { position: absolute; left: 50%; top: 53%; transform-style: preserve-3d; --z: 1; }
+.mo-stack b { position: absolute; transform-style: preserve-3d; }
+.mo-stack b i { position: absolute; background: var(--t) center/cover; backface-visibility: hidden; }
+
+@media (max-width: 1150px) { .mo-stack > div { --z: .72; } }
+@media (max-width: 800px) {
+  .mo-core .mo-pin { grid-template-columns: 1fr; grid-template-rows: 47% 53%; }
+  .mo-core-text { grid-row: 2; padding: 0 16px 16px; align-self: start; }
+  .mo-core h2 { max-width: none; font-size: 28px; margin-bottom: 8px; }
+  .mo-core li { font-size: 19px; padding: 3px 0; }
+  .mo-core li span { font-size: 15px; }
+  .mo-stack > div { --z: .43; top: 50%; }
+  .mo-walk { height: 260vh; }
+  .mo-ribbon i { width: 74px; height: 66px; }
+}
+@media (prefers-reduced-motion: reduce) { .mo-walk, .mo-core { height: auto; } .mo-walk .mo-pin, .mo-core .mo-pin { position: relative; top: 0; min-height: 640px; } }

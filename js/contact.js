@@ -213,7 +213,7 @@ function initNavigation() {
     });
   });
 
-  document.getElementById('header-copy-btn').addEventListener('click', () => {
+  document.getElementById('header-copy-btn')?.addEventListener('click', () => {
     copyTextSafe('+917573950702', '+91 7573950702 copied to your clipboard.');
   });
   document.getElementById('hero-copy-btn').addEventListener('click', () => {
@@ -556,10 +556,11 @@ function initInquiryStudio() {
 
     errorBox.classList.add('hidden');
     const modeTitle = INQUIRY_MODES.find(m => m.id === studioState.mode)?.title || 'Inquiry';
-    showToast(
-      `${modeTitle} Registered`,
-      `Thank you, ${name}. Our export concierge will respond to your specification within 2 hours.`
-    );
+    const contactLine = [name, email, phone].filter(Boolean).join(', ');
+    const details = buildBriefLines().map(r => `${r.label}: ${r.value}`).join('\n');
+    const notes = document.getElementById('dyn-notes').value.trim();
+    window.open(`https://wa.me/917573950702?text=${encodeURIComponent(`Hello Tekton International,\n${modeTitle}\nFrom: ${contactLine}\n${details}${notes ? `\nNotes: ${notes}` : ''}`)}`, '_blank', 'noopener,noreferrer');
+    showToast('Opening WhatsApp', `Thank you, ${name}. Press send in WhatsApp to deliver your message.`);
     form.reset();
     updateLiveBrief();
   });

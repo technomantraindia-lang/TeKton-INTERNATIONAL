@@ -71,14 +71,8 @@ function getTektonSwatchSrc(name) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
-  return `Tekton%20Granite_/swatches/${slug}.jpg`;
+  return `assets/stones/${slug}.webp`; // straightened from the Tekton Granite catalogue
 }
-
-const TEKTON_ARCH_SWATCHES = [
-  'absolute-black', 'bengal-black', 'aristo-white', 'volcanic-red', 'viscont-white', 'hassan-green',
-  'crystal-yellow', 'ash-black', 'black-impala', 'colonial-gold',
-  'aspen-white', 'p-white', 'moon-white'
-].map(slug => `Tekton%20Granite_/swatches/${slug}.jpg`);
 
 const TEKTON_MARBLE_IMAGES = [
   "20260426_084738(1).jpg","20260822_145200(1).jpg","20261001_095215(1).jpg","20261001_101544(1).jpg",
@@ -118,43 +112,88 @@ const TEKTON_MARBLE_IMAGES = [
     return '202511';
   }
 
-  const graniteItems = TEKTON_GRANITE_IMAGES.map((file, idx) => ({
-    index: idx,
-    ref: `TG-${String(idx + 1).padStart(3, '0')}`,
-    file,
-    src: `Tekton%20Granite_/${encodeURIComponent(file)}`,
-    dateLabel: formatPhotoDate(file),
-    batch: getBatchKey(file)
-  }));
+  const GRANITE_COLORS = [
+    'reds','reds','blacks','whites','reds','whites',
+    'blacks','blacks','whites','whites','whites','golds','whites','whites','golds','blacks','blacks',
+    'exotics','golds','blacks','golds','whites','blacks','blacks','whites','blacks','blacks','blacks',
+    'whites','exotics','reds','reds','whites','exotics','exotics','exotics','exotics','exotics','golds','blacks','blacks','blacks',
+    'reds','reds','whites','blacks','blacks','blacks','blacks',
+    'whites','whites','golds','golds','golds','whites','golds','whites','whites','whites','whites','whites','whites','golds','golds','whites',
+    'golds','golds','golds','golds','golds','golds','golds','golds','exotics','exotics','exotics','exotics','exotics','exotics','exotics','exotics','whites','whites','blacks','exotics',
+    'whites','whites','whites','reds','reds','reds','reds','blacks','whites','exotics','exotics','blacks','blacks','reds','golds','whites','whites','exotics','golds','golds',
+    'exotics','exotics','exotics','exotics','golds','blacks','blacks','blacks','blacks','blacks','blacks','whites','whites','whites','whites','whites','whites','whites','blacks','blacks',
+    'blacks','golds','golds','golds','reds','exotics','reds','exotics','exotics','exotics','blacks','blacks','golds','whites','golds','whites','whites','whites','exotics','whites','blacks','golds','golds','whites','whites','golds','golds','golds','whites'
+  ];
 
-  const marbleItems = TEKTON_MARBLE_IMAGES.map((file, idx) => ({
-    index: graniteItems.length + idx,
-    ref: `TM-${String(idx + 1).padStart(3, '0')}`,
-    file,
-    src: `Tekton%20Marbles-20261221T090128Z-1-001/Tekton%20Marbles/${encodeURIComponent(file)}`,
-    dateLabel: formatPhotoDate(file),
-    batch: 'marbles'
-  }));
+  const MARBLE_COLORS = [
+    'whites','blacks','golds','blacks','golds','blacks','whites','blacks','whites','exotics',
+    'reds','blacks','exotics','whites','exotics','golds','exotics','exotics','golds','blacks',
+    'blacks','blacks','whites','whites','exotics','golds','golds','golds','golds','whites',
+    'whites','whites','whites'
+  ];
+
+  const COLOR_LABELS = {
+    whites: 'Whites & Silvers',
+    blacks: 'Blacks & Greys',
+    golds: 'Golds & Browns',
+    reds: 'Reds & Pinks',
+    exotics: 'Greens & Exotics'
+  };
+
+  const graniteItems = TEKTON_GRANITE_IMAGES.map((file, idx) => {
+    const color = GRANITE_COLORS[idx] || 'blacks';
+    return {
+      index: idx,
+      ref: `TG-${String(idx + 1).padStart(3, '0')}`,
+      file,
+      src: `Tekton%20Granite_/${encodeURIComponent(file)}`,
+      thumb: `assets/yard/granite-${encodeURIComponent(file.replace(/\.[a-z]+$/i, ''))}.webp`,
+      dateLabel: `${COLOR_LABELS[color]} • Granite`,
+      stoneType: 'granite',
+      color
+    };
+  });
+
+  const marbleItems = TEKTON_MARBLE_IMAGES.map((file, idx) => {
+    const color = MARBLE_COLORS[idx] || 'whites';
+    return {
+      index: graniteItems.length + idx,
+      ref: `TM-${String(idx + 1).padStart(3, '0')}`,
+      file,
+      src: `Tekton%20Marbles-20261221T090128Z-1-001/Tekton%20Marbles/${encodeURIComponent(file)}`,
+      thumb: `assets/yard/marble-${encodeURIComponent(file.replace(/\.[a-z]+$/i, ''))}.webp`,
+      dateLabel: `${COLOR_LABELS[color]} • Marble`,
+      stoneType: 'marbles',
+      color
+    };
+  });
 
   const items = [...graniteItems, ...marbleItems];
 
-  const BATCH_FILTERS = [
+  const CATEGORY_FILTERS = [
     { id: 'all', label: 'All Photos' },
+    { id: 'granite', label: 'Granite' },
     { id: 'marbles', label: 'Marbles' },
-    { id: '202612', label: 'Dec 2026' },
-    { id: '202608-10', label: 'Aug – Oct 2026' },
-    { id: '202603-06', label: 'Mar – Jun 2026' },
-    { id: '202602', label: 'Feb 2026' },
-    { id: '202511', label: 'Nov 2025' }
+    { id: 'whites', label: 'Whites & Silvers' },
+    { id: 'blacks', label: 'Blacks & Greys' },
+    { id: 'golds', label: 'Golds & Browns' },
+    { id: 'reds', label: 'Reds & Pinks' },
+    { id: 'exotics', label: 'Greens & Exotics' }
   ];
 
   let activeBatch = 'all';
   let filteredItems = items;
   let currentLightboxIdx = 0;
 
+  function matchesCategory(item, catId) {
+    if (catId === 'all') return true;
+    if (catId === 'granite' || catId === 'marbles') return item.stoneType === catId;
+    return item.color === catId;
+  }
+
   function renderFilters() {
-    filterWrap.innerHTML = BATCH_FILTERS.map(f => {
-      const count = f.id === 'all' ? items.length : items.filter(i => i.batch === f.id).length;
+    filterWrap.innerHTML = CATEGORY_FILTERS.map(f => {
+      const count = items.filter(i => matchesCategory(i, f.id)).length;
       const active = activeBatch === f.id;
       return `
         <button
@@ -240,9 +279,7 @@ const TEKTON_MARBLE_IMAGES = [
   if (fy) fy.textContent = String(new Date().getFullYear());
 
   function renderGrid() {
-    filteredItems = activeBatch === 'all'
-      ? items
-      : items.filter(i => i.batch === activeBatch);
+    filteredItems = items.filter(i => matchesCategory(i, activeBatch));
 
     if (countEl) {
       countEl.textContent = filteredItems.length === items.length
@@ -260,7 +297,7 @@ const TEKTON_MARBLE_IMAGES = [
           class="gallery-open-trigger relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-travertine cursor-pointer"
         >
           <img
-            src="${item.src}"
+            src="${item.thumb}"
             alt="Tekton Granite Slab ${item.ref} — ${item.dateLabel}"
             loading="lazy"
             decoding="async"

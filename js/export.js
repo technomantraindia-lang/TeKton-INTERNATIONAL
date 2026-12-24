@@ -957,10 +957,8 @@ function initExportForm() {
     }
 
     errorBox.classList.add('hidden');
-    showToast(
-      'Export Inquiry Registered',
-      `Thank you, ${name}. Our export desk is preparing your ${incoterm} quotation for ${port}.`
-    );
+    window.open('https://wa.me/917573950702?text=' + encodeURIComponent(`Hello Tekton International, I need an export quotation.\nName: ${name}\nContact: ${contact}\nDestination port: ${port}\nTerms: ${incoterm}\nDetails: ${specs}`), '_blank', 'noopener');
+    showToast('Opening WhatsApp', `Thank you, ${name}. Press send in WhatsApp to deliver your request.`);
     form.reset();
   });
 }

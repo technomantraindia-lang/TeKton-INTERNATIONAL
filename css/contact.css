@@ -2,14 +2,14 @@
    ARCHITECTURAL DESIGN TOKENS & BASE STYLES
    ========================================================================== */
 :root {
-  --bg-alabaster: #F8FAFC;
-  --bg-travertine: #EEF4FA;
+  --bg-alabaster: #FFFFFF;
+  --bg-travertine: #EEECE7;
   --surface-white: #FFFFFF;
-  --ink-charcoal: #0B1F3A;
-  --ink-muted: #4B5E73;
-  --accent-bronze: #00A0E0;
-  --accent-teal: #0B56A2;
-  --hairline: rgba(11, 31, 58, 0.10);
+  --ink-charcoal: #17203A;
+  --ink-muted: #4F5668;
+  --accent-bronze: #2A73A8;
+  --accent-teal: #34498A;
+  --hairline: rgba(23, 32, 58, 0.10);
 }
 
 * { box-sizing: border-box; }
@@ -17,7 +17,7 @@
 html, body {
   background-color: var(--bg-alabaster);
   color: var(--ink-charcoal);
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Hanken Grotesk', sans-serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -36,22 +36,22 @@ main { overflow-x: clip; }
   left: 0;
   height: 2.5px;
   width: 0%;
-  background: linear-gradient(90deg, #00A0E0 0%, #38BDF8 55%, #0B56A2 100%);
+  background: linear-gradient(90deg, #2A73A8 0%, #38BDF8 55%, #34498A 100%);
   z-index: 70;
   transition: width 0.08s linear;
 }
 
 /* Glassmorphic Sticky Header */
 .glass-header {
-  background-color: rgba(248, 250, 252, 0.85);
+  background-color: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(11, 31, 58, 0.06);
+  border-bottom: 1px solid rgba(23, 32, 58, 0.06);
 }
 .glass-header.scrolled {
-  background-color: rgba(248, 250, 252, 0.96);
-  box-shadow: 0 10px 30px -15px rgba(11, 31, 58, 0.08);
-  border-bottom-color: rgba(11, 31, 58, 0.10);
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 30px -15px rgba(23, 32, 58, 0.08);
+  border-bottom-color: rgba(23, 32, 58, 0.10);
 }
 
 /* Scroll-Driven Globe Rings in Header */
@@ -65,8 +65,8 @@ main { overflow-x: clip; }
 /* Subtle Architectural Blueprint Grid */
 .architectural-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(11, 31, 58, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 31, 58, 0.032) 1px, transparent 1px);
+    linear-gradient(to right, rgba(23, 32, 58, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 32, 58, 0.032) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
@@ -143,8 +143,8 @@ main { overflow-x: clip; }
 }
 .hub-card.is-active {
   background-color: #FFFFFF;
-  border-left-color: #00A0E0;
-  box-shadow: 0 20px 40px -18px rgba(11, 31, 58, 0.12);
+  border-left-color: #2A73A8;
+  box-shadow: 0 20px 40px -18px rgba(23, 32, 58, 0.12);
 }
 
 /* India Operations & Port Blueprint Container + Interactive Hotspots */
@@ -176,8 +176,8 @@ main { overflow-x: clip; }
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  border: 2px solid #00A0E0;
-  background-color: rgba(0, 160, 224, 0.18);
+  border: 2px solid #2A73A8;
+  background-color: rgba(42, 115, 168, 0.18);
   opacity: 0;
   transition: opacity 0.25s ease;
 }
@@ -211,22 +211,22 @@ main { overflow-x: clip; }
 }
 .faq-item.is-open .faq-icon {
   transform: rotate(45deg);
-  color: #00A0E0;
+  color: #2A73A8;
 }
 
 /* Engraved Black Galaxy Granite Plaque Homage */
 .granite-plaque {
   background:
-    radial-gradient(circle at 18% 28%, rgba(0, 160, 224, 0.14) 0.8px, transparent 2.5px),
+    radial-gradient(circle at 18% 28%, rgba(42, 115, 168, 0.14) 0.8px, transparent 2.5px),
     radial-gradient(circle at 72% 18%, rgba(11, 86, 162, 0.10) 0.9px, transparent 2.5px),
-    radial-gradient(circle at 84% 72%, rgba(0, 160, 224, 0.12) 0.8px, transparent 2.2px),
-    linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 52%, #EEF4FA 100%);
+    radial-gradient(circle at 84% 72%, rgba(42, 115, 168, 0.12) 0.8px, transparent 2.2px),
+    linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 52%, #EEECE7 100%);
   background-size: 64px 64px, 82px 82px, 54px 54px, 100% 100%;
-  border: 1px solid rgba(0, 160, 224, 0.35);
-  box-shadow: 0 20px 40px -20px rgba(11, 31, 58, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(42, 115, 168, 0.35);
+  box-shadow: 0 20px 40px -20px rgba(23, 32, 58, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 .gold-engraved {
-  background: linear-gradient(180deg, #0B56A2 0%, #00A0E0 55%, #0B1F3A 100%);
+  background: linear-gradient(180deg, #34498A 0%, #2A73A8 55%, #17203A 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -234,6 +234,6 @@ main { overflow-x: clip; }
 
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #F8FAFC; }
+::-webkit-scrollbar-track { background: #FFFFFF; }
 ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: #00A0E0; }
+::-webkit-scrollbar-thumb:hover { background: #2A73A8; }

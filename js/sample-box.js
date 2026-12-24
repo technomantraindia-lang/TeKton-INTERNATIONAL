@@ -88,7 +88,7 @@
 
   function renderSelectedList() {
     const listEl = document.getElementById('sb-selected-list');
-    const headerCount = document.getElementById('sb-header-count');
+    const headerCount = document.getElementById('header-tray-count');
     const inlineCount = document.getElementById('sb-inline-count');
 
     if (headerCount) headerCount.textContent = String(trayItems.length);
@@ -100,7 +100,7 @@
       listEl.innerHTML = `
         <div class="rounded-2xl bg-alabaster hairline-all p-8 text-center">
           <p class="font-serif text-2xl text-charcoal">Your Sample Box is Empty</p>
-          <p class="text-xs text-stonegrey mt-1.5">Click "+ Add" on any stone below or browse the <a href="products.html" class="text-bronze font-semibold underline">61-Product Catalog</a>.</p>
+          <p class="text-xs text-stonegrey mt-1.5">Click "+ Add" on any stone below or browse the <a href="products.html" class="text-bronze font-semibold underline">114-Product Catalog</a>.</p>
         </div>
       `;
       return;
@@ -192,22 +192,25 @@
     }).join('');
 
     grid.querySelectorAll('.sb-quick-toggle').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const name = btn.dataset.quickName;
-        const existingIdx = trayItems.findIndex(i => i.name === name);
-        if (existingIdx >= 0) {
-          trayItems.splice(existingIdx, 1);
-          showToast('Removed', `${name} removed from Sample Box.`);
-        } else {
-          trayItems.push({ name, finish: 'Polished', size: '100×100mm Swatch' });
-          showToast('Added', `${name} added to your Sample Box.`);
-        }
-        saveTray();
-        renderSelectedList();
-        renderQuickGrid(document.getElementById('sb-quick-search')?.value || '');
-      });
+      btn.addEventListener('click', () => toggleSample(btn.dataset.quickName));
     });
   }
+
+  function toggleSample(name) {
+    const at = trayItems.findIndex(i => i.name === name);
+    if (at >= 0) {
+      trayItems.splice(at, 1);
+      showToast('Removed', `${name} removed from Sample Box.`);
+    } else {
+      trayItems.push({ name, finish: 'Polished', size: '100×100mm Swatch' });
+      showToast('Added', `${name} added to your Sample Box.`);
+    }
+    saveTray();
+    renderSelectedList();
+    renderQuickGrid(document.getElementById('sb-quick-search')?.value || '');
+  }
+  // the hand of stone above the form (js/motion.js)
+  document.addEventListener('tk-sample', e => toggleSample(e.detail));
 
   // Navigation & Scroll Progress
   const header = document.getElementById('site-header');
@@ -266,7 +269,9 @@
     }
 
     errBox.classList.add('hidden');
-    showToast('Sample Box Requested', `Thank you, ${name}. Your ${trayItems.length}-stone Sample Box request has been logged.`);
+    const stones = trayItems.map((i, idx) => `${idx + 1}. ${i.name} (${i.finish}, ${i.size})`).join('\n');
+    window.open('https://wa.me/917573950702?text=' + encodeURIComponent(`Hello Tekton International, please send me a sample box.\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nDeliver to: ${address}\n${stones}`), '_blank', 'noopener');
+    showToast('Opening WhatsApp', `Thank you, ${name}. Press send in WhatsApp to deliver your request.`);
     e.target.reset();
   });
 

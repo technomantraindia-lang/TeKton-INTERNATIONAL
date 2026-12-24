@@ -6,39 +6,20 @@
   <title>Sample Box — Tekton International | Crafted by Nature</title>
   <meta name="description" content="Build your custom Tekton International architectural stone sample box — select granite, marble, sandstone, and monument swatches with custom finishes for global courier dispatch." />
 
-  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <!-- Fonts: Marcellus (display), Hanken Grotesk (text) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            alabaster: '#F8FAFC',
-            travertine: '#EEF4FA',
-            charcoal: '#0B1F3A',
-            stonegrey: '#4B5E73',
-            bronze: '#00A0E0',
-            bronzeDark: '#0B56A2',
-            tektonTeal: '#0B56A2'
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
 
   <link rel="stylesheet" href="css/products.css" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/tailwind.css" />
+  <link rel="stylesheet" href="css/motion.css" />
+  <script src="js/motion.js"></script>
 </head>
 
-<body class="bg-alabaster text-charcoal selection:bg-bronze/20 selection:text-charcoal">
+<body class="tk-inner bg-alabaster text-charcoal selection:bg-bronze/20 selection:text-charcoal">
 
   <!-- Top Reading Progress Bar -->
   <div id="scroll-progress" aria-hidden="true"></div>
@@ -46,66 +27,51 @@
   <!-- ========================================================================
        1. GLASSMORPHIC STICKY HEADER + MOBILE DRAWER
        ======================================================================== -->
-  <header id="site-header" class="glass-header fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-
-        <!-- Brand Logo -->
-        <a href="index.html" class="flex items-center group focus:outline-none">
-          <img src="tekton%20logo%20png%20icon%20based.png" alt="Tekton International" class="h-10 sm:h-11 w-auto object-contain" />
-        </a>
-
-        <!-- Desktop Navigation -->
-        <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium tracking-wide text-stonegrey" aria-label="Main Navigation">
-          <a href="index.html" class="hover:text-charcoal transition-colors py-2">Home</a>
-          <a href="about.html" class="hover:text-charcoal transition-colors py-2">About Us</a>
-          <a href="products.html" class="hover:text-charcoal transition-colors py-2">Products</a>
-          <a href="gallery.html" class="hover:text-charcoal transition-colors py-2">Gallery</a>
-          <a href="sample-box.html" class="text-charcoal font-semibold transition-colors py-2" aria-current="page">Sample Box</a>
-          <a href="export.html" class="hover:text-charcoal transition-colors py-2">Export</a>
-          <a href="contact.html" class="hover:text-charcoal transition-colors py-2">Contact</a>
-        </nav>
-
-        <!-- Desktop Actions -->
-        <div class="hidden lg:flex items-center gap-3.5">
-          <a href="#sample-box-workspace" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white hairline-all text-xs font-semibold text-charcoal border-bronze/50 transition-colors">
-            <svg class="w-4 h-4 text-bronze" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/></svg>
-            Sample Box
-            <span id="sb-header-count" class="px-2 py-0.5 rounded-full bg-charcoal text-alabaster text-[10px] font-bold">0</span>
-          </a>
-          <a href="tel:+917573950702" class="px-5 py-2.5 rounded-full bg-charcoal text-alabaster text-xs font-medium tracking-wider uppercase hover:bg-bronze transition-colors duration-300 shadow-sm">
-            +91 7573950702
-          </a>
+  <header id="site-header" class="tk-head">
+    <div class="tk-bar">
+      <a class="tk-logo" href="index.html"><img src="tekton-logo.png" width="1200" height="366" alt="Tekton International, home" /></a>
+      <nav class="tk-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <div class="tk-drop">
+          <a href="products.html">Products</a>
+          <div class="tk-menu">
+            <a href="products.html?line=granite"><img src="assets/photos/granite-blocks.webp" alt="" loading="lazy" />Granite</a>
+            <a href="products.html?line=marble"><img src="assets/photos/marble-interior.webp" alt="" loading="lazy" />Marble</a>
+            <a href="products.html?line=sandstone"><img src="assets/photos/sandstone-garden.webp" alt="" loading="lazy" />Sandstone &amp; limestone</a>
+            <a href="products.html?line=tiles"><img src="assets/photos/tile-corner.webp" alt="" loading="lazy" />Tiles</a>
+            <a href="products.html?line=building"><img src="assets/photos/paved-street.webp" alt="" loading="lazy" />Building material</a>
+            <a href="products.html?line=monument"><img src="assets/photos/memorial-garden.webp" alt="" loading="lazy" />Monuments</a>
+          </div>
         </div>
-
-        <!-- Mobile Menu Toggle -->
-        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl hairline-all bg-white text-charcoal focus:outline-none" aria-label="Toggle Navigation Menu" aria-expanded="false">
-          <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5m-16.5 4.5h16.5" />
-          </svg>
-          <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="sample-box.html" aria-current="page">Sample box <span id="header-tray-count">2</span></a>
+        <a href="export.html">Export</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="tk-call" href="https://wa.me/917573950702?text=Hello%20Tekton%20International%2C%20I%20would%20like%20to%20ask%20about%20your%20stone." target="_blank" rel="noopener">WhatsApp us</a>
+      <button id="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg id="icon-menu-open" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        <svg id="icon-menu-close" class="hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
     </div>
-
-    <!-- Mobile Drawer -->
-    <div id="mobile-drawer" class="lg:hidden hidden bg-alabaster/98 backdrop-blur-xl hairline-b">
-      <div class="px-6 py-6 flex flex-col gap-4">
-        <a href="index.html" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">Home</a>
-        <a href="about.html" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">About Us</a>
-        <a href="products.html" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">Products</a>
-        <a href="gallery.html" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">Gallery</a>
-        <a href="sample-box.html" class="mobile-nav-link text-base font-semibold text-charcoal py-2 hairline-b" aria-current="page">Sample Box</a>
-        <a href="export.html" class="mobile-nav-link text-base font-medium text-charcoal py-2 hairline-b">Export</a>
-        <a href="contact.html" class="mobile-nav-link text-base font-medium text-charcoal py-2">Contact</a>
-        <div class="pt-3 flex flex-col sm:flex-row gap-3">
-          <a href="tel:+917573950702" class="flex-1 text-center py-3 rounded-xl hairline-all bg-white text-sm font-medium text-charcoal">Call +91 7573950702</a>
-          <a href="https://wa.me/917573950702?text=Hello%20Tekton%20International%2C%20I%20would%20like%20to%20order%20a%20stone%20sample%20box." target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-3 rounded-xl bg-charcoal text-alabaster text-sm font-medium">WhatsApp Desk</a>
-        </div>
-      </div>
+    <div id="mobile-drawer" class="hidden">
+      <a class="mobile-nav-link" href="index.html">Home</a>
+      <a class="mobile-nav-link" href="products.html">Products</a>
+      <a class="mobile-nav-link sub" href="products.html?line=granite">Granite</a>
+      <a class="mobile-nav-link sub" href="products.html?line=marble">Marble</a>
+      <a class="mobile-nav-link sub" href="products.html?line=sandstone">Sandstone &amp; limestone</a>
+      <a class="mobile-nav-link sub" href="products.html?line=tiles">Tiles</a>
+      <a class="mobile-nav-link sub" href="products.html?line=building">Building material</a>
+      <a class="mobile-nav-link sub" href="products.html?line=monument">Monuments</a>
+      <a class="mobile-nav-link" href="about.html">About</a>
+      <a class="mobile-nav-link" href="gallery.html">Gallery</a>
+      <a class="mobile-nav-link" href="sample-box.html" aria-current="page">Sample box</a>
+      <a class="mobile-nav-link" href="export.html">Export</a>
+      <a class="mobile-nav-link" href="contact.html">Contact</a>
+      <a class="tk-call" href="https://wa.me/917573950702?text=Hello%20Tekton%20International%2C%20I%20would%20like%20to%20ask%20about%20your%20stone." target="_blank" rel="noopener">WhatsApp +91 75739 50702</a>
     </div>
+    <script>try{var _sb=JSON.parse(localStorage.getItem('tekton_sample_box')||'null');if(Array.isArray(_sb)){document.getElementById('header-tray-count').textContent=String(_sb.length);}}catch(e){}</script>
   </header>
 
   <main id="top">
@@ -134,11 +100,16 @@
 
           <div class="flex flex-wrap gap-3">
             <a href="products.html" class="px-5 py-3 rounded-full bg-white hairline-all text-xs font-semibold uppercase tracking-wider text-charcoal hover:border-bronze transition-colors">
-              &larr; Browse Full 61-Product Catalog
+              &larr; Browse Full 114-Product Catalog
             </a>
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- A hand of stone: click a sample to add it -->
+    <section class="mo-hand" aria-label="Quick pick">
+      <p>Pick a stone to add it to your box</p>
     </section>
 
     <!-- ======================================================================
@@ -270,26 +241,32 @@
   <!-- ========================================================================
        MINIMALIST ARCHITECTURAL FOOTER
        ======================================================================== -->
-  <footer class="bg-alabaster hairline-t py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 hairline-b">
-        <div>
-          <span class="font-serif text-2xl font-semibold tracking-wide text-charcoal">TEKTON INTERNATIONAL</span>
-          <p class="text-xs uppercase tracking-[0.26em] text-bronze mt-1">Crafted by Nature &bull; Global Sample Dispatch</p>
-        </div>
-        <div class="flex flex-wrap gap-6 text-xs font-medium text-stonegrey">
-          <a href="index.html" class="hover:text-charcoal transition-colors">Home</a>
-          <a href="about.html" class="hover:text-charcoal transition-colors">About Us</a>
-          <a href="products.html" class="hover:text-charcoal transition-colors">Products</a>
-          <a href="sample-box.html" class="text-charcoal font-semibold transition-colors">Sample Box</a>
-          <a href="export.html" class="hover:text-charcoal transition-colors">Export</a>
-          <a href="contact.html" class="hover:text-charcoal transition-colors">Contact</a>
-        </div>
+  <footer class="tk-foot">
+    <div class="tk-foot-in">
+      <div>
+        <a class="plate" href="index.html"><img src="tekton-logo.png" width="1200" height="366" alt="Tekton International" /></a>
+        <p style="margin-top:16px;max-width:32ch">Crafted by Nature. Natural stone, tiles and monuments from India.</p>
       </div>
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stonegrey">
-        <p>&copy; <span id="footer-year">2026</span> Tekton International. All rights reserved.</p>
-        <p>Export Desk: <a href="tel:+917573950702" class="text-charcoal font-medium hover:text-bronze">+91 7573950702</a></p>
+      <nav aria-label="Products"><h2>What we sell</h2>
+        <a href="products.html?line=granite">Granite</a>
+        <a href="products.html?line=marble">Marble</a>
+        <a href="products.html?line=sandstone">Sandstone &amp; limestone</a>
+        <a href="products.html?line=tiles">Tiles</a>
+        <a href="products.html?line=building">Building material</a>
+        <a href="products.html?line=monument">Monuments</a>
+      </nav>
+      <nav aria-label="Company"><h2>Company</h2>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="sample-box.html">Sample box</a>
+        <a href="export.html">Export</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div><h2>Talk to us</h2>
+        <a class="big" href="tel:+917573950702">+91 75739 50702</a>
+        <a href="https://wa.me/917573950702?text=Hello%20Tekton%20International%2C%20I%20would%20like%20to%20ask%20about%20your%20stone." target="_blank" rel="noopener">Message on WhatsApp</a>
       </div>
+      <small>&copy; <span id="footer-year">2026</span> Tekton International</small>
     </div>
   </footer>
 
