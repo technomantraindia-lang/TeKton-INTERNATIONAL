@@ -67,9 +67,9 @@
     <section class="hero" id="hero">
       <div class="hero-text">
         <h1>Crafted by Nature</h1>
-        <p>Granite, marble, sandstone, limestone, tiles and monuments, cut in India and shipped to your project.</p>
+        <p>Granite, marble, sandstone, limestone, tiles, and monuments—processed in India and exported worldwide from India.</p>
         <div class="row">
-          <a class="btn" href="#stones">See the stones</a>
+          <a class="btn" href="products.html">See the stones</a>
           <a class="btn ghost" href="#enquire">Ask for a quote</a>
         </div>
       </div>
@@ -96,17 +96,7 @@
           <h2>What we sell</h2>
           <ol id="lines-list"></ol>
         </div>
-      </div>
-    </section>
-
-    <!-- A window in the rock opens to the full screen -->
-    <section class="quarry scene" id="quarry">
-      <div class="pin">
-        <p class="q-word" aria-hidden="true">Every slab<br>starts as rock</p>
-        <div class="q-win" id="q-win">
-          <img src="assets/photos/quarry-face.webp" alt="Layered rock face" />
-          <h2 class="q-word" data-still>Every slab<br>starts as rock</h2>
-        </div>
+        <button type="button" class="more-cue" id="lines-next">Scroll down<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg></button>
       </div>
     </section>
 
@@ -117,7 +107,7 @@
           <h2>From quarry block to shipping crate</h2>
           <ol id="story-steps"></ol>
         </div>
-        <div class="stage" aria-hidden="true"><div class="block" id="block"></div></div>
+        <div class="stage" id="stage" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -138,36 +128,6 @@
       <div class="f-stage" id="f-stage" data-f="polished" aria-hidden="true">
         <div class="f-slab"><i class="f-tex"></i><i class="f-bump a"></i><i class="f-bump b"></i><i class="f-shade"></i><i class="f-spec"></i></div>
       </div>
-    </section>
-
-    <!-- The whole catalogue flies into one wall, sorted light to dark -->
-    <section class="wall scene" id="wall">
-      <div class="pin">
-        <div class="wall-head">
-          <h2 data-still><span id="wall-n">81</span> stones, one wall</h2>
-          <p>48 granites and 33 marbles, from light to dark. Pick any of them to see more.</p>
-        </div>
-        <div class="wall-grid" id="wall-grid"></div>
-        <p class="wall-name" id="wall-name" aria-hidden="true"></p>
-      </div>
-    </section>
-
-    <!-- 4. Stone library -->
-    <section class="stones band" id="stones">
-      <div class="head">
-        <h2>Pick your stone</h2>
-        <div class="tabs" id="mat-tabs" role="group" aria-label="Material">
-          <button type="button" data-mat="granite" aria-pressed="true">Granite <span>48</span></button>
-          <button type="button" data-mat="marble" aria-pressed="false">Marble <span>33</span></button>
-        </div>
-      </div>
-      <div class="filters">
-        <div class="chips" id="stone-filters" role="group" aria-label="Colour"></div>
-        <input id="stone-search" type="search" placeholder="Search by name" aria-label="Search stones by name" />
-      </div>
-      <p class="count" id="stone-count" aria-live="polite"></p>
-      <div class="grid" id="stone-grid"></div>
-      <div class="more"><button type="button" class="btn ghost" id="stone-more"></button></div>
     </section>
 
     <!-- 5. Room preview -->
@@ -219,9 +179,8 @@
     </section>
 
     <!-- 6. Monuments: sideways walk -->
-    <section class="monu scene" id="monuments">
-      <div class="pin">
-        <div class="track" id="monu-track">
+    <section class="monu" id="monuments">
+      <div class="track">
           <div class="m-intro">
             <h2>Monuments, made to your design</h2>
             <p>We create designs for memorial monuments using a variety of marble or granite options available in our collection, tailored to the design of your choice.</p>
@@ -229,14 +188,7 @@
           </div>
           <figure class="cut tall"><img src="assets/monuments/tree-of-life.webp" alt="Blue-grey granite headstone with a carved tree and dove" /><figcaption>Tree of life headstone</figcaption></figure>
           <figure class="cut"><img src="assets/monuments/heart-rose.webp" alt="Rose and black granite ledger with a heart and carved rose" /><figcaption>Heart and rose ledger</figcaption></figure>
-          <figure class="cut tall"><img src="assets/monuments/arc-vase.webp" alt="Arched black headstone on a rose granite base with vase" /><figcaption>Arc headstone with vase</figcaption></figure>
-          <figure class="cut"><img src="assets/monuments/wheat-wave.webp" alt="Dark blue granite ledger with a wheat engraving" /><figcaption>Wheat engraving ledger</figcaption></figure>
-          <figure class="cut"><img src="assets/monuments/two-tone-ledger.webp" alt="Grey and blue granite ledger with upright headstone" /><figcaption>Two-tone ledger</figcaption></figure>
-          <figure class="shot"><img src="assets/photos/jharokha.webp" alt="Carved white marble jharokha wall niche" /><figcaption>Marble jharokha</figcaption></figure>
-          <figure class="shot"><img src="assets/photos/carving.webp" alt="Artisan carving a scroll ornament with a grinder" /><figcaption>Carved by hand</figcaption></figure>
-          <figure class="shot wide"><img src="assets/photos/heritage-marble.webp" alt="Marble statues, columns and tombs in a historic cemetery" /><figcaption>Marble monuments and statues</figcaption></figure>
         </div>
-      </div>
     </section>
 
     <!-- 7. Tiles and building material: two rows moving against each other -->
@@ -257,7 +209,6 @@
         <p>Photos of real slabs, taken where they stand. Drag to look around.</p>
       </div>
       <div class="ring-box" id="ring-box"><div class="ring" id="ring"></div></div>
-      <div class="row mid"><a class="btn" href="gallery.html">See all 187 photos</a></div>
     </section>
 
     <!-- Sample box: the lid slides off, stones drop in -->
@@ -298,9 +249,9 @@
           <label for="form-line">Product<select id="form-line" name="line"></select></label>
           <label for="form-stone">Stone (optional)<input id="form-stone" name="stone" list="stone-list" /></label>
           <datalist id="stone-list"></datalist>
-          <label class="full" for="form-message">Size, finish and quantity<textarea id="form-message" name="message" rows="4" required placeholder="Example: 20 mm polished slabs, 300 sq m, delivery to Mumbai"></textarea></label>
+          <label class="full" for="form-message">Specify: Size, finish, quantity, packaging, location, or other details<textarea id="form-message" name="message" rows="4" required placeholder="Example: 20 mm polished slabs, 300 sq m, delivery to Mumbai"></textarea></label>
           <p class="err full" id="form-error" role="alert" hidden></p>
-          <button class="btn light full" type="submit">Continue in WhatsApp</button>
+          <button class="btn wa full" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.700 11.700 11.700 0 0 0 4.500 4c1.700.7 2.300.8 3.200.6a2.700 2.700 0 0 0 1.700-1.200 2.200 2.200 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>Continue in WhatsApp</button>
         </form>
       </div>
     </section>
@@ -354,5 +305,6 @@
   <script src="js/granite-gallery.js"></script>
   <script src="js/catalog-data.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/assist.js"></script>
 </body>
 </html>

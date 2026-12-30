@@ -100,7 +100,7 @@
       listEl.innerHTML = `
         <div class="rounded-2xl bg-alabaster hairline-all p-8 text-center">
           <p class="font-serif text-2xl text-charcoal">Your Sample Box is Empty</p>
-          <p class="text-xs text-stonegrey mt-1.5">Click "+ Add" on any stone below or browse the <a href="products.html" class="text-bronze font-semibold underline">114-Product Catalog</a>.</p>
+          <p class="text-xs text-stonegrey mt-1.5">Click "+ Add" on any stone below or browse the <a href="products.html" class="text-bronze font-semibold underline">121-Product Catalog</a>.</p>
         </div>
       `;
       return;

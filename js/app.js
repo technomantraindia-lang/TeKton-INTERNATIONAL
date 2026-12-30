@@ -39,7 +39,7 @@
   /* ---------- 1. Hero slab rack ---------- */
   const RACK = ['Red Multicolor', 'Viscont White', 'Hassan Green', 'Imperial Gold', 'Atlantico', 'Moon White', 'New Imperial Red', 'Monte Cristo', 'Black Marquino', 'Colombo Juprana'];
   const rack = $('rack'), N = RACK.length;
-  rack.innerHTML = RACK.map(n => `<div class="slab" style="--img:${cssUrl(getTektonSwatchSrc(n))}"><i class="drop"></i><i class="face"></i><i class="edge"></i></div>`).join('');
+  rack.innerHTML = RACK.map(n => `<div class="slab" style="--img:${cssUrl(getTektonSwatchSrc(n))}"><i class="drop"></i><i class="face"></i><i class="edge"></i><i class="top"></i></div>`).join('');
   const slabs = [...rack.children];
   let target = 0, pos = calm ? 0 : -3.2, spread = 0, tilt = 0, tiltTo = 0, rackOn = true, touched = false, raf = 0;
   function drawRack() {
@@ -49,7 +49,7 @@
       if (r > N - 1.5) r -= N;                       // slab leaving on the left
       const x = r < 0 ? r * w * 1.1 : r * w * (0.52 + spread * 0.22);
       const turn = r < 0 ? -34 + r * 40 : -34 + spread * 14;
-      el.style.transform = `translate3d(${x}px,0,${-Math.max(r, 0) * 150 - (r < 0 ? r * 60 : 0)}px) rotateY(${turn + tilt}deg)`;
+      el.style.transform = `translate3d(${x}px,0,${-Math.max(r, 0) * 150 - (r < 0 ? r * 60 : 0)}px) rotateX(-8deg) rotateY(${turn + tilt}deg)`;
       el.style.opacity = r < 0 ? clamp(1 + r * 1.3) : clamp(6.2 - r);
       el.style.visibility = r > 6.3 ? 'hidden' : 'visible';
       el.style.zIndex = String(100 - Math.round(r * 10));
@@ -100,10 +100,13 @@
     const on = clamp(Math.floor(t + 0.2), 0, LINES.length - 1);
     items.forEach((li, i) => li.classList.toggle('on', i === on));
   }
-  items.forEach((li, i) => li.firstChild.addEventListener('click', () => {
-    const s = $('lines'), room = s.offsetHeight - innerHeight;
-    scrollTo({ top: s.offsetTop + room * clamp((i + 0.15) / (LINES.length - 0.35)), behavior: calm ? 'auto' : 'smooth' });
-  }));
+  function goLine(i) {
+    const s = $('lines'), room = s.offsetHeight - innerHeight, behavior = calm ? 'auto' : 'smooth';
+    if (i < LINES.length) scrollTo({ top: s.offsetTop + room * clamp((i + 0.15) / (LINES.length - 0.35)), behavior });
+    else $('process').scrollIntoView({ behavior });
+  }
+  items.forEach((li, i) => li.firstChild.addEventListener('click', () => goLine(i)));
+  $('lines-next').addEventListener('click', () => goLine(items.findIndex(li => li.classList.contains('on')) + 1));
 
   /* ---------- 3. Block to crate ---------- */
   const STEPS = [
@@ -113,46 +116,21 @@
     ['The crate', 'Packed upright in timber, ready for the container.']
   ];
   $('story-steps').innerHTML = STEPS.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('');
-  const steps = [...$('story-steps').children], block = $('block');
-  const S = 7, T = 40, H = 270, D = 420, texture = getTektonSwatchSrc('Red Multicolor');
-  // Each slab is a thin box; only the three faces the camera sees are built.
-  const box = (cls, x, y, w, h, t) => `<${cls} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform-origin:${-x}px ${-y}px;transform:${t}"></${cls}>`;
-  const faces = [
-    [-T / 2, -H / 2, T, H, `translateZ(${D / 2}px)`],
-    [-D / 2, -H / 2, D, H, `rotateY(90deg) translateZ(${T / 2}px)`],
-    [-T / 2, -D / 2, T, D, `rotateX(90deg) translateZ(${H / 2}px)`]
-  ];
-  block.style.setProperty('--tex', cssUrl(texture));
-  block.innerHTML = Array.from({ length: S }, () => `<div class="bs">${faces.map((f, k) => {
-    const st = `left:${f[0]}px;top:${f[1]}px;width:${f[2]}px;height:${f[3]}px;transform:${f[4]}`;
-    return `<i style="${st};background-image:url(${texture})">${k === 1 ? '<u></u>' : ''}</i><b style="${st}"></b>`;
-  }).join('')}</div>`).join('') + `<div class="saws">${Array.from({ length: S - 1 }, (_, i) => box('em', -D / 2 - 70, -150, D + 140, 300, `translateX(${(i + 1 - S / 2) * T}px) rotateY(90deg)`)).join('')}</div>` + (() => {
-    const W = S * T + 70, HH = H + 60, DD = D + 60, b = 20; let s = '';
-    const front = `translateZ(${DD / 2}px)`, side = `rotateY(90deg) translateZ(${W / 2}px)`, top = `rotateX(90deg) translateZ(${HH / 2}px)`;
-    for (const y of [-HH / 2, -b / 2, HH / 2 - b]) { s += box('s', -W / 2, y, W, b, front) + box('s', -DD / 2, y, DD, b, side); }
-    for (const x of [-W / 2, W / 2 - b]) s += box('s', x, -HH / 2, b, HH, front);
-    for (const x of [-DD / 2, -b / 2, DD / 2 - b]) s += box('s', x, -HH / 2, b, HH, side);
-    for (const y of [-DD / 2, -b / 2, DD / 2 - b]) s += box('s', -W / 2, y, W, b, top);
-    for (const x of [-W / 2, W / 2 - b]) s += box('s', x, -DD / 2, b, DD, top);
-    return `<div class="crate">${s}</div>`;
-  })();
-  const bs = [...block.querySelectorAll('.bs')], saws = block.querySelector('.saws'), crate = block.querySelector('.crate');
+  const steps = [...$('story-steps').children];
+  // The 3D scene is heavy, so it loads only as the section comes near
+  let scene3d = null, storyP = 0;
+  const loadScript = src => new Promise((ok, fail) => document.head.append(Object.assign(document.createElement('script'), { src, onload: ok, onerror: fail })));
+  new IntersectionObserver(([e], watch) => {
+    if (!e.isIntersecting) return;
+    watch.disconnect();
+    loadScript('js/vendor/three.min.js').then(() => loadScript('js/process3d.js')).then(() => {
+      scene3d = tektonProcess3D($('stage'), getTektonSwatchSrc('Red Multicolor'), 'assets/photos/raw-block.webp');
+      scene3d(storyP);
+    }).catch(() => $('process').classList.add('no-3d'));
+  }, { rootMargin: '150% 0px' }).observe($('process'));
   function drawStory(p) {
-    const open = part(p, 0.3, 0.52), pol = part(p, 0.5, 0.72), close = part(p, 0.72, 0.84), lid = part(p, 0.8, 0.95);
-    const gap = 50 * open * (1 - close), z = parseFloat(getComputedStyle(block).getPropertyValue('--z')) || 1;
-    block.style.transform = `scale3d(${z},${z},${z}) rotateX(${-20 + 5 * open}deg) rotateY(${-34 - 16 * p - 8 * open * (1 - close)}deg)`;
-    bs.forEach((el, i) => {
-      const k = i - (S - 1) / 2;
-      el.style.transform = `translate3d(${k * (T + 0.5 + gap)}px,${-Math.sin(clamp(pol * 1.6 - i * 0.09) * Math.PI) * 16}px,0)`;
-      el.style.setProperty('--rough', String(1 - clamp(pol * 1.7 - i * 0.1)));
-      el.style.setProperty('--sheen', `${120 - 140 * clamp(pol * 1.4 - i * 0.05)}%`);
-    });
-    // gang saw: six blades drop through the block, then lift away as the slabs part
-    const down = part(p, 0.1, 0.3), up = part(p, 0.31, 0.38);
-    saws.style.transform = `translateY(${-H / 2 - 560 + down * 550 - up * 550}px)`;
-    saws.style.opacity = String(clamp(down * 5) * (1 - up));
-    crate.style.transform = `translateY(${-(1 - lid) * 420}px)`;
-    crate.style.opacity = String(clamp(lid * 2.2));
+    storyP = p;
+    if (scene3d) scene3d(p);
     const t = clamp(p * 1.04) * 4;
     steps.forEach((li, i) => { li.classList.toggle('on', i === Math.min(3, Math.floor(t))); li.style.setProperty('--f', clamp(t - i)); });
   }
@@ -188,13 +166,6 @@
     if (namesOn) requestAnimationFrame(namesTick);
   }
 
-  /* ---------- Quarry window ---------- */
-  function drawQuarry(p) {
-    const k = part(p, .06, .72), phone = innerWidth <= 800;
-    $('q-win').style.clipPath = `inset(${(1 - k) * 24}% ${(1 - k) * (phone ? 14 : 34)}% ${(1 - k) * 24}% ${(1 - k) * (phone ? 14 : 34)}%)`;
-    $('q-win').firstElementChild.style.transform = `scale(${1.5 - .42 * p})`;
-    $('quarry').style.setProperty('--gap', (1 - k) * .1);
-  }
 
   /* ---------- Finishes ---------- */
   const FIN = { polished: 'Mirror shine and the deepest colour. For worktops, floors and walls.', honed: 'Smooth and matt, with a softer colour. For floors and bathrooms.', leather: 'A gentle ripple you can feel, with a low shine. For worktops that hide marks.', flamed: 'Rough and full of grip. For steps, paving and pool sides.' };
@@ -225,28 +196,6 @@
   picker('f-stones', ['New Imperial Red', 'Hassan Green', 'Imperial Gold', 'Steel Grey', 'Colombo Juprana', 'Viscont White'], s => stage.style.setProperty('--img', cssUrl(s.img)));
   light();
 
-  /* ---------- Wall of 81 ---------- */
-  const ORDER = ['marble-33', 'marble-32', 'marble-31', 'viscont-white', 'aspen-white', 'moon-white', 'marble-01', 'marble-09', 'new-kashmir-white', 'marble-23', 'marble-02', 'p-white', 'marble-05', 'marble-07', 'blue-dunes', 'marble-30', 'marble-03', 'marble-24', 'marble-19', 'alaska-white', 'surf-green', 'marble-21', 'aristo-white', 'marble-13', 'marble-18', 'monte-cristo', 'marble-04', 'golden-dunes', 'marble-25', 'marble-14', 'marble-17', 'marble-10', 'rosy-pink', 'new-kashmir-gold', 'ivory-brown', 'astoria-pink', 'astoria-ivory', 'marble-26', 'crystal-yellow', 'chima-pink', 'marble-27', 'ocean-brown', 'colonial-gold', 'imperial-gold', 'aspen-gold', 'colombo-juprana', 'marble-28', 'marble-29', 'volcanic-red', 'new-himalayan', 'red-multicolor', 'new-imperial-red', 'marble-06', 'marble-16', 'coral-black', 'marble-12', 'marble-11', 'marble-20', 'magic-black', 'marble-22', 'marble-15', 'atlantico', 'paradiso-classic', 'black-marquino', 'new-sapphire', 'marble-08', 'hassan-green', 'black-impala', 'tiger-black', 'bash-paradiso', 'ash-black', 'tan-black', 'bengal-black', 'steel-grey', 'tan-brown', 'absolute-black-med', 'black-forest', 'pearl-black', 'absolute-black', 'absolute-black-w', 'black-galaxy'];
-  const file = s => s.img.split('/').pop().replace('.webp', '');
-  const wallStones = ORDER.map(f => STONES.find(s => file(s) === f)).filter(Boolean);
-  $('wall-grid').innerHTML = wallStones.map(s => `<button type="button" tabindex="-1" aria-hidden="true" data-n="${s.name}" style="background-image:url(assets/thumbs/${file(s)}.webp)"></button>`).join('');
-  const bits = [...$('wall-grid').children];
-  let seedN = 11; const rnd = () => (seedN = (seedN * 16807) % 2147483647) / 2147483647 - .5;
-  const from = bits.map(() => [rnd() * 1.7, rnd() * 1.7, rnd() * 900 - 250, rnd() * 320, rnd() * 260, rnd()]);
-  function drawWall(p) {
-    const w = innerWidth, h = innerHeight, cols = w <= 800 ? 9 : 27; let landed = 0;
-    bits.forEach((b, i) => {
-      const f = from[i], k = part(p, .04 + (i % cols) / cols * .34 + f[5] * .06, .4 + (i % cols) / cols * .34 + f[5] * .06), q = 1 - k;
-      if (k > .97) landed++;
-      b.style.transform = k === 1 ? 'none' : `translate3d(${f[0] * w * q}px,${f[1] * h * q}px,${f[2] * q}px) rotateX(${f[3] * q}deg) rotateY(${f[4] * q}deg)`;
-      b.style.opacity = clamp(.25 + k * 1.4);
-    });
-    $('wall-n').textContent = calm ? 81 : landed;
-  }
-  $('wall-grid').addEventListener('click', e => { const b = e.target.closest('button'); if (b) openStone(byName(b.dataset.n)); });
-  $('wall-grid').addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b) $('wall-name').textContent = b.dataset.n; });
-  $('wall-grid').addEventListener('pointerleave', () => { $('wall-name').textContent = ''; });
-
   /* ---------- Bookmatch ---------- */
   picker('book-stones', ['Rose Mocha Onyx Marble', 'Black & Gold Portoro Marble', 'Panda White Bookmatch Marble', 'Golden Spider Web Marble', 'Noir & White Vein Marble', 'Emerald Forest Green Marble'], s => {
     $('leaves').style.setProperty('--img', cssUrl(s.img));
@@ -263,7 +212,7 @@
     $('leaves').style.transform = `translate(${(1 - a) * -25}%,${(1 - b) * 25}%) rotateX(${8 * (1 - b)}deg) rotateY(${-12 * (1 - b)}deg)`;
   }
 
-  /* ---------- Uses: stacking cards ---------- */
+  /* ---------- Uses: side-by-side panels ---------- */
   const USES = [
     ['Kitchens', 'Granite shrugs off hot pans and daily knocks. Marble brings bold veins to an island.', 'granite-island', 'granite'],
     ['Floors', 'Large polished marble slabs reflect light and make a room feel wider.', 'marble-floor', 'marble'],
@@ -271,19 +220,10 @@
     ['Gardens', 'Sandstone paving stays warm in colour and grips well underfoot.', 'sandstone-garden', 'sandstone'],
     ['Steps and streets', 'Granite steps, kerbs and setts are made for years of feet and wheels.', 'granite-steps', 'building']
   ];
-  $('use-cards').innerHTML = USES.map(([t, d, ph, line], i) => `<article class="use" style="--i:${i}"><div class="use-in"><div class="use-pic"><img src="assets/photos/${ph}.webp" alt="" loading="lazy"></div><div class="use-txt"><h3>${t}</h3><p>${d}</p><a class="btn" href="products.html?line=${line}">See ${LINES.find(l => l.id === line).name.toLowerCase()}</a></div></div></article>`).join('');
+  $('use-cards').innerHTML = USES.map(([t, d, ph, line], i) => `<article class="use${i ? '' : ' on'}"><img src="assets/photos/${ph}.webp" alt="" loading="lazy"><div class="use-txt"><h3><button type="button">${t}</button></h3><div class="use-more"><p>${d}</p><a class="btn" href="products.html?line=${line}">See ${LINES.find(l => l.id === line).name.toLowerCase()}</a></div></div></article>`).join('');
   const uses = [...$('use-cards').children];
-  function drawUses() {
-    const top = 76;
-    uses.forEach((u, i) => {
-      const next = uses[i + 1], r = u.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > innerHeight + 200) return;
-      const over = next ? clamp(1 - (next.getBoundingClientRect().top - top - 20) / r.height) : 0;
-      u.firstChild.style.transform = `scale(${1 - over * .07})`;
-      u.firstChild.style.filter = `brightness(${1 - over * .35})`;
-      u.querySelector('img').style.transform = `translateY(${clamp((r.top - top) / innerHeight, -1, 1) * -9}%) scale(1.2)`;
-    });
-  }
+  const openUse = u => uses.forEach(x => x.classList.toggle('on', x === u));
+  uses.forEach(u => ['pointerenter', 'click', 'focusin'].forEach(type => u.addEventListener(type, () => openUse(u))));
 
   /* ---------- Yard ring ---------- */
   const RN = 16, ring = $('ring');
@@ -333,37 +273,6 @@
     if (!open) an.onfinish = () => { d.open = false; d.classList.remove('closing'); };
   });
 
-  /* ---------- 4. Library ---------- */
-  let mat = 'granite', colour = 'all', query = '', all = false;
-  function drawFilters() {
-    const set = STONES.filter(s => s.mat === mat);
-    const ids = Object.keys(COLOURS).filter(c => set.some(s => s.color === c));
-    $('stone-filters').innerHTML = [['all', 'All colours'], ...ids.map(c => [c, COLOURS[c][0]])].map(([id, l]) =>
-      `<button type="button" data-c="${id}" aria-pressed="${id === colour}">${id === 'all' ? '' : `<i style="--c:${COLOURS[id][1]}"></i>`}${l}</button>`).join('');
-  }
-  function drawGrid() {
-    const q = query.trim().toLowerCase();
-    const found = STONES.filter(s => s.mat === mat && (colour === 'all' || s.color === colour) && s.name.toLowerCase().includes(q));
-    const cap = innerWidth <= 800 ? 8 : 12;
-    const show = all ? found : found.slice(0, cap);
-    $('stone-count').textContent = found.length ? `Showing ${show.length} of ${found.length}` : `No ${mat} matches. Try another name or colour.`;
-    $('stone-grid').innerHTML = show.map((s, i) => `<button type="button" class="stone" style="--i:${i % 24}" data-name="${s.name}"><span><img src="${s.img}" alt="" loading="lazy" width="560" height="840"></span><b>${s.name}</b></button>`).join('');
-    $('stone-more').hidden = $('stone-more').parentNode.hidden = show.length === found.length;
-    $('stone-more').textContent = `Show all ${found.length}`;
-  }
-  $('mat-tabs').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    mat = b.dataset.mat; colour = 'all'; all = false; press($('mat-tabs'), b); drawFilters(); drawGrid();
-  });
-  $('stone-filters').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    colour = b.dataset.c; all = false; press($('stone-filters'), b); drawGrid();
-  });
-  $('stone-search').addEventListener('input', e => { query = e.target.value; all = false; drawGrid(); });
-  $('stone-more').addEventListener('click', () => { all = true; drawGrid(); });
-  $('stone-grid').addEventListener('click', e => { const b = e.target.closest('.stone'); if (b) openStone(byName(b.dataset.name)); });
-  drawFilters(); drawGrid();
-
   /* ---------- Stone details ---------- */
   const modal = $('stone-modal');
   let current = null;
@@ -407,9 +316,18 @@
   /* ---------- 5. Room preview ---------- */
   const roomPick = { island: byName('Hassan Green'), floor: byName('Astoria Ivory'), wall: byName('Makrana Carrara White Marble') };
   const ROOM = ['Viscont White', 'Black Marquino', 'Imperial Gold', 'Monte Cristo', 'Hassan Green', 'New Imperial Red', 'Atlantico', 'Moon White', 'Colombo Juprana', 'Steel Grey', 'Alaska White', 'Red Multicolor', 'P White', 'Rosy Pink', 'Astoria Ivory', 'Panda White Bookmatch Marble', 'Nero Marquina Classic Marble', 'Makrana Carrara White Marble'];
+  // Full-slab photographs for the room, by stone name, e.g. 'Atlantico': 'assets/slabs/atlantico.webp'.
+  // A stone listed here shows its real veins at slab size; the others repeat their small swatch.
+  const FULL_SLABS = {};
+  const SLAB_SIZE = { island: 'cover', floor: '780px auto', wall: 'cover' };
   let surface = 'island';
   function drawRoom() {
-    for (const k in roomPick) $('room-scene').style.setProperty(`--${k}`, cssUrl(roomPick[k].img));
+    const room = $('room-scene').style;
+    for (const k in roomPick) {
+      const full = FULL_SLABS[roomPick[k].name];
+      room.setProperty(`--${k}`, cssUrl(full || roomPick[k].img));
+      if (full) room.setProperty(`--${k}-size`, SLAB_SIZE[k]); else room.removeProperty(`--${k}-size`);
+    }
     $('room-swatches').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.name === roomPick[surface].name)));
     $('room-now').textContent = `Island in ${roomPick.island.name}, floor in ${roomPick.floor.name}, wall in ${roomPick.wall.name}`;
     $('room-ask').href = tektonWhatsApp(`Hello Tekton International, please quote for: island in ${roomPick.island.name}, floor in ${roomPick.floor.name}, wall in ${roomPick.wall.name}.`);
@@ -420,21 +338,19 @@
   $('room-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { surface = b.dataset.surface; press($('room-tabs'), b); drawRoom(); } });
   drawRoom();
 
-  /* ---------- 6 and 7. Sideways monuments, opposing rows ---------- */
-  const track = $('monu-track');
-  function drawMonu(p) { track.style.transform = `translate3d(${-p * Math.max(0, track.scrollWidth - innerWidth)}px,0,0)`; }
+  /* ---------- 7. Opposing rows ---------- */
   const card = p => `<a href="products.html?line=${p.division}"><img src="${p.image}" alt="" loading="lazy"><span>${p.name}</span></a>`;
   $('mv-a').innerHTML = ARCHITECTURAL_PRODUCTS.filter(p => p.division === 'tiles').map(card).join('');
   $('mv-b').innerHTML = ARCHITECTURAL_PRODUCTS.filter(p => p.division === 'building' || p.division === 'sandstone').map(card).join('');
   const rows = [...document.querySelectorAll('.mv')];
 
   /* ---------- 8. Enquiry form: opens WhatsApp with the message written ---------- */
-  $('form-line').innerHTML = LINES.map(l => `<option>${l.name}</option>`).join('');
+  $('form-line').innerHTML = LINES.map(l => `<option>${l.name}</option>`).join('') + '<option>Other</option>';
   $('stone-list').innerHTML = STONES.map(s => `<option value="${s.name}">`).join('');
   $('inquiry-form').addEventListener('submit', e => {
     e.preventDefault();
     const v = k => $(`form-${k}`).value.trim(), err = $('form-error');
-    const missing = [['name', 'your name'], ['contact', 'a phone number or email'], ['message', 'the size and quantity']].filter(([k]) => !v(k));
+    const missing = [['name', 'your name'], ['contact', 'a phone number or email'], ['message', 'your requirement details']].filter(([k]) => !v(k));
     err.hidden = !missing.length;
     if (missing.length) { err.textContent = `Please add ${missing.map(m => m[1]).join(', ')}.`; $(`form-${missing[0][0]}`).focus(); return; }
     open(tektonWhatsApp(`Hello Tekton International, I would like a quote.\nName: ${v('name')}\nContact: ${v('contact')}\nProduct: ${v('line')}${v('stone') ? `\nStone: ${v('stone')}` : ''}\nDetails: ${v('message')}`), '_blank', 'noopener');
@@ -442,9 +358,9 @@
   });
 
   /* ---------- Scroll engine: one frame loop for every scene ---------- */
-  const scenes = [[$('lines'), drawLines], [$('process'), drawStory], [$('monuments'), drawMonu], [$('quarry'), drawQuarry], [$('wall'), drawWall], [$('book'), drawBook]];
-  const loose = [[$('uses'), drawUses], [$('samples'), drawTray]];
-  const still = [drawQuarry, drawWall, drawBook];      // shown finished when reduced motion is on
+  const scenes = [[$('lines'), drawLines], [$('process'), drawStory], [$('book'), drawBook]];
+  const loose = [[$('samples'), drawTray]];
+  const still = [drawBook];      // shown finished when reduced motion is on
   // these run by themselves, but only while on screen
   if (!calm) {
     const run = (el, set) => new IntersectionObserver(([e]) => set(e.isIntersecting), { rootMargin: '80px' }).observe(el);
@@ -486,7 +402,7 @@
   if (calm) { $('lid').hidden = true; $('tray').classList.add('open'); } else drawTray();
   frame();
 
-  const reveal = document.querySelectorAll('.stones .head, .filters, .room-ui > *, .f-ui > :not(h2), .book-text > :not(h2), .yard .head p, .sbox-text > :not(h2), .faq details, .ask-text > :not(h2), .ask form');
+  const reveal = document.querySelectorAll('.room-ui > *, .f-ui > :not(h2), .book-text > :not(h2), .yard .head p, .sbox-text > :not(h2), .faq details, .ask-text > :not(h2), .ask form');
   if (!calm && 'IntersectionObserver' in window) {
     reveal.forEach(el => el.classList.add('rv'));
     document.documentElement.classList.add('js');

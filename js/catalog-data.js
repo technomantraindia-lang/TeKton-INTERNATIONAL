@@ -120,6 +120,13 @@ const MARBLE_STONES = [
 ];
 
 const ARCHITECTURAL_PRODUCTS = [
+  { name: 'Angel and heart headstone', division: 'monument', color: 'blacks', pattern: 'sculpted', finishes: ['Polished', 'Carved'], apps: ['Memorials & Headstones'], dims: 'Made to order', image: 'assets/monuments/memorial-01.jpg', base: '#2D3036', accent1: '#6D727D', accent2: '#15171A', desc: 'Carved grey angel resting on a polished black heart, with roses at the base.' },
+  { name: 'Embracing angel heart headstone', division: 'monument', color: 'blacks', pattern: 'sculpted', finishes: ['Polished', 'Carved'], apps: ['Memorials & Headstones'], dims: 'Made to order', image: 'assets/monuments/memorial-02.jpg', base: '#2D3036', accent1: '#6D727D', accent2: '#15171A', desc: 'Winged angel carved around a black granite heart with a border of roses.' },
+  { name: 'Sleeping angel heart memorial', division: 'monument', color: 'whites', pattern: 'sculpted', finishes: ['Polished', 'Carved'], apps: ['Memorials & Headstones'], dims: 'Made to order', image: 'assets/monuments/memorial-03.jpg', base: '#2D3036', accent1: '#6D727D', accent2: '#15171A', desc: 'Grey granite heart with a resting angel and hand-carved roses.' },
+  { name: 'Resting figure heart headstone', division: 'monument', color: 'blacks', pattern: 'sculpted', finishes: ['Polished', 'Carved'], apps: ['Memorials & Headstones'], dims: 'Made to order', image: 'assets/monuments/memorial-04.jpg', base: '#2D3036', accent1: '#6D727D', accent2: '#15171A', desc: 'Black granite heart with a carved reclining figure and roses.' },
+  { name: 'Twin-leaf brown headstone', division: 'monument', color: 'golds', pattern: 'sculpted', finishes: ['Polished', 'Carved'], apps: ['Memorials & Headstones'], dims: 'Made to order', image: 'assets/monuments/memorial-08.jpg', base: '#2D3036', accent1: '#6D727D', accent2: '#15171A', desc: 'Two-part polished brown granite headstone with carved leaves at the base.' },
+  { name: 'Shell-edge brown headstone', division: 'monument', color: 'golds', pattern: 'sculpted', finishes: ['Polished', 'Carved'], apps: ['Memorials & Headstones'], dims: 'Made to order', image: 'assets/monuments/memorial-10.jpg', base: '#2D3036', accent1: '#6D727D', accent2: '#15171A', desc: 'Polished brown granite headstone with a fluted shell carving.' },
+  { name: 'Low brown headstone', division: 'monument', color: 'golds', pattern: 'sculpted', finishes: ['Polished', 'Carved'], apps: ['Memorials & Headstones'], dims: 'Made to order', image: 'assets/monuments/memorial-12.jpg', base: '#2D3036', accent1: '#6D727D', accent2: '#15171A', desc: 'Wide brown granite headstone with a fluted left edge.' },
   {
     name: 'Dove & Tree of Life Granite Memorial',
     division: 'monument',
