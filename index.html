@@ -132,20 +132,14 @@
 
     <!-- 5. Room preview -->
     <section class="room-sec" id="room">
-      <div class="room" id="room-scene" aria-hidden="true">
-        <div class="r-wall"></div><div class="r-floor"></div>
-        <div class="r-light"></div>
-        <div class="r-lamp a"></div><div class="r-lamp b"></div><div class="r-lamp c"></div>
-        <div class="r-shadow"></div>
-        <div class="r-island"><i class="top"></i><i class="front"></i><i class="side"></i></div>
-      </div>
+      <div class="room" id="room-scene" aria-hidden="true"></div>
       <div class="room-ui">
-        <h2>Try it in a room</h2>
+        <h2>Try it in a kitchen</h2>
         <p>Choose a surface, then a stone. The preview shows colour and pattern, not exact scale.</p>
         <div class="tabs" id="room-tabs" role="group" aria-label="Surface">
-          <button type="button" data-surface="island" aria-pressed="true">Island</button>
-          <button type="button" data-surface="floor" aria-pressed="false">Floor</button>
+          <button type="button" data-surface="counter" aria-pressed="true">Worktop</button>
           <button type="button" data-surface="wall" aria-pressed="false">Wall</button>
+          <button type="button" data-surface="floor" aria-pressed="false">Floor</button>
         </div>
         <div class="room-swatches" id="room-swatches"></div>
         <p class="room-now" id="room-now" aria-live="polite"></p>
@@ -296,7 +290,7 @@
       <div class="modal-act">
         <a class="btn" id="modal-ask" target="_blank" rel="noopener" href="#">Ask the price</a>
         <button type="button" class="btn ghost" id="modal-sample"></button>
-        <button type="button" class="btn ghost" id="modal-room">Try in a room</button>
+        <button type="button" class="btn ghost" id="modal-room">Try in a kitchen</button>
       </div>
     </div>
   </dialog>
@@ -304,6 +298,7 @@
 
   <script src="js/granite-gallery.js"></script>
   <script src="js/catalog-data.js"></script>
+  <script src="js/kitchen.js"></script>
   <script src="js/app.js"></script>
   <script src="js/assist.js"></script>
 </body>

@@ -351,3 +351,19 @@
   document.addEventListener('DOMContentLoaded', () => setTimeout(start));
   addEventListener('load', queue);
 })();
+
+/* Side menu: a click outside it, or Escape, closes it. */
+(() => {
+  const openButton = () => document.querySelector('#mobile-menu-btn[aria-expanded="true"]');
+  document.addEventListener('click', e => {
+    const b = openButton();
+    if (!b || e.target.closest('#site-header')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    b.click();
+  }, true);
+  document.addEventListener('keydown', e => {
+    const b = openButton();
+    if (b && e.key === 'Escape') { b.click(); b.focus(); }
+  });
+})();

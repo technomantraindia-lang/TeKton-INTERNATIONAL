@@ -313,29 +313,31 @@
     $('room').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
   });
 
-  /* ---------- 5. Room preview ---------- */
-  const roomPick = { island: byName('Hassan Green'), floor: byName('Astoria Ivory'), wall: byName('Makrana Carrara White Marble') };
-  const ROOM = ['Viscont White', 'Black Marquino', 'Imperial Gold', 'Monte Cristo', 'Hassan Green', 'New Imperial Red', 'Atlantico', 'Moon White', 'Colombo Juprana', 'Steel Grey', 'Alaska White', 'Red Multicolor', 'P White', 'Rosy Pink', 'Astoria Ivory', 'Panda White Bookmatch Marble', 'Nero Marquina Classic Marble', 'Makrana Carrara White Marble'];
-  // Full-slab photographs for the room, by stone name, e.g. 'Atlantico': 'assets/slabs/atlantico.webp'.
-  // A stone listed here shows its real veins at slab size; the others repeat their small swatch.
-  const FULL_SLABS = {};
-  const SLAB_SIZE = { island: 'cover', floor: '780px auto', wall: 'cover' };
-  let surface = 'island';
+  /* ---------- 5. Kitchen preview ---------- */
+  const { SLABS, WALLS, FLOORS, build, paint } = window.TektonKitchen;
+  const slab = n => [...SLABS, ...WALLS, ...FLOORS].find(s => s.name === n);
+  const roomPick = { counter: slab('Black with White Veins'), wall: slab('Soft Green with Fine Veins'), floor: slab('White with Gold Veins') };
+  const roomScene = $('room-scene');
+  let surface = 'counter';
+  build(roomScene);
   function drawRoom() {
-    const room = $('room-scene').style;
-    for (const k in roomPick) {
-      const full = FULL_SLABS[roomPick[k].name];
-      room.setProperty(`--${k}`, cssUrl(full || roomPick[k].img));
-      if (full) room.setProperty(`--${k}-size`, SLAB_SIZE[k]); else room.removeProperty(`--${k}-size`);
-    }
+    for (const k in roomPick) paint(roomScene, k, roomPick[k]);
     $('room-swatches').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.name === roomPick[surface].name)));
-    $('room-now').textContent = `Island in ${roomPick.island.name}, floor in ${roomPick.floor.name}, wall in ${roomPick.wall.name}`;
-    $('room-ask').href = tektonWhatsApp(`Hello Tekton International, please quote for: island in ${roomPick.island.name}, floor in ${roomPick.floor.name}, wall in ${roomPick.wall.name}.`);
+    const text = `worktop in ${roomPick.counter.name}, wall in ${roomPick.wall.name}, floor in ${roomPick.floor.name}`;
+    $('room-now').textContent = text[0].toUpperCase() + text.slice(1);
+    $('room-ask').href = tektonWhatsApp(`Hello Tekton International, please quote for: ${text}.`);
   }
   function setSurface(stone) { roomPick[surface] = stone; drawRoom(); }
-  $('room-swatches').innerHTML = ROOM.map(n => `<button type="button" data-name="${n}" title="${n}" aria-label="${n}" style="--img:${cssUrl(byName(n).img)}"></button>`).join('');
-  $('room-swatches').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setSurface(byName(b.dataset.name)); });
-  $('room-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { surface = b.dataset.surface; press($('room-tabs'), b); drawRoom(); } });
+  // Each tab offers its own slabs
+  function drawSwatches() {
+    const box = $('room-swatches');
+    box.classList.toggle('tall', surface === 'wall');
+    box.classList.toggle('big', surface === 'floor');
+    box.innerHTML = { counter: SLABS, wall: WALLS, floor: FLOORS }[surface].map(s => `<button type="button" data-name="${s.name}" title="${s.name}" aria-label="${s.name}" style="--img:${cssUrl(s.thumb)}"></button>`).join('');
+  }
+  $('room-swatches').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setSurface(slab(b.dataset.name)); });
+  $('room-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { surface = b.dataset.surface; press($('room-tabs'), b); drawSwatches(); drawRoom(); } });
+  drawSwatches();
   drawRoom();
 
   /* ---------- 7. Opposing rows ---------- */
