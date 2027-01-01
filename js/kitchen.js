@@ -213,14 +213,10 @@
       [110, 300, 700, 890].map(x => oval(x, 58, 22, 6, '#c9c3b6') + oval(x, 59, 16, 4, '#fffbe8') + oval(x, 78, 55, 30, 'url(#k-glow)')).join('');
   }
 
-  /* ---------- island, stools, lights ---------- */
+  /* ---------- island, lights ---------- */
   function island() {
-    let flutes = '';
-    for (let x = 332; x < 668; x += 14) flutes += rect(x, 476, 8, 206, 'url(#k-flute)');
-    return rect(325, 476, 350, 206, '#7d593c') + flutes + rect(325, 682, 350, 8, '#1a120c') +
-      stone('counter', '285,476 325,476 325,690 285,690', 285, 476, 40, 214) +
-      stone('counter', '675,476 715,476 715,690 675,690', 675, 476, 40, 214) +
-      rect(285, 476, 430, 214, 'url(#k-under)') + rect(325, 476, 4, 206, '#000', 'opacity=".3"') + rect(671, 476, 4, 206, '#000', 'opacity=".3"') +
+    return stone('counter', '285,476 715,476 715,690 285,690', 285, 476, 430, 214) +
+      rect(285, 476, 430, 214, 'url(#k-under)') +
       stone('counter', '325,434 675,434 715,462 285,462', 285, 434, 430, 28, 'none') + poly('325,434 675,434 715,462 285,462', 'url(#k-gloss)') +
       stone('counter', '285,462 715,462 715,476 285,476', 285, 448, 430, 42) + rect(285, 462, 430, 14, '#000', 'opacity=".14"') + rect(285, 461, 430, 1.8, '#fff', 'opacity=".6"');
   }
@@ -244,12 +240,6 @@
     ].join('');
   }
 
-  const stool = x => shadow(x, 722, 60, 9) +
-    line(`M${x - 34} 566 L${x - 47} 720 M${x + 34} 566 L${x + 47} 720`, 'url(#k-brass)', 6) +
-    line(`M${x - 26} 566 L${x - 32} 706 M${x + 26} 566 L${x + 32} 706`, '#8f7545', 4) +
-    line(`M${x - 43} 668 H${x + 43}`, 'url(#k-brass)', 5) +
-    rect(x - 48, 548, 96, 22, 'url(#k-leather)', 'rx="11"') + rect(x - 40, 551, 80, 4, '#fff', 'opacity=".16" rx="2"');
-
   const pendant = x => rect(x - 1, 60, 2, 100, '#20242f') + rect(x - 7, 154, 14, 8, 'url(#k-brass)') +
     oval(x, 225, 85, 62, 'url(#k-glow)') + path(`M${x - 32} 192 a32 33 0 0 1 64 0 z`, 'url(#k-shade)') +
     rect(x - 32, 190, 64, 3, 'url(#k-brass)') + oval(x, 193, 29, 4, '#ffefc4');
@@ -265,10 +255,8 @@
       ${gradient('steel', [[0, '#7d848f'], [.18, '#c3c8cf'], [.34, '#eef0f3'], [.6, '#aab0b9'], [1, '#6f7682']], 1, 0)}
       ${gradient('brass', [[0, '#e6cd94'], [.5, '#c3a46b'], [1, '#8f7545']])}
       ${gradient('wood', [[0, '#b98558'], [.5, '#9c6c44'], [1, '#85593a']], 1, 1)}
-      ${gradient('flute', [[0, '#5f422c'], [.45, '#b2845c'], [1, '#6d4c33']], 1, 0)}
       ${gradient('glass', [[0, '#2a3242'], [.45, '#0c1019'], [.55, '#1f2735'], [1, '#080b12']], 1, 1)}
       ${gradient('ceramic', [[0, '#d9d3c7'], [.4, '#fbf9f4'], [1, '#c4bdae']], 1, 0)}
-      ${gradient('leather', [[0, '#3a4468'], [1, '#1c2240']])}
       ${gradient('shade', [[0, '#48506a'], [.4, '#262c40'], [1, '#141824']], 1, 0)}
       ${gradient('ceil', [[0, '#d9d4c9'], [1, '#f6f3ec']])}
       ${gradient('drop', [[0, '#0a0e1c', .35], [1, '#0a0e1c', 0]])}
@@ -303,7 +291,6 @@
     <g mask="url(#k-mirror)"><g filter="url(#k-blur)"><use href="#k-back" transform="translate(0 1120) scale(1 -1)"/></g></g>
     <g filter="url(#k-blur)">
       <use href="#k-island" transform="translate(0 1380) scale(1 -1)" opacity=".3"/>
-      <use href="#k-stools" transform="translate(0 1440) scale(1 -1)" opacity=".3"/>
     </g>
     ${poly('95,560 175,560 20,780 -160,780', 'url(#k-sheen)')}
     ${poly('215,560 235,560 120,780 80,780', 'url(#k-sheen)')}
@@ -312,7 +299,6 @@
     ${shadow(500, 690, 270, 26, .9)}
     <g id="k-island">${island()}</g>
     ${islandItems()}
-    <g id="k-stools">${stool(392)}${stool(608)}</g>
     ${pendant(350)}${pendant(650)}
     </svg>`;
   }

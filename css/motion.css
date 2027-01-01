@@ -1,12 +1,18 @@
 /* Tekton International: movement shared by every page. Works together with js/motion.js.
    html.mo is set only when the visitor has not asked for reduced motion, so nothing is hidden without it. */
 
-/* --- Page change: five slabs close over the page, then lift on the next one --- */
-.mo-cover { position: fixed; inset: 0; z-index: 200; display: grid; grid-template-columns: repeat(5, 1fr); pointer-events: none; }
-.mo-cover i { background: var(--ink) center/cover; animation: mo-close .42s cubic-bezier(.7, 0, .2, 1) both; animation-delay: calc(var(--n) * 45ms); }
-.mo-cover.open i { animation-name: mo-open; animation-duration: .6s; }
+/* --- Start animation: one slab rises over the page, a light travels up it, then it lifts away --- */
+.mo-cover { position: fixed; inset: 0; z-index: 200; overflow: hidden; pointer-events: none; background: #10131c center/cover; animation: mo-close .48s cubic-bezier(.7, 0, .2, 1) both; }
+.mo-cover::before, .mo-cover::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 100%; transform: translateY(100%); }
+/* the polish: brightens the veins under the light, leaves the dark stone dark */
+.mo-cover::before { background: linear-gradient(172deg, transparent 12%, rgba(255, 255, 255, .55) 38%, #fff 50%, rgba(255, 255, 255, .55) 62%, transparent 88%); mix-blend-mode: overlay; }
+/* the glow of the lamp itself */
+.mo-cover::after { background: linear-gradient(172deg, transparent 22%, rgba(255, 238, 205, .1) 40%, rgba(255, 246, 228, .34) 50%, rgba(255, 238, 205, .1) 60%, transparent 78%); mix-blend-mode: screen; }
+.mo-cover.open { animation: mo-open .6s cubic-bezier(.7, 0, .2, 1) 1.1s forwards; }
+.mo-cover.open::before, .mo-cover.open::after { animation: mo-light 1.25s cubic-bezier(.45, .05, .35, 1) .1s both; }
 @keyframes mo-close { from { transform: translateY(101%); } }
 @keyframes mo-open { to { transform: translateY(-101%); } }
+@keyframes mo-light { from { transform: translateY(85%); } to { transform: translateY(-85%); } }
 
 /* --- Headings rise word by word --- */
 .mw { display: inline-block; overflow: clip; padding-bottom: .18em; margin-bottom: -.18em; }

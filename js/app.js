@@ -249,18 +249,6 @@
   ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, () => { grab = null; }));
   drawRing();
 
-  /* ---------- Sample tray ---------- */
-  const TRAY = ['Black Galaxy', 'Imperial Gold', 'Viscont White', 'Hassan Green', 'New Imperial Red', 'Steel Grey', 'Rosy Pink', 'Colombo Juprana', 'Ambaji White Marble'];
-  $('cells').innerHTML = TRAY.map((n, i) => `<button type="button" class="box-cell" data-n="${n}" style="--i:${i}"><i style="background-image:${cssUrl(byName(n).img)}"></i><span>${n.replace(' Marble', '')}</span></button>`).join('');
-  const markTray = () => [...$('cells').children].forEach(c => { const on = inBox(byName(c.dataset.n)); c.setAttribute('aria-pressed', String(on)); });
-  $('cells').addEventListener('click', e => { const b = e.target.closest('button'); if (b) toggleSample(byName(b.dataset.n)); });
-  function drawTray() {
-    const r = $('tray').getBoundingClientRect(), p = clamp((innerHeight * .98 - r.top) / (innerHeight * .75)), l = part(p, .32, .8);
-    $('lid').style.transform = `translate3d(${l * 116}%,${l * -46}%,60px) rotate(${l * 24}deg)`;
-    $('lid').style.opacity = clamp((1 - l) * 6);
-    $('tray').classList.toggle('open', p > .5);
-  }
-
   /* ---------- Questions open smoothly ---------- */
   $('faq-list').addEventListener('click', e => {
     const s = e.target.closest('summary'); if (!s || calm) return;
@@ -302,11 +290,9 @@
     try { localStorage.setItem('tekton_sample_box', JSON.stringify(box)); } catch (e) {}
     $('header-tray-count').textContent = box.length;
     if (current) sampleLabel();
-    markTray();
     toast(had ? `${s.name} removed from your sample box` : `${s.name} added to your sample box`);
   }
   $('modal-sample').addEventListener('click', () => toggleSample(current));
-  markTray();
   $('modal-room').addEventListener('click', () => {
     modal.close();
     setSurface(current);
@@ -361,7 +347,6 @@
 
   /* ---------- Scroll engine: one frame loop for every scene ---------- */
   const scenes = [[$('lines'), drawLines], [$('process'), drawStory], [$('book'), drawBook]];
-  const loose = [[$('samples'), drawTray]];
   const still = [drawBook];      // shown finished when reduced motion is on
   // these run by themselves, but only while on screen
   if (!calm) {
@@ -390,7 +375,6 @@
       if (calm && still.includes(draw)) continue;
       draw(clamp(-r.top / Math.max(1, r.height - vh)));
     }
-    if (!calm) for (const [el, draw] of loose) { const r = el.getBoundingClientRect(); if (r.bottom > -vh && r.top < vh * 1.5) draw(); }
     if (!calm) for (const m of rows) {
       const r = m.getBoundingClientRect();
       if (r.bottom > -200 && r.top < vh + 200) m.firstChild.style.transform = `translate3d(${m.dataset.dir * (1 - (r.top + r.height) / (vh + r.height)) * 760}px,0,0)`;
@@ -401,10 +385,9 @@
   addEventListener('resize', queue);
   addEventListener('load', queue);
   scenes.forEach(([, draw]) => draw(calm && still.includes(draw) ? 1 : 0));
-  if (calm) { $('lid').hidden = true; $('tray').classList.add('open'); } else drawTray();
   frame();
 
-  const reveal = document.querySelectorAll('.room-ui > *, .f-ui > :not(h2), .book-text > :not(h2), .yard .head p, .sbox-text > :not(h2), .faq details, .ask-text > :not(h2), .ask form');
+  const reveal = document.querySelectorAll('.room-ui > *, .f-ui > :not(h2), .book-text > :not(h2), .yard .head p, .faq details, .ask-text > :not(h2), .ask form');
   if (!calm && 'IntersectionObserver' in window) {
     reveal.forEach(el => el.classList.add('rv'));
     document.documentElement.classList.add('js');

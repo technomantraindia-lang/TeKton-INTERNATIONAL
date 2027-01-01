@@ -10,23 +10,29 @@
   const stone = n => `assets/thumbs/${n}.webp`;
   if (!calm) root.classList.add('mo');
 
-  /* ---------- Page change ---------- */
-  const DOORS = ['black-galaxy', 'imperial-gold', 'viscont-white', 'hassan-green', 'new-imperial-red'];
+  /* ---------- Start animation: one slab, with a light that travels up it ---------- */
+  const SLAB = 'assets/fx/intro-slab.webp';
   function cover(open) {
     const c = document.createElement('div');
     c.className = 'mo-cover' + (open ? ' open' : '');
-    c.innerHTML = DOORS.map((d, i) => `<i style="--n:${i};background-image:url(assets/stones/${d}.webp)"></i>`).join('');
+    c.setAttribute('aria-hidden', 'true');
+    c.style.backgroundImage = `url(${SLAB})`;
     root.appendChild(c);
     return c;
   }
+  let intro = false;   // true while the slab is over a page that has just opened
   if (!calm) {
     try {
-      if (sessionStorage.getItem('tk-wipe')) {
+      // on the first page of a visit, and on every page reached by a link
+      if (sessionStorage.getItem('tk-wipe') || !sessionStorage.getItem('tk-seen')) {
         sessionStorage.removeItem('tk-wipe');
+        sessionStorage.setItem('tk-seen', '1');
         const c = cover(true);
-        setTimeout(() => c.remove(), 1000);
+        intro = true;
+        setTimeout(() => { c.remove(); intro = false; }, 1800);
       }
     } catch (e) {}
+    new Image().src = SLAB;   // ready before the next click
     document.addEventListener('click', e => {
       const a = e.target.closest && e.target.closest('a[href]');
       if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download')) return;
@@ -35,7 +41,7 @@
       e.preventDefault();
       try { sessionStorage.setItem('tk-wipe', '1'); } catch (x) {}
       cover(false);
-      setTimeout(() => { location.href = a.href; }, 560);
+      setTimeout(() => { location.href = a.href; }, 500);
     });
     addEventListener('pageshow', e => { if (e.persisted) $$('.mo-cover').forEach(c => c.remove()); });
   }
@@ -86,7 +92,7 @@
       split(h, (w, n) => { const o = make('mw'), i = make('', w); i.style.setProperty('--w', n); o.append(i); return o; });
       h.classList.add('mo-words');
     });
-    seen(hs, h => h.classList.add('go'), { threshold: .35 });
+    seen(hs, h => setTimeout(() => h.classList.add('go'), intro ? 1100 : 0), { threshold: .35 });
   }
   function litText() {
     $$('[data-lit]').forEach(p => {
